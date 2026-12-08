@@ -44,30 +44,30 @@ export function buildFittedCuff(scene: Scene, patient: TransformNode): Mesh {
 		height: halfWidth * 2, diameter: radius * 2, subdivisions: 24,
 		tessellation: 128, cap: Mesh.NO_CAP, sideOrientation: Mesh.DOUBLESIDE,
 	}, scene);
-	// Keep the lower edge clear of the bend and the upper edge clear of the shoulder.
-	cuff.position.copyFrom(center).addInPlace(axis.scale(0.007));
+	// The distal edge should sit about 3.8 cm above the elbow crease. The original ring
+	// landmark was too proximal, where the arm is fused to the torso and occludes the cuff.
+	cuff.position.copyFrom(center).addInPlace(axis.scale(-0.047));
 	cuff.rotationQuaternion = Quaternion.Identity();
 	Quaternion.FromUnitVectorsToRef(Vector3.Up(), axis, cuff.rotationQuaternion);
 	cuff.computeWorldMatrix(true);
 	const inverse = cuff.getWorldMatrix().clone().invert();
 	const localArm = points(Array.from({ length: body.getTotalVertices() }, (_, index) => index))
 		.map(point => Vector3.TransformCoordinates(point, inverse));
-	const angles = 64;
+	const angles = 128;
 	const angleOf = (step: number) => (step / angles) * Math.PI * 2;
 
 	/**
-	 * A smooth oval band around the arm between local heights yMin and yMax (the cuff's
-	 * up axis runs toward the shoulder), with a clearance per row. Real fabric bands are
-	 * roomy ovals, not skin-tight copies of every bump: measure the skin on a grid, wrap
-	 * each row in an oval, then smooth around and along the band. Rays that slip through
+	 * A smooth band around the arm between local heights yMin and yMax (the cuff's
+	 * up axis runs toward the shoulder), with a clearance per row. Measure the skin on a
+	 * grid and smooth the sampled contour around and along the band. Rays that slip through
 	 * the gap between arm and torso and hit the torso are discarded as outliers.
 	 */
 	const armBand = (yMin: number, yMax: number, rows: number, clearanceAt: (row: number) => number) => {
 		// Each triangle keeps its height span, so a ray only tests the triangles at its height.
 		const triangles: { corners: [Vector3, Vector3, Vector3]; low: number; high: number }[] = [];
 		for (let i = 0; i < bodyIndices.length; i += 3) {
-			// Measure the arm's own surface only, never the torso or the armpit seam.
-			if (![bodyIndices[i], bodyIndices[i + 1], bodyIndices[i + 2]].every(isArmVertex)) continue;
+			// Include the shared underarm faces: their skin can project through the shoulder rim.
+			if (![bodyIndices[i], bodyIndices[i + 1], bodyIndices[i + 2]].some(isArmVertex)) continue;
 			const corners: [Vector3, Vector3, Vector3] = [localArm[bodyIndices[i]], localArm[bodyIndices[i + 1]], localArm[bodyIndices[i + 2]]];
 			const low = Math.min(...corners.map(point => point.y));
 			const high = Math.max(...corners.map(point => point.y));
@@ -82,23 +82,28 @@ export function buildFittedCuff(scene: Scene, patient: TransformNode): Mesh {
 				const hit = ray.intersectsTriangle(...corners);
 				if (hit && hit.distance > 0) distance = Math.min(distance, hit.distance);
 			}
-			return Number.isFinite(distance) ? distance : radius;
+			// A missed ray must not fall back to the wider shoulder-ring radius.
+			return distance;
 		};
 		const rowY = (row: number) => yMin + ((yMax - yMin) * row) / (rows - 1);
 		const skin = Array.from({ length: rows }, (_, row) => {
 			const measured = Array.from({ length: angles }, (_, step) => skinDistance(rowY(row), angleOf(step)));
-			const median = [...measured].sort((a, b) => a - b)[Math.floor(angles / 2)];
-			return measured.map(distance => Math.min(distance, median * 1.35));
+			const valid = measured.filter(Number.isFinite).sort((a, b) => a - b);
+			const median = valid[Math.floor(valid.length / 2)] ?? 0.04;
+			const observed = measured.map(distance => Number.isFinite(distance) ? distance : NaN);
+			// Fill ray gaps from neighboring measured skin directions in this row.
+			return observed.map((distance, step) => {
+				if (Number.isFinite(distance)) return distance;
+				for (let span = 1; span < angles / 2; span++) {
+					const before = observed[(step - span + angles) % angles];
+					const after = observed[(step + span) % angles];
+					if (Number.isFinite(before) && Number.isFinite(after)) return (before + after) / 2;
+				}
+				return median;
+			});
 		});
 		let grid = skin.map((distances, row) => {
-		// Oval through the row's extents along the band's two cross axes.
-		const ax = Math.max(...distances.map((d, step) => Math.abs(d * Math.cos(angleOf(step)))));
-		const az = Math.max(...distances.map((d, step) => Math.abs(d * Math.sin(angleOf(step)))));
-		return distances.map((d, step) => {
-			const c = Math.cos(angleOf(step)), s = Math.sin(angleOf(step));
-			const oval = 1 / Math.sqrt((c * c) / (ax * ax) + (s * s) / (az * az));
-				return Math.max(oval, d) + clearanceAt(row);
-			});
+			return distances.map(distance => distance + clearanceAt(row));
 		});
 		const smoothAround = (values: number[]) => values.map((_, step) => {
 			let sum = 0;
@@ -117,7 +122,7 @@ export function buildFittedCuff(scene: Scene, patient: TransformNode): Mesh {
 			return sum / count;
 		}));
 		// Smoothing must never pull the fabric into the skin.
-		grid = grid.map((values, row) => values.map((value, step) => Math.max(value, skin[row][step] + 0.003)));
+		grid = grid.map((values, row) => values.map((value, step) => Math.max(value, skin[row][step] + 0.002)));
 		/** Radius of the band at height y and in the given direction (bilinear on the grid). */
 		return (y: number, direction: Vector3): number => {
 			const angle = (Math.atan2(direction.z, direction.x) + Math.PI * 2) % (Math.PI * 2);
@@ -130,13 +135,13 @@ export function buildFittedCuff(scene: Scene, patient: TransformNode): Mesh {
 		};
 	};
 
-	// The cuff: the air bladder makes it about 8 mm thick over the skin in the middle, and
+	// The cuff: the air bladder makes it about 5 mm thick over the skin in the middle, and
 	// the edges are snug against the arm, as on a real cuff. A uniform gap made the band
 	// read as a loose tube, with the skin visible inside its open ends.
-	const cuffRows = 13;
+	const cuffRows = 25;
 	const fabricRadius = armBand(-halfWidth, halfWidth, cuffRows, row => {
 		const bulge = Math.sqrt(Math.sin((Math.PI * row) / (cuffRows - 1)));
-		return 0.002 + 0.0065 * bulge;
+		return 0.0025 + 0.004 * bulge;
 	});
 	const cloth = cuff.getVerticesData("position")!;
 	const indices = cuff.getIndices()!;
@@ -158,6 +163,10 @@ export function buildFittedCuff(scene: Scene, patient: TransformNode): Mesh {
 	const fabric = new StandardMaterial("fitted-cuff-fabric", scene);
 	fabric.diffuseColor = Color3.White();
 	fabric.specularColor.setAll(0.035);
+	// The arm is fused to the torso at the armpit, so its skin can be nearly coplanar
+	// with the cuff there. A small depth bias keeps the outer fabric visible at that seam.
+	fabric.zOffset = -1;
+	fabric.zOffsetUnits = -1;
 	const texture = new DynamicTexture("fitted-cuff-weave", { width: 1024, height: 512 }, scene, false);
 	const context = texture.getContext();
 	context.fillStyle = "#202a30";
@@ -177,6 +186,8 @@ export function buildFittedCuff(scene: Scene, patient: TransformNode): Mesh {
 	const trim = new StandardMaterial("fitted-cuff-trim", scene);
 	trim.diffuseColor = Color3.FromHexString("#10191e");
 	trim.specularColor.setAll(0.02);
+	trim.zOffset = -1;
+	trim.zOffsetUnits = -1;
 	// Rounded hems give the band visible thickness at both edges.
 	for (const [name, y] of [["fitted-cuff-hem-top", halfWidth], ["fitted-cuff-hem-bottom", -halfWidth]] as const) {
 		const path = Array.from({ length: angles + 1 }, (_, step) => {
@@ -189,10 +200,11 @@ export function buildFittedCuff(scene: Scene, patient: TransformNode): Mesh {
 		hem.isPickable = false;
 	}
 
-	// Shirt sleeve: cut the arm surface on a straight line 6 mm above the cuff. Above it
-	// is shirt (armpit included), below it skin, with a rolled hem along the cut that
-	// hugs the arm and rests on the cuff's edge (see hemRightSleeve.ts).
-	const sleeveGap = 0.006;
+	// Shirt sleeve: cut the arm surface 16 mm above the cuff. Above it is shirt (armpit
+	// included) and below it skin. The gap leaves bare arm between the shirt and cuff.
+	// Leave a visible strip of bare arm between the cuff edge and rolled shirt hem.
+	// The clearance exceeds the combined half-thickness of the cuff rim and sleeve roll.
+	const sleeveGap = 0.016;
 	if (body instanceof Mesh) hemRightSleeve(body, cuff.position.add(axis.scale(halfWidth + sleeveGap)), axis);
 	trim.backFaceCulling = false;
 	// Sew the flap and label onto the same curved surface so neither sinks
@@ -245,6 +257,8 @@ export function buildFittedCuff(scene: Scene, patient: TransformNode): Mesh {
 	label.diffuseTexture = labelTexture;
 	label.specularColor.setAll(0);
 	label.backFaceCulling = false;
+	label.zOffset = -1;
+	label.zOffsetUnits = -1;
 	tag.material = label;
 	cuff.computeWorldMatrix(true);
 	return cuff;

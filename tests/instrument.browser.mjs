@@ -145,6 +145,8 @@ try {
 	}), Array(3).fill([-1.05, 1.6, -1.5]));
 	assert.deepEqual(await run(async () => {
 		const { nextMockEvent } = await import("/src/simulation/mockRunner.ts");
+		const { rightArmJoints } = await import("/src/scene/patientArmPose.ts");
+		const { Vector3 } = await import("/node_modules/@babylonjs/core/Maths/math.vector.js");
 		const scene = testApp._scene;
 		const source = scene.getTransformNodeByName("sphygmo-root").getChildMeshes().find(mesh => mesh.metadata?.logicalTarget === "gauge");
 		const positions = source.getVerticesData("position");
@@ -152,6 +154,14 @@ try {
 		const original = scene.getMeshByName("fitted-cuff-sleeve");
 		const center = original.getAbsolutePosition().asArray();
 		if (original.metadata.arm !== "direito" || scene.getTransformNodeByName("fitted-cuff-hoses").getChildMeshes().length !== 2) throw new Error("Fitted right-arm cuff is not connected");
+		if (scene.getMeshByName("clothing-sleeve-right-roll")) throw new Error("Separate rolled hem still overlaps the cuff edge");
+		const body = scene.meshes.find(mesh => mesh.metadata?.patientBody);
+		body.computeWorldMatrix(true);
+		original.computeWorldMatrix(true);
+		const cuffAxis = Vector3.TransformNormal(Vector3.Up(), original.getWorldMatrix()).normalize();
+		const elbow = Vector3.TransformCoordinates(Vector3.FromArray(rightArmJoints.elbowTarget), body.getWorldMatrix());
+		const elbowFromCuff = Vector3.Dot(elbow.subtract(original.getAbsolutePosition()), cuffAxis);
+		if (Math.abs(elbowFromCuff + 0.098) > 0.015) throw new Error(`Cuff distal edge should sit 3.8 cm above the elbow crease (got ${(-elbowFromCuff - 0.06).toFixed(3)} m)`);
 		testApp.togglePressureDeflation();
 		const clock = { now: () => testApp.getSimulatedTime(), advance: ms => testApp.advanceSimulatedTime(ms) };
 		const manager = testApp.getInteractionManager();

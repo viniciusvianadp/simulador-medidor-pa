@@ -77,11 +77,14 @@ test("the sleeve is cut on a straight hem with shirt above it and skin below", (
 	assert.equal(cut.uvs.length / 2, cut.positions.length / 3, "every new vertex gets texture coordinates");
 	for (const { corners, material } of cut.faces) {
 		const sides = corners.map(signed);
-		// The plane runs on through the torso; only the arm's own triangles are split along it.
+		// Seam triangles crossing the plane are split too, while the rest of the torso stays intact.
 		if (corners.every(isArmVertex)) {
 			assert.ok(!(Math.max(...sides) > 1e-9 && Math.min(...sides) < -1e-9), "no arm triangle crosses the hem");
 			assert.equal(material, Math.max(...sides) > 1e-9 ? 1 : 0, "shirt above the hem, skin below");
-		} else if (corners.some(isArmVertex)) assert.equal(material, 1, "the armpit seam is shirt");
+		} else if (corners.some(isArmVertex)) {
+			assert.ok(!(Math.max(...sides) > 1e-9 && Math.min(...sides) < -1e-9), "no arm/torso seam triangle crosses the hem");
+			if (material === 0) assert.ok(Math.max(...sides) <= 1e-9, "cuff-side seam fragments are skin");
+		}
 	}
 	// Torso, legs and feet keep their material.
 	const untouched = cut.faces.filter(face => !face.corners.some(isArmVertex));
@@ -121,4 +124,24 @@ test("the sleeve is cut on a straight hem with shirt above it and skin below", (
 		return [...count.values()].filter(n => n === 1).length;
 	};
 	assert.equal(openEdges(cut.positions, cut.faces), openEdges(posed, faces), "the cut opens no holes");
+});
+
+test("a hem crossing the arm/torso seam splits the cuff-side part to skin", () => {
+	const cut = cutSleeve({
+		positions: [-1, 0, 0, 1, 0, 0, 1, 1, 0],
+		uvs: [0, 0, 1, 0, 1, 1],
+		faces: [{ corners: [0, 1, 2], material: 1 }],
+		isArmVertex: vertex => vertex < 2,
+		planePoint: [0, 0, 0],
+		planeNormal: [1, 0, 0],
+		shirt: 1,
+		skin: 0,
+	});
+	assert.equal(cut.faces.filter(face => face.material === 0).length, 1, "one cuff-side fragment becomes skin");
+	assert.equal(cut.faces.filter(face => face.material === 1).length, 2, "the shoulder-side fragments stay shirt");
+	for (const face of cut.faces) {
+		const x = face.corners.map(vertex => cut.positions[vertex * 3]);
+		assert.ok(!(Math.max(...x) > 1e-9 && Math.min(...x) < -1e-9), "no seam fragment crosses the hem");
+		if (face.material === 0) assert.ok(Math.max(...x) <= 1e-9, "bare skin stays cuff-side");
+	}
 });

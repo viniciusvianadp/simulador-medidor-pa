@@ -5,7 +5,7 @@ export const naturalProfessional = {
 	bladder: "Profissional: Antes de começar, você está com vontade de ir ao banheiro? A bexiga está vazia?",
 	exercise: "Profissional: Você fez algum exercício, caminhada ou fisioterapia nos últimos 90 minutos?",
 	intake: "Profissional: E nos últimos 30 minutos, tomou café ou bebida alcoólica, comeu alguma coisa ou fumou?",
-	explanation: "Profissional: Tudo bem. Agora vou pedir que descanse por cinco minutos. Durante a medição, fique em silêncio, tá bem? Ficou alguma dúvida?",
+	explanation: "Profissional: Tudo bem. Agora vou pedir que descanse por cinco minutos. Durante a medida, fique em silêncio, tá bem? Ficou alguma dúvida?",
 };
 
 export const naturalPatient = {

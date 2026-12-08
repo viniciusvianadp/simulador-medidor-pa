@@ -88,7 +88,7 @@ export function poseRightArmPositions(original: ArrayLike<number>, indices?: Arr
 }
 
 /** How much the torso vertices on the armpit seam follow their arm neighbours, and how much the next ring of torso vertices follows them. */
-export const armpitFollow = { seam: 0.8, nextRing: 0.4 };
+export const armpitFollow = { seam: 0.8, nextRing: 0.4, back: 0.12 };
 
 /**
  * The mannequin's inner arm is fused to the torso down to the cuff's height, so raising
@@ -127,18 +127,24 @@ function followArmpit(original: ArrayLike<number>, posed: Float32Array, indices:
 	for (const [key, set] of neighbours) {
 		if (isArmPoint(key)) continue;
 		const arms = [...set].filter(isRightArmVertex);
-		if (arms.length) seam.set(key, mean(arms.map(moved)));
+		if (arms.length) {
+			const shift = mean(arms.map(moved));
+			seam.set(key, shift);
+		}
 	}
 	const nextRing = new Map<string, Vec>();
+	const backRing = new Map<string, Vec>();
 	for (const key of seam.keys()) {
 		for (const v of neighbours.get(key) ?? []) {
 			const next = keyOf(v);
 			if (isArmPoint(next) || seam.has(next) || nextRing.has(next)) continue;
 			const upstream = [...(neighbours.get(next) ?? [])].map(keyOf).filter(other => seam.has(other));
-			nextRing.set(next, mean(upstream.map(other => seam.get(other)!)));
+			const shift = mean(upstream.map(other => seam.get(other)!));
+			// Coordinates use -Y toward the front, so positive Y is the patient's back.
+			(Number(next.split(",")[1]) > 100000 ? backRing : nextRing).set(next, shift);
 		}
 	}
-	for (const [shifts, weight] of [[seam, armpitFollow.seam], [nextRing, armpitFollow.nextRing]] as const) {
+	for (const [shifts, weight] of [[seam, armpitFollow.seam], [nextRing, armpitFollow.nextRing], [backRing, armpitFollow.back]] as const) {
 		for (const [key, shift] of shifts) {
 			for (const v of same.get(key) ?? []) {
 				for (let axis = 0; axis < 3; axis++) posed[v * 3 + axis] = original[v * 3 + axis] + shift[axis] * weight;

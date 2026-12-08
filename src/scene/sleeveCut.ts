@@ -4,7 +4,9 @@
 // large and slanted, so a hem that follows them zigzags and leaves wedges of bare skin
 // at the armpit. Instead, cut the arm's surface along a plane across the upper arm,
 // just above the cuff: every arm triangle above the plane becomes shirt, every one
-// below stays skin, and the hem is the exact, straight intersection loop.
+// below stays skin, and the hem is the exact, straight intersection loop. Mixed
+// torso/arm seam faces stay shirt above the plane and skin below it, so no shirt
+// triangles enter the cuff while the upper armpit remains covered.
 
 export type Triangle = [number, number, number];
 export interface Face { corners: Triangle; material: number }
@@ -37,8 +39,9 @@ const edgeKey = (a: number, b: number) => (a < b ? `${a}:${b}` : `${b}:${a}`);
 
 /**
  * Splits the arm triangles that cross the plane and assigns shirt above it and skin
- * below it. Triangles where the arm meets the torso (around the shoulder and armpit)
- * are always shirt. Torso, leg and other triangles are returned untouched.
+ * below it. Arm/torso seam faces on the shoulder side remain shirt; those on the cuff
+ * side become skin, and crossing faces are split at the plane. Other torso, leg and
+ * foot triangles are untouched.
  */
 export function cutSleeve(input: SleeveCutInput): SleeveCutResult {
 	const positions = input.positions.slice();
@@ -100,13 +103,12 @@ export function cutSleeve(input: SleeveCutInput): SleeveCutResult {
 			faces.push(face);
 			continue;
 		}
-		if (!arm.every(Boolean)) {
-			faces.push({ corners: face.corners, material: input.shirt });
-			continue;
-		}
 		const above = face.corners.map(v => distance(v) > 0);
 		if (above.every(Boolean) || above.every(value => !value)) {
-			faces.push({ corners: face.corners, material: side(face.corners[0]) });
+			// Keep the shoulder side clothed, but continue the bare cuff-side surface
+			// across the arm/torso seam so no shirt triangle can sit inside the cuff.
+			const material = arm.every(Boolean) ? side(face.corners[0]) : above.every(Boolean) ? input.shirt : input.skin;
+			faces.push({ corners: face.corners, material });
 			continue;
 		}
 		// Rotate so the corner alone on its side comes first, keeping the winding.
@@ -116,7 +118,7 @@ export function cutSleeve(input: SleeveCutInput): SleeveCutResult {
 		faces.push({ corners: [a, ab, ca], material: side(a) });
 		faces.push({ corners: [ab, b, c], material: side(b) });
 		faces.push({ corners: [ab, c, ca], material: side(b) });
-		segments.push([ab, ca]);
+		if (arm.every(Boolean)) segments.push([ab, ca]);
 	}
 	// A triangle beside a split edge that was not cut itself (where the arm meets the torso,
 	// or across a texture seam) must be split at the same point, or the surface would crack there.
