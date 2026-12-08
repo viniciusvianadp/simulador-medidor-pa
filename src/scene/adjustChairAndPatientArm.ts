@@ -84,7 +84,7 @@ export function posePatientRightArm(patientRoot: TransformNode): void {
 		const original = mesh.getVerticesData("position");
 		const indices = mesh.getIndices();
 		if (!original) continue;
-		const posed = poseRightArmPositions(original);
+		const posed = poseRightArmPositions(original, indices ?? undefined);
 		if (posed.every((value, index) => value === original[index])) continue;
 		mesh.setVerticesData("position", posed);
 		// Recompute smooth vertex normals so lighting across the reposed arm is seamless.

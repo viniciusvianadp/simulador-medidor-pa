@@ -9,6 +9,11 @@ import { DynamicTexture } from "@babylonjs/core/Materials/Textures/dynamicTextur
 import { StandardMaterial } from "@babylonjs/core/Materials/standardMaterial";
 import { Color3 } from "@babylonjs/core/Maths/math.color";
 import { Quaternion, Vector3 } from "@babylonjs/core/Maths/math.vector";
+import { hemRightSleeve } from "./hemRightSleeve";
+import { MANNEQUIN_VERTEX_COUNT, isRightArmVertex } from "./patientClothingRegions";
+
+/** Arm surface vertices: the original right arm, plus every vertex subdivision added there. */
+const isArmVertex = (vertex: number) => vertex >= MANNEQUIN_VERTEX_COUNT || isRightArmVertex(vertex);
 
 /** Fitted fabric cuff aligned to the current mannequin's posed right upper arm. */
 export function buildFittedCuff(scene: Scene, patient: TransformNode): Mesh {
@@ -61,6 +66,8 @@ export function buildFittedCuff(scene: Scene, patient: TransformNode): Mesh {
 		// Each triangle keeps its height span, so a ray only tests the triangles at its height.
 		const triangles: { corners: [Vector3, Vector3, Vector3]; low: number; high: number }[] = [];
 		for (let i = 0; i < bodyIndices.length; i += 3) {
+			// Measure the arm's own surface only, never the torso or the armpit seam.
+			if (![bodyIndices[i], bodyIndices[i + 1], bodyIndices[i + 2]].every(isArmVertex)) continue;
 			const corners: [Vector3, Vector3, Vector3] = [localArm[bodyIndices[i]], localArm[bodyIndices[i + 1]], localArm[bodyIndices[i + 2]]];
 			const low = Math.min(...corners.map(point => point.y));
 			const high = Math.max(...corners.map(point => point.y));
@@ -123,8 +130,14 @@ export function buildFittedCuff(scene: Scene, patient: TransformNode): Mesh {
 		};
 	};
 
-	// The cuff: the air bladder makes it about 8 mm thick over the skin.
-	const fabricRadius = armBand(-halfWidth, halfWidth, 13, () => 0.008);
+	// The cuff: the air bladder makes it about 8 mm thick over the skin in the middle, and
+	// the edges are snug against the arm, as on a real cuff. A uniform gap made the band
+	// read as a loose tube, with the skin visible inside its open ends.
+	const cuffRows = 13;
+	const fabricRadius = armBand(-halfWidth, halfWidth, cuffRows, row => {
+		const bulge = Math.sqrt(Math.sin((Math.PI * row) / (cuffRows - 1)));
+		return 0.002 + 0.0065 * bulge;
+	});
 	const cloth = cuff.getVerticesData("position")!;
 	const indices = cuff.getIndices()!;
 	for (let i = 0; i < cloth.length; i += 3) {
@@ -176,58 +189,11 @@ export function buildFittedCuff(scene: Scene, patient: TransformNode): Mesh {
 		hem.isPickable = false;
 	}
 
-	// Rolled-up shirt sleeve above the cuff: the sleeve must not sit under the cuff, and
-	// the mannequin's coarse rings cannot place a hem there, so build it as a band that
-	// starts just above the cuff and slips under the shirt's shoulder at the top.
-	const sleeveBottom = halfWidth + 0.012;
-	const sleeveTop = sleeveBottom + 0.065;
-	const sleeveRows = 10;
-	// Roomy at the hem, then hugging the skin so the top slips under the shirt's shoulder.
-	const sleeveRadius = armBand(sleeveBottom, sleeveTop, sleeveRows, row => 0.010 - 0.009 * (row / (sleeveRows - 1)));
-	const sleeve = CreateCylinder("clothing-sleeve-right", {
-		height: sleeveTop - sleeveBottom, diameter: radius * 2, subdivisions: sleeveRows - 1,
-		tessellation: angles, cap: Mesh.NO_CAP, sideOrientation: Mesh.DOUBLESIDE,
-	}, scene);
-	const sleeveCloth = sleeve.getVerticesData("position")!;
-	for (let i = 0; i < sleeveCloth.length; i += 3) {
-		const y = sleeveCloth[i + 1] + (sleeveBottom + sleeveTop) / 2;
-		const direction = new Vector3(sleeveCloth[i], 0, sleeveCloth[i + 2]).normalize();
-		const distance = sleeveRadius(y, direction);
-		sleeveCloth[i] = direction.x * distance;
-		sleeveCloth[i + 2] = direction.z * distance;
-	}
-	const sleeveNormals: number[] = [];
-	VertexData.ComputeNormals(sleeveCloth, sleeve.getIndices()!, sleeveNormals);
-	sleeve.setVerticesData("position", sleeveCloth);
-	// The shirt shell is lit through the mannequin's mirrored normals; flip these to match its shade.
-	const flipNormals = (mesh: Mesh, normals?: number[]) => {
-		const values = normals ?? Array.from(mesh.getVerticesData("normal") ?? []);
-		mesh.setVerticesData("normal", values.map(value => -value));
-	};
-	flipNormals(sleeve, sleeveNormals);
-	sleeve.parent = cuff;
-	sleeve.position.y = (sleeveBottom + sleeveTop) / 2;
-	const shirtMaterial = scene.getMaterialByName("clothing-shirt-material") ?? (() => {
-		const material = new StandardMaterial("clothing-sleeve-material", scene);
-		material.diffuseColor = Color3.FromHexString("#1c2b5e");
-		material.specularColor.setAll(0.04);
-		return material;
-	})();
-	sleeve.material = shirtMaterial;
-	sleeve.isPickable = false;
-	// The roll at the hem.
-	const rollPath = Array.from({ length: angles + 1 }, (_, step) => {
-		const direction = new Vector3(Math.cos(angleOf(step)), 0, Math.sin(angleOf(step)));
-		return direction.scale(sleeveRadius(sleeveBottom, direction)).add(new Vector3(0, sleeveBottom + 0.004, 0));
-	});
-	const roll = CreateTube("clothing-sleeve-right-roll", { path: rollPath, radius: 0.007, tessellation: 12, cap: Mesh.NO_CAP }, scene);
-	roll.parent = cuff;
-	roll.material = shirtMaterial;
-	roll.isPickable = false;
-	flipNormals(roll);
-	// The sleeve belongs to the shirt: keep it on the body when the cuff is removed.
-	sleeve.setParent(body);
-	roll.setParent(body);
+	// Shirt sleeve: cut the arm surface on a straight line 6 mm above the cuff. Above it
+	// is shirt (armpit included), below it skin, with a rolled hem along the cut that
+	// hugs the arm and rests on the cuff's edge (see hemRightSleeve.ts).
+	const sleeveGap = 0.006;
+	if (body instanceof Mesh) hemRightSleeve(body, cuff.position.add(axis.scale(halfWidth + sleeveGap)), axis);
 	trim.backFaceCulling = false;
 	// Sew the flap and label onto the same curved surface so neither sinks
 	// into the fabric when the cuff is refit to a different contour.
