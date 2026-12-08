@@ -1,7 +1,7 @@
 export const naturalScriptVersion = 2;
 
 export const naturalProfessional = {
-	identification: "Profissional: Oi, tudo bem? Vou medir a sua pressão. Pode me dizer seu nome completo e a sua data de nascimento?",
+	identification: "Profissional: Olá, meu nome é Maria. Vou medir sua pressão arterial. Pode me dizer seu nome completo e sua data de nascimento?",
 	bladder: "Profissional: Antes de começar, você está com vontade de ir ao banheiro? A bexiga está vazia?",
 	exercise: "Profissional: Você fez algum exercício, caminhada ou fisioterapia nos últimos 90 minutos?",
 	intake: "Profissional: E nos últimos 30 minutos, tomou café ou bebida alcoólica, comeu alguma coisa ou fumou?",

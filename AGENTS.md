@@ -6,7 +6,7 @@ Build a Portuguese-language **“Simulador de medição de pressão arterial”*
 
 ## Planning Documents
 
-Use [the feature register](references/FEATURE_REGISTER.md) as the single source for current tasks, status, and open validation. Use [the implementation plan](references/IMPLEMENTATION_PLAN.md) for stable product scope and checklist mapping. Use [the clinical room visual specification](references/CLINICAL_ROOM_VISUAL_SPEC.md) for visual conventions. Do not maintain parallel task lists or copy implementation history into these documents.
+Use [the feature register](references/FEATURE_REGISTER.md) as the single source for current tasks, status, and open validation. Before working on feedback from the clinical review, read the matching proposal and acceptance criteria in [the clinical review plan](references/CLINICAL_REVIEW_PLAN.md). Check and update its status in the feature register. Use [the implementation plan](references/IMPLEMENTATION_PLAN.md) for stable product scope and checklist mapping. Use [the clinical room visual specification](references/CLINICAL_ROOM_VISUAL_SPEC.md) for visual conventions. Do not maintain parallel task lists or copy implementation history into these documents.
 
 ## Project Structure & Module Organization
 
