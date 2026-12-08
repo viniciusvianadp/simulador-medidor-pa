@@ -59,7 +59,7 @@ export class StartMenu {
 				<footer class="menu-footer"><span>${labels.footer}</span><span aria-hidden="true">PA / XR</span></footer>
 			</section>
 			<section class="session-bar" hidden aria-label="${labels.navigation}">
-				<div class="session-summary"><span class="session-indicator" aria-hidden="true"></span><div><p class="session-eyebrow">${labels.session}</p><h2 id="session-title" tabindex="-1">${labels.scenario}</h2><p id="session-patient"></p></div></div>
+				<div class="session-summary"><div><p class="session-eyebrow">${labels.session}</p><h2 id="session-title" tabindex="-1">${labels.scenario}</h2><p id="session-patient"></p></div></div>
 				<nav aria-label="${labels.navigation}"><button id="restart-button" class="button secondary" type="button">${labels.restart}</button><button id="back-button" class="button secondary" type="button">${labels.back}</button></nav>
 			</section>
 			<p class="session-hint" hidden>${labels.sessionHint}</p>

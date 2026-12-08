@@ -51,7 +51,7 @@ export function renderDebriefHtml(report: DebriefReport): string {
 		</div>
 		<div class="debrief-score-card">
 			<div class="debrief-score-num">${report.totalScore} / 100</div>
-			<div class="debrief-score-label">Pontuação geral (procedimento ${report.physicalScore} • medição ${report.measurementScore} • comunicação ${report.communicationScore})</div>
+			<div class="debrief-score-label">Pontuação geral (procedimento ${report.physicalScore} • medida ${report.measurementScore} • comunicação ${report.communicationScore})</div>
 		</div>
 
 		<div class="debrief-section">
@@ -60,7 +60,7 @@ export function renderDebriefHtml(report: DebriefReport): string {
 		</div>
 
 		<div class="debrief-section">
-			<h4 class="debrief-section-title">📈 Valores Registrados — medição ${report.measurementScore}/100</h4>
+			<h4 class="debrief-section-title">📈 Valores Registrados — medida ${report.measurementScore}/100</h4>
 			<ul class="debrief-list">
 				<li>${accuracyMark(readings.estimateAccurate)} Estimativa palpatória: ${reading(readings.recordedEstimate)} (referência do caso: ${readings.referenceSystolic} mmHg)</li>
 				<li>${accuracyMark(readings.systolicAccurate)} Sistólica: ${reading(readings.recordedSystolic)} (referência do caso: ${readings.referenceSystolic} mmHg)</li>

@@ -90,7 +90,7 @@ export class SimulationController {
 					status: "omitted",
 					timing: "omitted",
 					physicalStepAtExecution: null,
-					feedback: "Orientações do procedimento e repouso de 5 minutos não foram cumpridos antes da medição.",
+					feedback: "Orientações do procedimento e repouso de 5 minutos não foram cumpridos antes da medida.",
 				},
 				"inform-patient": {
 					stepId: "inform-patient",
@@ -244,7 +244,7 @@ export class SimulationController {
 		const found = issues.length ? ` Condições não atendidas: ${issues.map(item => item.description).join("; ")}.` : "";
 		const feedback = (isIdeal
 			? "Condições de preparo (bexiga, exercício e ingestão) checadas no momento ideal."
-			: "Condições de preparo checadas tardiamente (após iniciar a medição).") + found;
+			: "Condições de preparo checadas tardiamente (após iniciar a medida).") + found;
 		if (record) {
 			Object.assign(record, { status: "completed", timing: isIdeal ? "ideal" : "late", physicalStepAtExecution: state.currentStepId, feedback });
 		}
@@ -296,7 +296,7 @@ export class SimulationController {
 			const timing: CommunicationTiming = isIdeal ? "ideal" : "late";
 			const feedback = isIdeal
 				? "Condições de preparo (bexiga, exercício ≥90 min, ingestão ≥30 min) checadas no momento ideal."
-				: "Condições de preparo checadas tardiamente (após iniciar medição).";
+				: "Condições de preparo checadas tardiamente (após iniciar a medida).";
 
 			if (state.communicationRecords) {
 				state.communicationRecords["check-readiness"] = {
@@ -330,8 +330,8 @@ export class SimulationController {
 				? `repouso prolongado para ${Math.round(restMs / 60_000)} minutos, cobrindo o intervalo relatado pelo paciente`
 				: "repouso de 5 minutos";
 			const feedback = isIdeal
-				? `Orientações explicadas e ${restText} cumprido antes da medição.`
-				: "Orientações e repouso realizados tardiamente (após início da medição).";
+				? `Orientações explicadas e ${restText} cumprido antes da medida.`
+				: "Orientações e repouso realizados tardiamente (após início da medida).";
 
 			if (state.communicationRecords) {
 				state.communicationRecords["explain-and-rest"] = {

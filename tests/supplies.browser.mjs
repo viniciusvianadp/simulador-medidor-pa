@@ -158,15 +158,21 @@ try {
 	}
 	assert.equal(await evaluate("testApp.getSimulationSnapshot().completed"), true);
 	assert.equal(await evaluate("testApp.getInteractionManager()._chestpiece.isVisible"), false, "chestpiece leaves after auscultation");
+	// Once the cuff is off, everything used with it is put away, so nothing is left on the stand.
+	const cuffEquipment = `["fitted-cuff-sleeve"].map(name => testApp._scene.getMeshByName(name)?.isEnabled())
+		.concat(["sphygmo-root", "measurement-stand", "xr-pressure-board-root"].map(name => testApp._scene.getTransformNodeByName(name)?.isEnabled()))`;
+	assert.deepEqual(await evaluate(cuffEquipment), [false, false, false, false], "cuff, gauge, stand and pressure board are put away");
 
 	// --- A reset removes the visual completely and restores the props.
 	await run(() => testApp.resetSession("tutorial"));
 	assert.equal(await evaluate('!testApp._scene.getTransformNodeByName("stethoscope-chestpiece-root") && !testApp._scene.getMeshByName("stethoscope-chestpiece-tube")'), true);
 	assert.equal(await evaluate('!!testApp._scene.getMeshByName("alcohol-bottle-body") && !!testApp._scene.getMeshByName("cotton-dish-body")'), true);
 	assert.equal(await evaluate("testApp.getSimulationSnapshot().currentStepId"), "initial-hand-hygiene");
+	assert.deepEqual(await evaluate(`["fitted-cuff-sleeve"].map(name => testApp._scene.getMeshByName(name)?.isEnabled())
+		.concat(["sphygmo-root", "measurement-stand"].map(name => testApp._scene.getTransformNodeByName(name)?.isEnabled()))`), [true, true, true], "a reset brings the cuff equipment back");
 
 	assert.deepEqual(errors, [], "no page exceptions");
-	console.log("Supply props check passed: alcohol/cotton as disinfection target, the tape is absent, chestpiece on the cubital fossa during auscultation, removal and reset, no page exceptions.");
+	console.log("Supply props check passed: alcohol/cotton as disinfection target, the tape is absent, chestpiece on the cubital fossa during auscultation, cuff equipment put away after removal, removal and reset, no page exceptions.");
 } finally {
 	socket.close();
 }

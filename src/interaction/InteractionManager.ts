@@ -267,8 +267,15 @@ export class InteractionManager {
 				this._cottonReady = false;
 				break;
 			case "cuff-removed":
+				// The measurement is over: put away everything used with the cuff (gauge, bulb,
+				// valve, hoses, their stand and the pressure board) so only what the last
+				// steps need stays in the room. A reset brings them all back.
+				this._handInstruments?.release();
 				this._scene.getMeshByName("fitted-cuff-sleeve")?.setEnabled(false);
 				this._cuffHoses?.setEnabled(false);
+				this._scene.getTransformNodeByName("sphygmo-root")?.setEnabled(false);
+				this._measurementStand?.setEnabled(false);
+				this._xrPressureBoardRoot?.setEnabled(false);
 				break;
 			case "earpieces-placed":
 				// The learner wears the earpieces; there is no learner avatar to render them on.
@@ -347,7 +354,8 @@ export class InteractionManager {
 		if (bulb && valve) this._handInstruments = new HandInstruments(
 			bulb, valve, () => this._useInstrumentControl("instrument-bulb"),
 			() => this._useInstrumentControl("instrument-valve"),
-			() => Boolean(this._app.getSimulationSnapshot() && !this._app.getSimulationSnapshot()?.completed && this._app.getCurrentSimulationAction()?.type !== "earpieces-placed"),
+			// A put-away instrument (after the cuff comes off) cannot be grabbed by an unseen hand.
+			() => Boolean(sphygmomanometer.isEnabled() && this._app.getSimulationSnapshot() && !this._app.getSimulationSnapshot()?.completed && this._app.getCurrentSimulationAction()?.type !== "earpieces-placed"),
 			() => this._finishInstrumentFeedback(),
 		);
 		const cuff = this._scene.getMeshByName("fitted-cuff-sleeve");
@@ -1316,7 +1324,7 @@ export class InteractionManager {
 		const meshArm = mesh.metadata?.arm as "esquerdo" | "direito" | undefined;
 		if (["patient-arm", "patient-wrist", "cuff"].includes(logicalTarget)
 			&& meshArm && meshArm !== snapshot.config.arm) {
-			this._showFeedback(`Use o braço ${snapshot.config.arm} durante toda esta medição.`, false);
+			this._showFeedback(`Use o braço ${snapshot.config.arm} durante toda esta medida.`, false);
 			this._audio.playChime(false);
 			return false;
 		}
@@ -2333,7 +2341,7 @@ export class InteractionManager {
 		this._xrPressureBoardActive = pressureBoardActive;
 		this._xrPressureBoardRoot?.setEnabled(pressureBoardActive);
 		this._xrPressureBoardInstruction = !pressureBoardActive
-			? "Acompanhe a leitura do manguito durante a medição."
+			? "Acompanhe a leitura do manguito durante a medida."
 			: !guided ? "Use a pera e a válvula; anote a leitura no momento certo."
 			: action.type === "pulse-disappeared" ? "Infle com a pera até o pulso radial desaparecer."
 			: isPumpingStep ? "Segure a pera; afrouxe e aperte para inflar." : "Toque a válvula com o indicador da mão livre.";
@@ -2782,7 +2790,7 @@ export class InteractionManager {
 		ctx.font = "bold 32px 'Segoe UI', Arial, sans-serif";
 		ctx.fillText(`PONTUAÇÃO GERAL: ${report.totalScore} / 100`, 40, 112);
 		ctx.font = "22px 'Segoe UI', Arial, sans-serif";
-		ctx.fillText(`Procedimento ${report.physicalScore} • Medição ${report.measurementScore} • Comunicação ${report.communicationScore} • ${report.flawlessStepCount}/${report.physicalStepCount} etapas sem erros`, 40, 146, 944);
+		ctx.fillText(`Procedimento ${report.physicalScore} • Medida ${report.measurementScore} • Comunicação ${report.communicationScore} • ${report.flawlessStepCount}/${report.physicalStepCount} etapas sem erros`, 40, 146, 944);
 
 		const { readings } = report;
 		const reading = (value: number | null) => value === null ? "—" : `${value}`;

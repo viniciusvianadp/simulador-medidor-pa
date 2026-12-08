@@ -1,11 +1,11 @@
 export const labels = {
 	brand: "Prática clínica em realidade virtual",
-	title: "Simulador de medição de pressão arterial",
-	intro: "Prepare sua sessão e explore a medição pelo método auscultatório.",
+	title: "Simulador de medida da pressão arterial",
+	intro: "Prepare sua sessão e explore a medida pelo método auscultatório.",
 	setup: "Sua simulação",
 	scenarioLabel: "Procedimento",
 	scenario: "Método auscultatório",
-	scenarioDescription: "Medição com manguito, estetoscópio e paciente sentado.",
+	scenarioDescription: "Medida com manguito, estetoscópio e paciente sentado.",
 	patientLabel: "Paciente da sessão",
 	patientHint: "Por padrão, sorteia um caso fictício. Você pode escolher um paciente para repetir um caso específico.",
 	randomPatient: "Sortear paciente (padrão)",
@@ -17,7 +17,7 @@ export const labels = {
 	modeHint: "Sem orientação, a seta e as instruções de cada passo ficam ocultas e cliques no alvo errado contam como erro no relatório.",
 	beforeStart: "Antes de começar",
 	instructions: [
-		{ title: "Escolha um paciente", text: "Cada caso tem suas próprias características de medição." },
+		{ title: "Escolha um paciente", text: "Cada caso tem suas próprias características de medida." },
 		{ title: "Conheça o ambiente", text: "Explore a cena no navegador ou entre em realidade virtual com um dispositivo compatível." },
 		{ title: "Comece de novo quando precisar", text: "Reiniciar restaura o ambiente e apaga o progresso da sessão atual." },
 	],
