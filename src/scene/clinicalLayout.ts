@@ -50,6 +50,7 @@ export const clinicalLayout = {
 
 	// Apply only after the mannequin/chair pose helpers inspect source coordinates.
 	patientStationOffset: [-0.80, 0, 0] as Vec3,
+	palpationDesktopView: { position: [-0.72, eyeHeight, -1.58] as Vec3, lookAt: [-1.65, 1.27, -1.63] as Vec3 },
 	measurementStandOffset: [0.25, -0.13, 0.14] as Vec3,
 	supplyTableCenter: [-0.95, -1.90] as [number, number],
 	// The imported pump points along +X; face the shared station (+0.18 X, +0.40 Z).
@@ -76,7 +77,7 @@ export const clinicalLayout = {
 	/** Invisible interaction anchors on the patient's arms. */
 	anchors: {
 		forearm: { esquerdo: [-0.85, 0.85, -0.95] as Vec3, direito: [-0.98, 1.085, -1.5] as Vec3 },
-		wrist: { esquerdo: [-0.85, 0.85, -0.72] as Vec3, direito: [-0.98, 1.085, -1.72] as Vec3 },
+		wrist: { esquerdo: [-0.85, 0.85, -0.72] as Vec3, direito: [-0.87, 1.13, -1.486] as Vec3 },
 	},
 
 	soapDispenser: [0.792, 1.272, -2.391] as Vec3,

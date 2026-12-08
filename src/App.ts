@@ -751,7 +751,9 @@ export class App {
 	public moveToStation(station: StationId): void {
 		if (!this._scene) return;
 		const camera = this._scene.activeCamera;
-		const target = clinicalLayout.stations[station];
+		const target = station === "direito" && this.getGuidanceMode() === "tutorial"
+			&& this.getSimulationSnapshot()?.currentStepId === "estimate-systolic"
+			? clinicalLayout.palpationDesktopView : clinicalLayout.stations[station];
 		if (!camera || !target) return;
 		if (camera instanceof UniversalCamera) {
 			camera.position.fromArray(target.position);

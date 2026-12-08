@@ -440,7 +440,7 @@ export class InteractionManager {
 		this._touchRing = ring;
 		this._touchRingTexture = texture;
 
-		// Board-local size: the board is scaled 0.7, so this ring is about 4 cm across.
+		// The scene cue marks the palpation point in the tutorial.
 		const pulse = CreateTorus("radial-pulse-indicator", { diameter: 0.058, thickness: 0.009, tessellation: 32 }, this._scene);
 		const pulseMaterial = new StandardMaterial("radial-pulse-indicator-material", this._scene);
 		pulseMaterial.diffuseColor = Color3.FromHexString("#ff5b55");
@@ -589,15 +589,28 @@ export class InteractionManager {
 		const feeling = Boolean(snapshot && snapshot.currentStepId === "estimate-systolic"
 			&& action && palpatoryPressureActions.includes(action.type) && action.type !== "estimation-air-released");
 		this._pulsePalpable = feeling && snapshot!.instruments.cuffPressure < snapshot!.config.pressure.systolic;
-		indicator.setEnabled(feeling && board.isEnabled());
-		if (!feeling) return;
-		if (indicator.parent !== board) {
+		const tutorial = this._app.getGuidanceMode() === "tutorial";
+		const findingWrist = tutorial && snapshot?.currentStepId === "estimate-systolic"
+			&& action?.type === "radial-pulse-palpated";
+		indicator.setEnabled(tutorial ? findingWrist || feeling : feeling && board.isEnabled());
+		if (!findingWrist && !feeling) return;
+		if (tutorial) {
+			indicator.parent = null;
+			const wrist = this._scene.getMeshByName(`patient-wrist-${snapshot!.config.arm}`);
+			indicator.position.copyFrom(wrist?.getAbsolutePosition() ?? this._resolveTargetPosition("patient-wrist"));
+			indicator.position.y += 0.015;
+			indicator.rotation.set(0, 0, 0);
+		} else if (indicator.parent !== board) {
 			indicator.parent = board;
 			indicator.position.set((boardPulse.x / 768 - 0.5) * 0.54, 0.18 - (boardPulse.y / 512) * 0.36, -0.02);
-			// The torus lies flat; stand it up facing the board's readable side.
 			indicator.rotation.set(Math.PI / 2, 0, 0);
 		}
 		const material = indicator.material as StandardMaterial;
+		if (findingWrist) {
+			indicator.scaling.setAll(1);
+			material.emissiveColor.copyFrom(Color3.FromHexString("#16c7db"));
+			return;
+		}
 		if (!this._pulsePalpable) {
 			indicator.scaling.setAll(1);
 			material.emissiveColor.copyFrom(Color3.FromHexString("#546e7a"));
@@ -2270,11 +2283,14 @@ export class InteractionManager {
 			}</p>
 		` : "";
 		const estimateHints: Record<string, string> = {
-			"pulse-disappeared": "Infle com a pera enquanto palpa o pulso radial; confirme quando ele desaparecer.",
+			"pulse-disappeared": "Aperte a pera e observe o pulso no punho. Quando o pulso parar, confirme o desaparecimento.",
 			"slow-deflation-performed": "Abra a válvula para desinflar lentamente, mantendo a palpação.",
 			"pulse-reappearance-recorded": "Quando o pulso voltar, pause a deflação e registre a pressão exibida.",
 		};
-		const estimateGuidanceHtml = guided && step.id === "estimate-systolic" && estimateHints[action.type] ? `
+		const findingWrist = guided && action.type === "radial-pulse-palpated";
+		const estimateGuidanceHtml = findingWrist ? `
+			<p class="step-detail step-pressure-guidance">Confira se o manômetro marca 0 mmHg. No computador, clique no ponto marcado no punho para iniciar a palpação simulada. No XR, toque esse ponto com o indicador.</p>
+		` : guided && step.id === "estimate-systolic" && estimateHints[action.type] ? `
 			<p class="step-detail step-pressure-guidance">Pulso radial: <strong id="hud-pulse-state">${pressureNow < snapshot.config.pressure.systolic ? "palpável" : "ausente"}</strong>. ${estimateHints[action.type]}</p>
 		` : "";
 		const disinfectionHtml = guided && disinfecting ? `
@@ -2307,7 +2323,7 @@ export class InteractionManager {
 				<button id="hud-deflation-control" class="step-action-button secondary" type="button">${deflationControlLabel}</button>
 			</div>
 		` : "";
-		const pressureHtml = pressurePhase ? `
+		const pressureHtml = pressurePhase || findingWrist ? `
 			<p class="step-detail">Pressão no manguito: <strong id="hud-cuff-pressure-value">${Math.round(pressureNow)} mmHg</strong></p>
 		` : "";
 		const pressureBoardActive = pressurePhase;
@@ -2329,7 +2345,7 @@ export class InteractionManager {
 			if (auscultating) boardControls.push({ label: "👂 Confirmar ausculta", logicalTarget: "note-auscultation" });
 		}
 		this._xrPressureBoardControls = boardControls;
-		this._xrPressureBoardPulse = step.id === "estimate-systolic" && palpatoryPressureActions.includes(action.type)
+		this._xrPressureBoardPulse = this._app.getGuidanceMode() !== "tutorial" && step.id === "estimate-systolic" && palpatoryPressureActions.includes(action.type)
 			&& action.type !== "estimation-air-released";
 		this._positionXrPressureBoard();
 		this._renderXrPressureBoard(pressureNow);
@@ -2359,7 +2375,7 @@ export class InteractionManager {
 			<p class="step-detail">${detail}</p>
 
 			${pressureHtml}
-			${this._sphygmomanometerPositioned && (pressureInteractionSteps.includes(step.id) || step.id === "estimate-systolic") ? `<p class="step-detail">Em XR, feche a mão perto da pera para pegá-la; afrouxe e aperte os dedos para bombear (+10 mmHg). Abra a mão por um instante para devolvê-la à mesa. Toque a válvula metálica com o indicador da mão livre para iniciar, pausar ou retomar a deflação. No computador, clique na pera ou na válvula.</p>` : ""}
+			${this._sphygmomanometerPositioned && pressureInteractionSteps.includes(step.id) ? `<p class="step-detail">Em XR, feche a mão perto da pera para pegá-la; afrouxe e aperte os dedos para bombear (+10 mmHg). Abra a mão por um instante para devolvê-la à mesa. Toque a válvula metálica com o indicador da mão livre para iniciar, pausar ou retomar a deflação. No computador, clique na pera ou na válvula.</p>` : ""}
 			${firstSoundHint}
 			${disinfectionHtml}
 			${estimateGuidanceHtml}

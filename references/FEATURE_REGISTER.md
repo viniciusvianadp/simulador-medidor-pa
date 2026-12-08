@@ -28,8 +28,8 @@ O [plano de revisão](CLINICAL_REVIEW_PLAN.md) descreve as propostas e os crité
 | --- | --- | --- |
 | R7 | Apresentação do profissional | Abertura implementada no tutorial com síntese de voz e legenda. Gravação e ação na avaliação pendentes. |
 | R8 | Conversa com menos cliques | Aberto |
-| R9 | Estimativa palpatoria visível | Aberto |
-| R10 | Visibilidade do manômetro e início pela pera | Aberto |
+| R9 | Estimativa palpatória visível | Tutorial verificado no Chromium desktop, do zero ao registro do reaparecimento. O emulador confirmou o indicador no punho e o avanço por seleção à distância. Pendentes: revisão da gravação contínua com a docente, teste de leitura e alcance no headset físico e decisão sobre exigir contato com o punho durante a insuflação em XR. |
+| R10 | Visibilidade do manômetro e início pela pera | Em análise. A pera já inicia a insuflação após o alinhamento do manômetro e a palpação inicial. Falta avaliar como orientar o alinhamento sem exigir um clique no relógio e comparar a leitura no manguito e na mesa. |
 | R11 | Identificação dos apoios | Aberto |
 | R12 | Curvatura da mangueira | Aberto |
 | R13 | Destaque às ações clínicas | Aberto |

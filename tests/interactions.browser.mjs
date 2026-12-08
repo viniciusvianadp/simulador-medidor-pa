@@ -225,6 +225,38 @@ try {
 		return { confirm: html.includes("Pulso desapareceu"), state: document.querySelector("#hud-pulse-state")?.textContent };
 	}), { confirm: true, state: "palpável" });
 
+	await run(() => testApp.resetSession("tutorial"));
+	await run(() => { testApp._scene.activeCamera.position.set(3, 1.6, 3); });
+	assert.equal(await walkTo("radial-pulse-palpated"), true);
+	assert.deepEqual(await run(() => {
+		const manager = testApp.getInteractionManager(), scene = testApp._scene;
+		testApp.moveToStation("direito");
+		manager._updatePulseIndicator();
+		const wrist = scene.getMeshByName("patient-wrist-direito");
+		const marked = manager._pulseIndicator.isEnabled() && !manager._pulseIndicator.parent
+			&& manager._pulseIndicator.position.subtract(wrist.getAbsolutePosition()).length() < 0.03;
+		const zero = testApp.getSimulationSnapshot().instruments.cuffPressure;
+		const clicked = manager.handleMeshInteraction(wrist);
+		manager._updatePulseIndicator();
+		const palpable = manager._pulsePalpable;
+		for (let i = 0; i < 30 && manager._pulsePalpable; i++) {
+			document.querySelector("#hud-inflate-button").click();
+			manager._updatePulseIndicator();
+		}
+		const absent = !manager._pulsePalpable && manager._pulseIndicator.isEnabled();
+		document.querySelector("#hud-confirm-action").click();
+		manager.handleMeshInteraction(scene.getMeshByName("instrument-valve"));
+		const pressure = testApp.getSimulationSnapshot().config.pressure.systolic - 1;
+		testApp.advanceSimulatedTime((testApp.getSimulationSnapshot().instruments.cuffPressure - pressure) * 500);
+		testApp._simulation.advancePressure(testApp.getSimulatedTime());
+		manager._updatePulseIndicator();
+		const returned = manager._pulsePalpable;
+		document.querySelector("#hud-deflation-control").click();
+		document.querySelector("#hud-confirm-action").click();
+		const recorded = testApp.getSimulationSnapshot().observations["estimate-systolic:pulse-reappearance-recorded"];
+		return { marked, zero, clicked, palpable, absent, returned, recordedEstimate: Math.abs(recorded - pressure) <= 1 };
+	}), { marked: true, zero: 0, clicked: true, palpable: true, absent: true, returned: true, recordedEstimate: true });
+
 	assert.equal(await walkTo("cubital-artery-palpated"), true);
 	assert.equal((await hold("fossa", 1100)).action, "chestpiece-placed");
 	assert.equal((await hold("fossa", 1100)).action, "chestpiece-placed", "the same touch must be lifted before it counts again");
