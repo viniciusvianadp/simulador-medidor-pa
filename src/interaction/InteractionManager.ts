@@ -147,7 +147,6 @@ export class InteractionManager {
 	private _sphygmomanometerPositioned = false;
 	private _instrumentControls: Mesh[] = [];
 	private _instrumentFeedback: { mesh: Mesh; rest: Vector3; rotation: Quaternion; startedAt: number } | null = null;
-	private _measurementStand: TransformNode | null = null;
 	private _cuffHoses: TransformNode | null = null;
 	private _handInstruments: HandInstruments | null = null;
 	private _xrDialogueTargets: Mesh[] = [];
@@ -274,7 +273,6 @@ export class InteractionManager {
 				this._scene.getMeshByName("fitted-cuff-sleeve")?.setEnabled(false);
 				this._cuffHoses?.setEnabled(false);
 				this._scene.getTransformNodeByName("sphygmo-root")?.setEnabled(false);
-				this._measurementStand?.setEnabled(false);
 				this._xrPressureBoardRoot?.setEnabled(false);
 				break;
 			case "earpieces-placed":
@@ -303,8 +301,15 @@ export class InteractionManager {
 		cuff.computeWorldMatrix(true);
 		const towardShoulder = cuff.getDirection(Vector3.Up()).normalize();
 		const halfCuff = 0.065;
-		const belowCuff = 0.045; // clears the 2.4 cm chestpiece radius with a little room
-		return cuff.getAbsolutePosition().subtract(towardShoulder.scale(halfCuff + belowCuff));
+		const belowCuff = 0.045;
+		// Keep the listener distal to the cuff and lift it into view above the forearm.
+		const towardLearner = this._scene.activeCamera?.getDirection(Vector3.Forward()).scale(-1) ?? Vector3.Forward();
+		towardLearner.y = 0;
+		towardLearner.normalize();
+		return cuff.getAbsolutePosition()
+			.subtract(towardShoulder.scale(halfCuff + belowCuff))
+			.add(towardLearner.scale(0.035))
+			.add(Vector3.Up().scale(0.018));
 	}
 	private _moveSphygmomanometerNearPatient(): void {
 		if (this._sphygmomanometerPositioned) return;
@@ -314,39 +319,6 @@ export class InteractionManager {
 		if (!sphygmomanometer || !arm) return;
 		arm.computeWorldMatrix(true);
 
-		// Place the model's visible bounds, rather than its offset GLB origin.
-		// The stand is forward of the supported arm, clear of the wrist approach.
-		const center = arm.getAbsolutePosition().add(Vector3.FromArray(clinicalLayout.measurementStandOffset));
-		sphygmomanometer.rotation.y = 0;
-		sphygmomanometer.computeWorldMatrix(true);
-		const bounds = sphygmomanometer.getHierarchyBoundingVectors(true);
-		sphygmomanometer.position.addInPlace(new Vector3(
-			center.x - (bounds.min.x + bounds.max.x) / 2,
-			center.y - bounds.min.y,
-			center.z - (bounds.min.z + bounds.max.z) / 2,
-		));
-		sphygmomanometer.computeWorldMatrix(true);
-		const stand = new TransformNode("measurement-stand", this._scene);
-		stand.position.copyFrom(center);
-		const material = new StandardMaterial("measurement-stand-material", this._scene);
-		material.diffuseColor = Color3.FromHexString("#b9c7c7");
-		const top = CreateBox("measurement-stand-top", { width: 0.34, height: 0.025, depth: 0.30 }, this._scene);
-		top.parent = stand;
-		top.position.y = -0.014;
-		top.material = material;
-		top.isPickable = true;
-		top.metadata = { logicalTarget: "instrument-work-surface" };
-		const post = CreateCylinder("measurement-stand-post", { diameter: 0.035, height: center.y - 0.06 }, this._scene);
-		post.parent = stand;
-		post.position.y = -(center.y + 0.06) / 2;
-		post.material = material;
-		post.isPickable = false;
-		const foot = CreateCylinder("measurement-stand-foot", { diameter: 0.24, height: 0.025 }, this._scene);
-		foot.parent = stand;
-		foot.position.y = 0.025 - center.y;
-		foot.material = material;
-		foot.isPickable = false;
-		this._measurementStand = stand;
 		this._sphygmomanometerPositioned = true;
 		this._instrumentControls = splitSphygmomanometer(sphygmomanometer);
 		const bulb = this._instrumentControls.find(mesh => mesh.name === "instrument-bulb");
@@ -361,7 +333,8 @@ export class InteractionManager {
 		const cuff = this._scene.getMeshByName("fitted-cuff-sleeve");
 		if (cuff instanceof Mesh) {
 			cuff.setEnabled(true);
-			this._cuffHoses = connectCuffInstrument(cuff, sphygmomanometer);
+			this._cuffHoses = connectCuffInstrument(cuff, sphygmomanometer,
+				arm.getAbsolutePosition().add(Vector3.FromArray(clinicalLayout.measurementStandOffset)));
 		}
 	}
 
@@ -2911,8 +2884,6 @@ export class InteractionManager {
 		this._handInstruments = null;
 		// The physical instrument is scene-owned and reused by the XR restart panel.
 		this._instrumentControls = [];
-		this._measurementStand?.dispose(false, true);
-		this._measurementStand = null;
 		this._cuffHoses?.dispose(false, true);
 		this._cuffHoses = null;
 		this._chestpiece.dispose();

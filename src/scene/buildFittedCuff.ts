@@ -158,7 +158,8 @@ export function buildFittedCuff(scene: Scene, patient: TransformNode): Mesh {
 	cuff.refreshBoundingInfo();
 
 	const hoseX = fabricRadius(-halfWidth, Vector3.Right());
-	cuff.metadata = { assetId: "fitted-cuff-sleeve", logicalTarget: "cuff", arm: "direito", hosePorts: [[hoseX, -halfWidth, -0.009], [hoseX, -halfWidth, 0.009]] };
+	const dialMount = [fabricRadius(0, Vector3.Right()), 0, 0];
+	cuff.metadata = { dialMount, assetId: "fitted-cuff-sleeve", logicalTarget: "cuff", arm: "direito", hosePorts: [[hoseX, -halfWidth, -0.009], [hoseX, -halfWidth, 0.009]] };
 	cuff.isPickable = true;
 	const fabric = new StandardMaterial("fitted-cuff-fabric", scene);
 	fabric.diffuseColor = Color3.White();

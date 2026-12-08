@@ -62,6 +62,8 @@ This backlog captures issues reported during a walkthrough of the current single
 
 ### B6. Refine the sphygmomanometer's exact position — in progress
 
+The December 8 reference places the analog dial on the fitted cuff. Its dial face aligns with the outward sleeve normal and its housing rests against the fabric, with a short connection to the cuff port. The bulb now rests on its white side table in the original forearm-relative position. The bulb hose exits the table-facing edge of the cuff and curves toward the valve and the upper dial edge tilts toward the sleeve. Desktop visual and headset checks are pending.
+
 **Observed:** The manometer is now closer to the patient's arm, but its exact placement still needs visual tuning from the learner's viewpoint.
 
 **Expected:** The manometer sits in a believable, reachable position beside the supported arm, with its face and pressure readout visible and unobstructed. Keep the current single-arm workflow; cuff visuals remain deferred.
