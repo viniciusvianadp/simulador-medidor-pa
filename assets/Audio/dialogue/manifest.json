@@ -10,9 +10,9 @@
     {
       "id": "neural-br-edge-v2-r18-p0-professional-identification",
       "profile": "shared",
-      "text": "Profissional: Oi, tudo bem? Vou medir a sua pressão. Pode me dizer seu nome completo e a sua data de nascimento?",
-      "spokenText": "Oi, tudo bem? Vou medir a sua pressão. Pode me dizer seu nome completo e a sua data de nascimento?",
-      "voice": "pt-BR-AntonioNeural",
+      "text": "Profissional: Olá, meu nome é Maria. Vou medir sua pressão arterial. Pode me dizer seu nome completo e sua data de nascimento?",
+      "spokenText": "Olá, meu nome é Maria. Vou medir sua pressão arterial. Pode me dizer seu nome completo e sua data de nascimento?",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": false,
       "prosody": {
         "rate": "+18%",
@@ -25,7 +25,7 @@
       "profile": "shared",
       "text": "Profissional: Antes de começar, você está com vontade de ir ao banheiro? A bexiga está vazia?",
       "spokenText": "Antes de começar, você está com vontade de ir ao banheiro? A bexiga está vazia?",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": false,
       "prosody": {
         "rate": "+18%",
@@ -38,7 +38,7 @@
       "profile": "shared",
       "text": "Profissional: Você fez algum exercício, caminhada ou fisioterapia nos últimos 90 minutos?",
       "spokenText": "Você fez algum exercício, caminhada ou fisioterapia nos últimos 90 minutos?",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": false,
       "prosody": {
         "rate": "+18%",
@@ -51,7 +51,7 @@
       "profile": "shared",
       "text": "Profissional: E nos últimos 30 minutos, tomou café ou bebida alcoólica, comeu alguma coisa ou fumou?",
       "spokenText": "E nos últimos 30 minutos, tomou café ou bebida alcoólica, comeu alguma coisa ou fumou?",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": false,
       "prosody": {
         "rate": "+18%",
@@ -62,9 +62,9 @@
     {
       "id": "neural-br-edge-v2-r18-p0-professional-explanation",
       "profile": "shared",
-      "text": "Profissional: Tudo bem. Agora vou pedir que descanse por cinco minutos. Durante a medição, fique em silêncio, tá bem? Ficou alguma dúvida?",
-      "spokenText": "Tudo bem. Agora vou pedir que descanse por cinco minutos. Durante a medição, fique em silêncio, tá bem? Ficou alguma dúvida?",
-      "voice": "pt-BR-AntonioNeural",
+      "text": "Profissional: Tudo bem. Agora vou pedir que descanse por cinco minutos. Durante a medida, fique em silêncio, tá bem? Ficou alguma dúvida?",
+      "spokenText": "Tudo bem. Agora vou pedir que descanse por cinco minutos. Durante a medida, fique em silêncio, tá bem? Ficou alguma dúvida?",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": false,
       "prosody": {
         "rate": "+18%",
@@ -77,7 +77,7 @@
       "profile": "shared",
       "text": "Repouso de cinco minutos: tempo simulado avançado automaticamente.",
       "spokenText": "Repouso de cinco minutos: tempo simulado avançado automaticamente.",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": false,
       "prosody": {
         "rate": "+18%",
@@ -168,7 +168,7 @@
       "profile": "shared",
       "text": "Profissional: Sua pressão medida foi 118 por 66 milímetros de mercúrio.",
       "spokenText": "Sua pressão medida foi 118 por 66 milímetros de mercúrio.",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": false,
       "prosody": {
         "rate": "+18%",
@@ -259,7 +259,7 @@
       "profile": "shared",
       "text": "Profissional: Sua pressão medida foi 158 por 94 milímetros de mercúrio.",
       "spokenText": "Sua pressão medida foi 158 por 94 milímetros de mercúrio.",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": false,
       "prosody": {
         "rate": "+18%",
@@ -350,7 +350,7 @@
       "profile": "shared",
       "text": "Profissional: Sua pressão medida foi 96 por 58 milímetros de mercúrio.",
       "spokenText": "Sua pressão medida foi 96 por 58 milímetros de mercúrio.",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": false,
       "prosody": {
         "rate": "+18%",
@@ -441,7 +441,7 @@
       "profile": "shared",
       "text": "Profissional: Sua pressão medida foi 126 por 72 milímetros de mercúrio. Os sons persistiram até zero; o abafamento foi registrado.",
       "spokenText": "Sua pressão medida foi 126 por 72 milímetros de mercúrio. Os sons persistiram até zero; o abafamento foi registrado.",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": false,
       "prosody": {
         "rate": "+18%",
@@ -532,7 +532,7 @@
       "profile": "shared",
       "text": "Profissional: Sua pressão medida foi 110 por 70 milímetros de mercúrio.",
       "spokenText": "Sua pressão medida foi 110 por 70 milímetros de mercúrio.",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": false,
       "prosody": {
         "rate": "+18%",
@@ -545,7 +545,7 @@
       "profile": "shared",
       "text": "@results-prefix",
       "spokenText": "Sua pressão medida foi",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -558,7 +558,7 @@
       "profile": "shared",
       "text": "@results-por",
       "spokenText": "por",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -571,7 +571,7 @@
       "profile": "shared",
       "text": "@results-unit",
       "spokenText": "milímetros de mercúrio.",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -584,7 +584,7 @@
       "profile": "shared",
       "text": "@results-persistent",
       "spokenText": "Os sons persistiram até zero; o abafamento foi registrado.",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -597,7 +597,7 @@
       "profile": "shared",
       "text": "@number-0",
       "spokenText": "zero",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -610,7 +610,7 @@
       "profile": "shared",
       "text": "@number-1",
       "spokenText": "um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -623,7 +623,7 @@
       "profile": "shared",
       "text": "@number-2",
       "spokenText": "dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -636,7 +636,7 @@
       "profile": "shared",
       "text": "@number-3",
       "spokenText": "três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -649,7 +649,7 @@
       "profile": "shared",
       "text": "@number-4",
       "spokenText": "quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -662,7 +662,7 @@
       "profile": "shared",
       "text": "@number-5",
       "spokenText": "cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -675,7 +675,7 @@
       "profile": "shared",
       "text": "@number-6",
       "spokenText": "seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -688,7 +688,7 @@
       "profile": "shared",
       "text": "@number-7",
       "spokenText": "sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -701,7 +701,7 @@
       "profile": "shared",
       "text": "@number-8",
       "spokenText": "oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -714,7 +714,7 @@
       "profile": "shared",
       "text": "@number-9",
       "spokenText": "nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -727,7 +727,7 @@
       "profile": "shared",
       "text": "@number-10",
       "spokenText": "dez",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -740,7 +740,7 @@
       "profile": "shared",
       "text": "@number-11",
       "spokenText": "onze",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -753,7 +753,7 @@
       "profile": "shared",
       "text": "@number-12",
       "spokenText": "doze",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -766,7 +766,7 @@
       "profile": "shared",
       "text": "@number-13",
       "spokenText": "treze",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -779,7 +779,7 @@
       "profile": "shared",
       "text": "@number-14",
       "spokenText": "catorze",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -792,7 +792,7 @@
       "profile": "shared",
       "text": "@number-15",
       "spokenText": "quinze",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -805,7 +805,7 @@
       "profile": "shared",
       "text": "@number-16",
       "spokenText": "dezesseis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -818,7 +818,7 @@
       "profile": "shared",
       "text": "@number-17",
       "spokenText": "dezessete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -831,7 +831,7 @@
       "profile": "shared",
       "text": "@number-18",
       "spokenText": "dezoito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -844,7 +844,7 @@
       "profile": "shared",
       "text": "@number-19",
       "spokenText": "dezenove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -857,7 +857,7 @@
       "profile": "shared",
       "text": "@number-20",
       "spokenText": "vinte",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -870,7 +870,7 @@
       "profile": "shared",
       "text": "@number-21",
       "spokenText": "vinte e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -883,7 +883,7 @@
       "profile": "shared",
       "text": "@number-22",
       "spokenText": "vinte e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -896,7 +896,7 @@
       "profile": "shared",
       "text": "@number-23",
       "spokenText": "vinte e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -909,7 +909,7 @@
       "profile": "shared",
       "text": "@number-24",
       "spokenText": "vinte e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -922,7 +922,7 @@
       "profile": "shared",
       "text": "@number-25",
       "spokenText": "vinte e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -935,7 +935,7 @@
       "profile": "shared",
       "text": "@number-26",
       "spokenText": "vinte e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -948,7 +948,7 @@
       "profile": "shared",
       "text": "@number-27",
       "spokenText": "vinte e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -961,7 +961,7 @@
       "profile": "shared",
       "text": "@number-28",
       "spokenText": "vinte e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -974,7 +974,7 @@
       "profile": "shared",
       "text": "@number-29",
       "spokenText": "vinte e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -987,7 +987,7 @@
       "profile": "shared",
       "text": "@number-30",
       "spokenText": "trinta",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1000,7 +1000,7 @@
       "profile": "shared",
       "text": "@number-31",
       "spokenText": "trinta e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1013,7 +1013,7 @@
       "profile": "shared",
       "text": "@number-32",
       "spokenText": "trinta e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1026,7 +1026,7 @@
       "profile": "shared",
       "text": "@number-33",
       "spokenText": "trinta e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1039,7 +1039,7 @@
       "profile": "shared",
       "text": "@number-34",
       "spokenText": "trinta e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1052,7 +1052,7 @@
       "profile": "shared",
       "text": "@number-35",
       "spokenText": "trinta e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1065,7 +1065,7 @@
       "profile": "shared",
       "text": "@number-36",
       "spokenText": "trinta e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1078,7 +1078,7 @@
       "profile": "shared",
       "text": "@number-37",
       "spokenText": "trinta e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1091,7 +1091,7 @@
       "profile": "shared",
       "text": "@number-38",
       "spokenText": "trinta e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1104,7 +1104,7 @@
       "profile": "shared",
       "text": "@number-39",
       "spokenText": "trinta e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1117,7 +1117,7 @@
       "profile": "shared",
       "text": "@number-40",
       "spokenText": "quarenta",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1130,7 +1130,7 @@
       "profile": "shared",
       "text": "@number-41",
       "spokenText": "quarenta e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1143,7 +1143,7 @@
       "profile": "shared",
       "text": "@number-42",
       "spokenText": "quarenta e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1156,7 +1156,7 @@
       "profile": "shared",
       "text": "@number-43",
       "spokenText": "quarenta e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1169,7 +1169,7 @@
       "profile": "shared",
       "text": "@number-44",
       "spokenText": "quarenta e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1182,7 +1182,7 @@
       "profile": "shared",
       "text": "@number-45",
       "spokenText": "quarenta e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1195,7 +1195,7 @@
       "profile": "shared",
       "text": "@number-46",
       "spokenText": "quarenta e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1208,7 +1208,7 @@
       "profile": "shared",
       "text": "@number-47",
       "spokenText": "quarenta e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1221,7 +1221,7 @@
       "profile": "shared",
       "text": "@number-48",
       "spokenText": "quarenta e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1234,7 +1234,7 @@
       "profile": "shared",
       "text": "@number-49",
       "spokenText": "quarenta e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1247,7 +1247,7 @@
       "profile": "shared",
       "text": "@number-50",
       "spokenText": "cinquenta",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1260,7 +1260,7 @@
       "profile": "shared",
       "text": "@number-51",
       "spokenText": "cinquenta e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1273,7 +1273,7 @@
       "profile": "shared",
       "text": "@number-52",
       "spokenText": "cinquenta e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1286,7 +1286,7 @@
       "profile": "shared",
       "text": "@number-53",
       "spokenText": "cinquenta e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1299,7 +1299,7 @@
       "profile": "shared",
       "text": "@number-54",
       "spokenText": "cinquenta e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1312,7 +1312,7 @@
       "profile": "shared",
       "text": "@number-55",
       "spokenText": "cinquenta e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1325,7 +1325,7 @@
       "profile": "shared",
       "text": "@number-56",
       "spokenText": "cinquenta e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1338,7 +1338,7 @@
       "profile": "shared",
       "text": "@number-57",
       "spokenText": "cinquenta e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1351,7 +1351,7 @@
       "profile": "shared",
       "text": "@number-58",
       "spokenText": "cinquenta e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1364,7 +1364,7 @@
       "profile": "shared",
       "text": "@number-59",
       "spokenText": "cinquenta e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1377,7 +1377,7 @@
       "profile": "shared",
       "text": "@number-60",
       "spokenText": "sessenta",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1390,7 +1390,7 @@
       "profile": "shared",
       "text": "@number-61",
       "spokenText": "sessenta e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1403,7 +1403,7 @@
       "profile": "shared",
       "text": "@number-62",
       "spokenText": "sessenta e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1416,7 +1416,7 @@
       "profile": "shared",
       "text": "@number-63",
       "spokenText": "sessenta e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1429,7 +1429,7 @@
       "profile": "shared",
       "text": "@number-64",
       "spokenText": "sessenta e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1442,7 +1442,7 @@
       "profile": "shared",
       "text": "@number-65",
       "spokenText": "sessenta e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1455,7 +1455,7 @@
       "profile": "shared",
       "text": "@number-66",
       "spokenText": "sessenta e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1468,7 +1468,7 @@
       "profile": "shared",
       "text": "@number-67",
       "spokenText": "sessenta e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1481,7 +1481,7 @@
       "profile": "shared",
       "text": "@number-68",
       "spokenText": "sessenta e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1494,7 +1494,7 @@
       "profile": "shared",
       "text": "@number-69",
       "spokenText": "sessenta e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1507,7 +1507,7 @@
       "profile": "shared",
       "text": "@number-70",
       "spokenText": "setenta",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1520,7 +1520,7 @@
       "profile": "shared",
       "text": "@number-71",
       "spokenText": "setenta e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1533,7 +1533,7 @@
       "profile": "shared",
       "text": "@number-72",
       "spokenText": "setenta e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1546,7 +1546,7 @@
       "profile": "shared",
       "text": "@number-73",
       "spokenText": "setenta e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1559,7 +1559,7 @@
       "profile": "shared",
       "text": "@number-74",
       "spokenText": "setenta e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1572,7 +1572,7 @@
       "profile": "shared",
       "text": "@number-75",
       "spokenText": "setenta e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1585,7 +1585,7 @@
       "profile": "shared",
       "text": "@number-76",
       "spokenText": "setenta e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1598,7 +1598,7 @@
       "profile": "shared",
       "text": "@number-77",
       "spokenText": "setenta e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1611,7 +1611,7 @@
       "profile": "shared",
       "text": "@number-78",
       "spokenText": "setenta e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1624,7 +1624,7 @@
       "profile": "shared",
       "text": "@number-79",
       "spokenText": "setenta e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1637,7 +1637,7 @@
       "profile": "shared",
       "text": "@number-80",
       "spokenText": "oitenta",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1650,7 +1650,7 @@
       "profile": "shared",
       "text": "@number-81",
       "spokenText": "oitenta e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1663,7 +1663,7 @@
       "profile": "shared",
       "text": "@number-82",
       "spokenText": "oitenta e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1676,7 +1676,7 @@
       "profile": "shared",
       "text": "@number-83",
       "spokenText": "oitenta e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1689,7 +1689,7 @@
       "profile": "shared",
       "text": "@number-84",
       "spokenText": "oitenta e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1702,7 +1702,7 @@
       "profile": "shared",
       "text": "@number-85",
       "spokenText": "oitenta e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1715,7 +1715,7 @@
       "profile": "shared",
       "text": "@number-86",
       "spokenText": "oitenta e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1728,7 +1728,7 @@
       "profile": "shared",
       "text": "@number-87",
       "spokenText": "oitenta e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1741,7 +1741,7 @@
       "profile": "shared",
       "text": "@number-88",
       "spokenText": "oitenta e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1754,7 +1754,7 @@
       "profile": "shared",
       "text": "@number-89",
       "spokenText": "oitenta e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1767,7 +1767,7 @@
       "profile": "shared",
       "text": "@number-90",
       "spokenText": "noventa",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1780,7 +1780,7 @@
       "profile": "shared",
       "text": "@number-91",
       "spokenText": "noventa e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1793,7 +1793,7 @@
       "profile": "shared",
       "text": "@number-92",
       "spokenText": "noventa e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1806,7 +1806,7 @@
       "profile": "shared",
       "text": "@number-93",
       "spokenText": "noventa e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1819,7 +1819,7 @@
       "profile": "shared",
       "text": "@number-94",
       "spokenText": "noventa e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1832,7 +1832,7 @@
       "profile": "shared",
       "text": "@number-95",
       "spokenText": "noventa e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1845,7 +1845,7 @@
       "profile": "shared",
       "text": "@number-96",
       "spokenText": "noventa e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1858,7 +1858,7 @@
       "profile": "shared",
       "text": "@number-97",
       "spokenText": "noventa e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1871,7 +1871,7 @@
       "profile": "shared",
       "text": "@number-98",
       "spokenText": "noventa e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1884,7 +1884,7 @@
       "profile": "shared",
       "text": "@number-99",
       "spokenText": "noventa e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1897,7 +1897,7 @@
       "profile": "shared",
       "text": "@number-100",
       "spokenText": "cem",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1910,7 +1910,7 @@
       "profile": "shared",
       "text": "@number-101",
       "spokenText": "cento e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1923,7 +1923,7 @@
       "profile": "shared",
       "text": "@number-102",
       "spokenText": "cento e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1936,7 +1936,7 @@
       "profile": "shared",
       "text": "@number-103",
       "spokenText": "cento e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1949,7 +1949,7 @@
       "profile": "shared",
       "text": "@number-104",
       "spokenText": "cento e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1962,7 +1962,7 @@
       "profile": "shared",
       "text": "@number-105",
       "spokenText": "cento e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1975,7 +1975,7 @@
       "profile": "shared",
       "text": "@number-106",
       "spokenText": "cento e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -1988,7 +1988,7 @@
       "profile": "shared",
       "text": "@number-107",
       "spokenText": "cento e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2001,7 +2001,7 @@
       "profile": "shared",
       "text": "@number-108",
       "spokenText": "cento e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2014,7 +2014,7 @@
       "profile": "shared",
       "text": "@number-109",
       "spokenText": "cento e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2027,7 +2027,7 @@
       "profile": "shared",
       "text": "@number-110",
       "spokenText": "cento e dez",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2040,7 +2040,7 @@
       "profile": "shared",
       "text": "@number-111",
       "spokenText": "cento e onze",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2053,7 +2053,7 @@
       "profile": "shared",
       "text": "@number-112",
       "spokenText": "cento e doze",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2066,7 +2066,7 @@
       "profile": "shared",
       "text": "@number-113",
       "spokenText": "cento e treze",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2079,7 +2079,7 @@
       "profile": "shared",
       "text": "@number-114",
       "spokenText": "cento e catorze",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2092,7 +2092,7 @@
       "profile": "shared",
       "text": "@number-115",
       "spokenText": "cento e quinze",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2105,7 +2105,7 @@
       "profile": "shared",
       "text": "@number-116",
       "spokenText": "cento e dezesseis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2118,7 +2118,7 @@
       "profile": "shared",
       "text": "@number-117",
       "spokenText": "cento e dezessete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2131,7 +2131,7 @@
       "profile": "shared",
       "text": "@number-118",
       "spokenText": "cento e dezoito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2144,7 +2144,7 @@
       "profile": "shared",
       "text": "@number-119",
       "spokenText": "cento e dezenove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2157,7 +2157,7 @@
       "profile": "shared",
       "text": "@number-120",
       "spokenText": "cento e vinte",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2170,7 +2170,7 @@
       "profile": "shared",
       "text": "@number-121",
       "spokenText": "cento e vinte e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2183,7 +2183,7 @@
       "profile": "shared",
       "text": "@number-122",
       "spokenText": "cento e vinte e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2196,7 +2196,7 @@
       "profile": "shared",
       "text": "@number-123",
       "spokenText": "cento e vinte e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2209,7 +2209,7 @@
       "profile": "shared",
       "text": "@number-124",
       "spokenText": "cento e vinte e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2222,7 +2222,7 @@
       "profile": "shared",
       "text": "@number-125",
       "spokenText": "cento e vinte e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2235,7 +2235,7 @@
       "profile": "shared",
       "text": "@number-126",
       "spokenText": "cento e vinte e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2248,7 +2248,7 @@
       "profile": "shared",
       "text": "@number-127",
       "spokenText": "cento e vinte e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2261,7 +2261,7 @@
       "profile": "shared",
       "text": "@number-128",
       "spokenText": "cento e vinte e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2274,7 +2274,7 @@
       "profile": "shared",
       "text": "@number-129",
       "spokenText": "cento e vinte e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2287,7 +2287,7 @@
       "profile": "shared",
       "text": "@number-130",
       "spokenText": "cento e trinta",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2300,7 +2300,7 @@
       "profile": "shared",
       "text": "@number-131",
       "spokenText": "cento e trinta e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2313,7 +2313,7 @@
       "profile": "shared",
       "text": "@number-132",
       "spokenText": "cento e trinta e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2326,7 +2326,7 @@
       "profile": "shared",
       "text": "@number-133",
       "spokenText": "cento e trinta e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2339,7 +2339,7 @@
       "profile": "shared",
       "text": "@number-134",
       "spokenText": "cento e trinta e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2352,7 +2352,7 @@
       "profile": "shared",
       "text": "@number-135",
       "spokenText": "cento e trinta e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2365,7 +2365,7 @@
       "profile": "shared",
       "text": "@number-136",
       "spokenText": "cento e trinta e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2378,7 +2378,7 @@
       "profile": "shared",
       "text": "@number-137",
       "spokenText": "cento e trinta e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2391,7 +2391,7 @@
       "profile": "shared",
       "text": "@number-138",
       "spokenText": "cento e trinta e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2404,7 +2404,7 @@
       "profile": "shared",
       "text": "@number-139",
       "spokenText": "cento e trinta e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2417,7 +2417,7 @@
       "profile": "shared",
       "text": "@number-140",
       "spokenText": "cento e quarenta",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2430,7 +2430,7 @@
       "profile": "shared",
       "text": "@number-141",
       "spokenText": "cento e quarenta e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2443,7 +2443,7 @@
       "profile": "shared",
       "text": "@number-142",
       "spokenText": "cento e quarenta e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2456,7 +2456,7 @@
       "profile": "shared",
       "text": "@number-143",
       "spokenText": "cento e quarenta e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2469,7 +2469,7 @@
       "profile": "shared",
       "text": "@number-144",
       "spokenText": "cento e quarenta e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2482,7 +2482,7 @@
       "profile": "shared",
       "text": "@number-145",
       "spokenText": "cento e quarenta e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2495,7 +2495,7 @@
       "profile": "shared",
       "text": "@number-146",
       "spokenText": "cento e quarenta e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2508,7 +2508,7 @@
       "profile": "shared",
       "text": "@number-147",
       "spokenText": "cento e quarenta e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2521,7 +2521,7 @@
       "profile": "shared",
       "text": "@number-148",
       "spokenText": "cento e quarenta e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2534,7 +2534,7 @@
       "profile": "shared",
       "text": "@number-149",
       "spokenText": "cento e quarenta e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2547,7 +2547,7 @@
       "profile": "shared",
       "text": "@number-150",
       "spokenText": "cento e cinquenta",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2560,7 +2560,7 @@
       "profile": "shared",
       "text": "@number-151",
       "spokenText": "cento e cinquenta e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2573,7 +2573,7 @@
       "profile": "shared",
       "text": "@number-152",
       "spokenText": "cento e cinquenta e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2586,7 +2586,7 @@
       "profile": "shared",
       "text": "@number-153",
       "spokenText": "cento e cinquenta e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2599,7 +2599,7 @@
       "profile": "shared",
       "text": "@number-154",
       "spokenText": "cento e cinquenta e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2612,7 +2612,7 @@
       "profile": "shared",
       "text": "@number-155",
       "spokenText": "cento e cinquenta e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2625,7 +2625,7 @@
       "profile": "shared",
       "text": "@number-156",
       "spokenText": "cento e cinquenta e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2638,7 +2638,7 @@
       "profile": "shared",
       "text": "@number-157",
       "spokenText": "cento e cinquenta e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2651,7 +2651,7 @@
       "profile": "shared",
       "text": "@number-158",
       "spokenText": "cento e cinquenta e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2664,7 +2664,7 @@
       "profile": "shared",
       "text": "@number-159",
       "spokenText": "cento e cinquenta e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2677,7 +2677,7 @@
       "profile": "shared",
       "text": "@number-160",
       "spokenText": "cento e sessenta",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2690,7 +2690,7 @@
       "profile": "shared",
       "text": "@number-161",
       "spokenText": "cento e sessenta e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2703,7 +2703,7 @@
       "profile": "shared",
       "text": "@number-162",
       "spokenText": "cento e sessenta e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2716,7 +2716,7 @@
       "profile": "shared",
       "text": "@number-163",
       "spokenText": "cento e sessenta e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2729,7 +2729,7 @@
       "profile": "shared",
       "text": "@number-164",
       "spokenText": "cento e sessenta e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2742,7 +2742,7 @@
       "profile": "shared",
       "text": "@number-165",
       "spokenText": "cento e sessenta e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2755,7 +2755,7 @@
       "profile": "shared",
       "text": "@number-166",
       "spokenText": "cento e sessenta e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2768,7 +2768,7 @@
       "profile": "shared",
       "text": "@number-167",
       "spokenText": "cento e sessenta e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2781,7 +2781,7 @@
       "profile": "shared",
       "text": "@number-168",
       "spokenText": "cento e sessenta e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2794,7 +2794,7 @@
       "profile": "shared",
       "text": "@number-169",
       "spokenText": "cento e sessenta e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2807,7 +2807,7 @@
       "profile": "shared",
       "text": "@number-170",
       "spokenText": "cento e setenta",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2820,7 +2820,7 @@
       "profile": "shared",
       "text": "@number-171",
       "spokenText": "cento e setenta e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2833,7 +2833,7 @@
       "profile": "shared",
       "text": "@number-172",
       "spokenText": "cento e setenta e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2846,7 +2846,7 @@
       "profile": "shared",
       "text": "@number-173",
       "spokenText": "cento e setenta e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2859,7 +2859,7 @@
       "profile": "shared",
       "text": "@number-174",
       "spokenText": "cento e setenta e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2872,7 +2872,7 @@
       "profile": "shared",
       "text": "@number-175",
       "spokenText": "cento e setenta e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2885,7 +2885,7 @@
       "profile": "shared",
       "text": "@number-176",
       "spokenText": "cento e setenta e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2898,7 +2898,7 @@
       "profile": "shared",
       "text": "@number-177",
       "spokenText": "cento e setenta e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2911,7 +2911,7 @@
       "profile": "shared",
       "text": "@number-178",
       "spokenText": "cento e setenta e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2924,7 +2924,7 @@
       "profile": "shared",
       "text": "@number-179",
       "spokenText": "cento e setenta e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2937,7 +2937,7 @@
       "profile": "shared",
       "text": "@number-180",
       "spokenText": "cento e oitenta",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2950,7 +2950,7 @@
       "profile": "shared",
       "text": "@number-181",
       "spokenText": "cento e oitenta e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2963,7 +2963,7 @@
       "profile": "shared",
       "text": "@number-182",
       "spokenText": "cento e oitenta e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2976,7 +2976,7 @@
       "profile": "shared",
       "text": "@number-183",
       "spokenText": "cento e oitenta e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -2989,7 +2989,7 @@
       "profile": "shared",
       "text": "@number-184",
       "spokenText": "cento e oitenta e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3002,7 +3002,7 @@
       "profile": "shared",
       "text": "@number-185",
       "spokenText": "cento e oitenta e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3015,7 +3015,7 @@
       "profile": "shared",
       "text": "@number-186",
       "spokenText": "cento e oitenta e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3028,7 +3028,7 @@
       "profile": "shared",
       "text": "@number-187",
       "spokenText": "cento e oitenta e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3041,7 +3041,7 @@
       "profile": "shared",
       "text": "@number-188",
       "spokenText": "cento e oitenta e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3054,7 +3054,7 @@
       "profile": "shared",
       "text": "@number-189",
       "spokenText": "cento e oitenta e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3067,7 +3067,7 @@
       "profile": "shared",
       "text": "@number-190",
       "spokenText": "cento e noventa",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3080,7 +3080,7 @@
       "profile": "shared",
       "text": "@number-191",
       "spokenText": "cento e noventa e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3093,7 +3093,7 @@
       "profile": "shared",
       "text": "@number-192",
       "spokenText": "cento e noventa e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3106,7 +3106,7 @@
       "profile": "shared",
       "text": "@number-193",
       "spokenText": "cento e noventa e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3119,7 +3119,7 @@
       "profile": "shared",
       "text": "@number-194",
       "spokenText": "cento e noventa e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3132,7 +3132,7 @@
       "profile": "shared",
       "text": "@number-195",
       "spokenText": "cento e noventa e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3145,7 +3145,7 @@
       "profile": "shared",
       "text": "@number-196",
       "spokenText": "cento e noventa e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3158,7 +3158,7 @@
       "profile": "shared",
       "text": "@number-197",
       "spokenText": "cento e noventa e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3171,7 +3171,7 @@
       "profile": "shared",
       "text": "@number-198",
       "spokenText": "cento e noventa e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3184,7 +3184,7 @@
       "profile": "shared",
       "text": "@number-199",
       "spokenText": "cento e noventa e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3197,7 +3197,7 @@
       "profile": "shared",
       "text": "@number-200",
       "spokenText": "duzentos",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3210,7 +3210,7 @@
       "profile": "shared",
       "text": "@number-201",
       "spokenText": "duzentos e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3223,7 +3223,7 @@
       "profile": "shared",
       "text": "@number-202",
       "spokenText": "duzentos e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3236,7 +3236,7 @@
       "profile": "shared",
       "text": "@number-203",
       "spokenText": "duzentos e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3249,7 +3249,7 @@
       "profile": "shared",
       "text": "@number-204",
       "spokenText": "duzentos e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3262,7 +3262,7 @@
       "profile": "shared",
       "text": "@number-205",
       "spokenText": "duzentos e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3275,7 +3275,7 @@
       "profile": "shared",
       "text": "@number-206",
       "spokenText": "duzentos e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3288,7 +3288,7 @@
       "profile": "shared",
       "text": "@number-207",
       "spokenText": "duzentos e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3301,7 +3301,7 @@
       "profile": "shared",
       "text": "@number-208",
       "spokenText": "duzentos e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3314,7 +3314,7 @@
       "profile": "shared",
       "text": "@number-209",
       "spokenText": "duzentos e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3327,7 +3327,7 @@
       "profile": "shared",
       "text": "@number-210",
       "spokenText": "duzentos e dez",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3340,7 +3340,7 @@
       "profile": "shared",
       "text": "@number-211",
       "spokenText": "duzentos e onze",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3353,7 +3353,7 @@
       "profile": "shared",
       "text": "@number-212",
       "spokenText": "duzentos e doze",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3366,7 +3366,7 @@
       "profile": "shared",
       "text": "@number-213",
       "spokenText": "duzentos e treze",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3379,7 +3379,7 @@
       "profile": "shared",
       "text": "@number-214",
       "spokenText": "duzentos e catorze",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3392,7 +3392,7 @@
       "profile": "shared",
       "text": "@number-215",
       "spokenText": "duzentos e quinze",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3405,7 +3405,7 @@
       "profile": "shared",
       "text": "@number-216",
       "spokenText": "duzentos e dezesseis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3418,7 +3418,7 @@
       "profile": "shared",
       "text": "@number-217",
       "spokenText": "duzentos e dezessete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3431,7 +3431,7 @@
       "profile": "shared",
       "text": "@number-218",
       "spokenText": "duzentos e dezoito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3444,7 +3444,7 @@
       "profile": "shared",
       "text": "@number-219",
       "spokenText": "duzentos e dezenove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3457,7 +3457,7 @@
       "profile": "shared",
       "text": "@number-220",
       "spokenText": "duzentos e vinte",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3470,7 +3470,7 @@
       "profile": "shared",
       "text": "@number-221",
       "spokenText": "duzentos e vinte e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3483,7 +3483,7 @@
       "profile": "shared",
       "text": "@number-222",
       "spokenText": "duzentos e vinte e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3496,7 +3496,7 @@
       "profile": "shared",
       "text": "@number-223",
       "spokenText": "duzentos e vinte e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3509,7 +3509,7 @@
       "profile": "shared",
       "text": "@number-224",
       "spokenText": "duzentos e vinte e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3522,7 +3522,7 @@
       "profile": "shared",
       "text": "@number-225",
       "spokenText": "duzentos e vinte e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3535,7 +3535,7 @@
       "profile": "shared",
       "text": "@number-226",
       "spokenText": "duzentos e vinte e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3548,7 +3548,7 @@
       "profile": "shared",
       "text": "@number-227",
       "spokenText": "duzentos e vinte e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3561,7 +3561,7 @@
       "profile": "shared",
       "text": "@number-228",
       "spokenText": "duzentos e vinte e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3574,7 +3574,7 @@
       "profile": "shared",
       "text": "@number-229",
       "spokenText": "duzentos e vinte e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3587,7 +3587,7 @@
       "profile": "shared",
       "text": "@number-230",
       "spokenText": "duzentos e trinta",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3600,7 +3600,7 @@
       "profile": "shared",
       "text": "@number-231",
       "spokenText": "duzentos e trinta e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3613,7 +3613,7 @@
       "profile": "shared",
       "text": "@number-232",
       "spokenText": "duzentos e trinta e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3626,7 +3626,7 @@
       "profile": "shared",
       "text": "@number-233",
       "spokenText": "duzentos e trinta e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3639,7 +3639,7 @@
       "profile": "shared",
       "text": "@number-234",
       "spokenText": "duzentos e trinta e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3652,7 +3652,7 @@
       "profile": "shared",
       "text": "@number-235",
       "spokenText": "duzentos e trinta e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3665,7 +3665,7 @@
       "profile": "shared",
       "text": "@number-236",
       "spokenText": "duzentos e trinta e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3678,7 +3678,7 @@
       "profile": "shared",
       "text": "@number-237",
       "spokenText": "duzentos e trinta e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3691,7 +3691,7 @@
       "profile": "shared",
       "text": "@number-238",
       "spokenText": "duzentos e trinta e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3704,7 +3704,7 @@
       "profile": "shared",
       "text": "@number-239",
       "spokenText": "duzentos e trinta e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3717,7 +3717,7 @@
       "profile": "shared",
       "text": "@number-240",
       "spokenText": "duzentos e quarenta",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3730,7 +3730,7 @@
       "profile": "shared",
       "text": "@number-241",
       "spokenText": "duzentos e quarenta e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3743,7 +3743,7 @@
       "profile": "shared",
       "text": "@number-242",
       "spokenText": "duzentos e quarenta e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3756,7 +3756,7 @@
       "profile": "shared",
       "text": "@number-243",
       "spokenText": "duzentos e quarenta e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3769,7 +3769,7 @@
       "profile": "shared",
       "text": "@number-244",
       "spokenText": "duzentos e quarenta e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3782,7 +3782,7 @@
       "profile": "shared",
       "text": "@number-245",
       "spokenText": "duzentos e quarenta e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3795,7 +3795,7 @@
       "profile": "shared",
       "text": "@number-246",
       "spokenText": "duzentos e quarenta e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3808,7 +3808,7 @@
       "profile": "shared",
       "text": "@number-247",
       "spokenText": "duzentos e quarenta e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3821,7 +3821,7 @@
       "profile": "shared",
       "text": "@number-248",
       "spokenText": "duzentos e quarenta e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3834,7 +3834,7 @@
       "profile": "shared",
       "text": "@number-249",
       "spokenText": "duzentos e quarenta e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3847,7 +3847,7 @@
       "profile": "shared",
       "text": "@number-250",
       "spokenText": "duzentos e cinquenta",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3860,7 +3860,7 @@
       "profile": "shared",
       "text": "@number-251",
       "spokenText": "duzentos e cinquenta e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3873,7 +3873,7 @@
       "profile": "shared",
       "text": "@number-252",
       "spokenText": "duzentos e cinquenta e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3886,7 +3886,7 @@
       "profile": "shared",
       "text": "@number-253",
       "spokenText": "duzentos e cinquenta e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3899,7 +3899,7 @@
       "profile": "shared",
       "text": "@number-254",
       "spokenText": "duzentos e cinquenta e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3912,7 +3912,7 @@
       "profile": "shared",
       "text": "@number-255",
       "spokenText": "duzentos e cinquenta e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3925,7 +3925,7 @@
       "profile": "shared",
       "text": "@number-256",
       "spokenText": "duzentos e cinquenta e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3938,7 +3938,7 @@
       "profile": "shared",
       "text": "@number-257",
       "spokenText": "duzentos e cinquenta e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3951,7 +3951,7 @@
       "profile": "shared",
       "text": "@number-258",
       "spokenText": "duzentos e cinquenta e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3964,7 +3964,7 @@
       "profile": "shared",
       "text": "@number-259",
       "spokenText": "duzentos e cinquenta e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3977,7 +3977,7 @@
       "profile": "shared",
       "text": "@number-260",
       "spokenText": "duzentos e sessenta",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -3990,7 +3990,7 @@
       "profile": "shared",
       "text": "@number-261",
       "spokenText": "duzentos e sessenta e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4003,7 +4003,7 @@
       "profile": "shared",
       "text": "@number-262",
       "spokenText": "duzentos e sessenta e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4016,7 +4016,7 @@
       "profile": "shared",
       "text": "@number-263",
       "spokenText": "duzentos e sessenta e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4029,7 +4029,7 @@
       "profile": "shared",
       "text": "@number-264",
       "spokenText": "duzentos e sessenta e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4042,7 +4042,7 @@
       "profile": "shared",
       "text": "@number-265",
       "spokenText": "duzentos e sessenta e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4055,7 +4055,7 @@
       "profile": "shared",
       "text": "@number-266",
       "spokenText": "duzentos e sessenta e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4068,7 +4068,7 @@
       "profile": "shared",
       "text": "@number-267",
       "spokenText": "duzentos e sessenta e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4081,7 +4081,7 @@
       "profile": "shared",
       "text": "@number-268",
       "spokenText": "duzentos e sessenta e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4094,7 +4094,7 @@
       "profile": "shared",
       "text": "@number-269",
       "spokenText": "duzentos e sessenta e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4107,7 +4107,7 @@
       "profile": "shared",
       "text": "@number-270",
       "spokenText": "duzentos e setenta",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4120,7 +4120,7 @@
       "profile": "shared",
       "text": "@number-271",
       "spokenText": "duzentos e setenta e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4133,7 +4133,7 @@
       "profile": "shared",
       "text": "@number-272",
       "spokenText": "duzentos e setenta e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4146,7 +4146,7 @@
       "profile": "shared",
       "text": "@number-273",
       "spokenText": "duzentos e setenta e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4159,7 +4159,7 @@
       "profile": "shared",
       "text": "@number-274",
       "spokenText": "duzentos e setenta e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4172,7 +4172,7 @@
       "profile": "shared",
       "text": "@number-275",
       "spokenText": "duzentos e setenta e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4185,7 +4185,7 @@
       "profile": "shared",
       "text": "@number-276",
       "spokenText": "duzentos e setenta e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4198,7 +4198,7 @@
       "profile": "shared",
       "text": "@number-277",
       "spokenText": "duzentos e setenta e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4211,7 +4211,7 @@
       "profile": "shared",
       "text": "@number-278",
       "spokenText": "duzentos e setenta e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4224,7 +4224,7 @@
       "profile": "shared",
       "text": "@number-279",
       "spokenText": "duzentos e setenta e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4237,7 +4237,7 @@
       "profile": "shared",
       "text": "@number-280",
       "spokenText": "duzentos e oitenta",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4250,7 +4250,7 @@
       "profile": "shared",
       "text": "@number-281",
       "spokenText": "duzentos e oitenta e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4263,7 +4263,7 @@
       "profile": "shared",
       "text": "@number-282",
       "spokenText": "duzentos e oitenta e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4276,7 +4276,7 @@
       "profile": "shared",
       "text": "@number-283",
       "spokenText": "duzentos e oitenta e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4289,7 +4289,7 @@
       "profile": "shared",
       "text": "@number-284",
       "spokenText": "duzentos e oitenta e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4302,7 +4302,7 @@
       "profile": "shared",
       "text": "@number-285",
       "spokenText": "duzentos e oitenta e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4315,7 +4315,7 @@
       "profile": "shared",
       "text": "@number-286",
       "spokenText": "duzentos e oitenta e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4328,7 +4328,7 @@
       "profile": "shared",
       "text": "@number-287",
       "spokenText": "duzentos e oitenta e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4341,7 +4341,7 @@
       "profile": "shared",
       "text": "@number-288",
       "spokenText": "duzentos e oitenta e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4354,7 +4354,7 @@
       "profile": "shared",
       "text": "@number-289",
       "spokenText": "duzentos e oitenta e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4367,7 +4367,7 @@
       "profile": "shared",
       "text": "@number-290",
       "spokenText": "duzentos e noventa",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4380,7 +4380,7 @@
       "profile": "shared",
       "text": "@number-291",
       "spokenText": "duzentos e noventa e um",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4393,7 +4393,7 @@
       "profile": "shared",
       "text": "@number-292",
       "spokenText": "duzentos e noventa e dois",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4406,7 +4406,7 @@
       "profile": "shared",
       "text": "@number-293",
       "spokenText": "duzentos e noventa e três",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4419,7 +4419,7 @@
       "profile": "shared",
       "text": "@number-294",
       "spokenText": "duzentos e noventa e quatro",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4432,7 +4432,7 @@
       "profile": "shared",
       "text": "@number-295",
       "spokenText": "duzentos e noventa e cinco",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4445,7 +4445,7 @@
       "profile": "shared",
       "text": "@number-296",
       "spokenText": "duzentos e noventa e seis",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4458,7 +4458,7 @@
       "profile": "shared",
       "text": "@number-297",
       "spokenText": "duzentos e noventa e sete",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4471,7 +4471,7 @@
       "profile": "shared",
       "text": "@number-298",
       "spokenText": "duzentos e noventa e oito",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4484,7 +4484,7 @@
       "profile": "shared",
       "text": "@number-299",
       "spokenText": "duzentos e noventa e nove",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",
@@ -4497,7 +4497,7 @@
       "profile": "shared",
       "text": "@number-300",
       "spokenText": "trezentos",
-      "voice": "pt-BR-AntonioNeural",
+      "voice": "pt-BR-FranciscaNeural",
       "trim": true,
       "prosody": {
         "rate": "+18%",

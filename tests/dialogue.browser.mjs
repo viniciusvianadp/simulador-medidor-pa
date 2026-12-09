@@ -62,11 +62,15 @@ try {
 
 	assert.deepEqual(await run(async () => {
 		const { DialogueAudio } = await import("/src/interaction/DialogueAudio.ts");
+		const { naturalProfessional } = await import("/src/interaction/dialogueNatural.ts");
 		const { default: manifest } = await import("/assets/Audio/dialogue/manifest.json");
 		const recordings = new DialogueAudio();
+		if (!naturalProfessional.identification.startsWith("Profissional: Olá, meu nome é Maria. Vou medir sua pressão arterial.")
+			|| !recordings.getClip(naturalProfessional.identification)) throw new Error("Missing Maria's recorded introduction");
 		const context = new AudioContext();
 		try {
 			for (const clip of manifest.clips) {
+				if (clip.profile === "shared" && clip.voice !== "pt-BR-FranciscaNeural") throw new Error(`Incorrect professional voice: ${clip.id}`);
 				const url = recordings.getClip(clip.text, clip.profile);
 				if (typeof url !== "string" || !url.endsWith(`/${clip.id}.wav`)) throw new Error(`Missing bundled clip: ${clip.id}`);
 				const response = await fetch(url);
