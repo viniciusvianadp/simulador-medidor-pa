@@ -1,6 +1,26 @@
 import { Mesh } from "@babylonjs/core/Meshes/mesh";
 import { TransformNode } from "@babylonjs/core/Meshes/transformNode";
 
+/** Remove the accessory tray frame baked into the treatment chair's metal mesh. */
+export function removeAccessoryTrayFrame(chairRoot: TransformNode): void {
+	const frame = chairRoot.getChildMeshes().find(mesh => mesh.name.endsWith("Object_3"));
+	if (!(frame instanceof Mesh)) return;
+	const positions = frame.getVerticesData("position");
+	const indices = frame.getIndices();
+	if (!positions || !indices) return;
+
+	// In the source GLB, the tray rim and upright sit beyond the armrest
+	// (local X < -9) and above the floor base (local Z > 16).
+	const trayVertex = (index: number): boolean => positions[index * 3] < -9 && positions[index * 3 + 2] > 16;
+	const kept: number[] = [];
+	for (let i = 0; i < indices.length; i += 3) {
+		const a = indices[i], b = indices[i + 1], c = indices[i + 2];
+		if (trayVertex(a) && trayVertex(b) && trayVertex(c)) continue;
+		kept.push(a, b, c);
+	}
+	frame.setIndices(kept);
+}
+
 /**
  * Elevates the examination chair armrest to support the patient's arm
  * at heart level (3rd-5th intercostal space, ~1.06m - 1.09m above floor).

@@ -50,7 +50,7 @@ export const clinicalLayout = {
 
 	// Apply only after the mannequin/chair pose helpers inspect source coordinates.
 	patientStationOffset: [-0.80, 0, 0] as Vec3,
-	palpationDesktopView: { position: [-0.72, eyeHeight, -1.58] as Vec3, lookAt: [-1.65, 1.27, -1.63] as Vec3 },
+	measurementDesktopView: { position: [-0.72, eyeHeight, -1.58] as Vec3, lookAt: [-1.65, 1.27, -1.63] as Vec3 },
 	measurementStandOffset: [0.25, -0.13, 0.14] as Vec3,
 	supplyTableCenter: [-0.95, -1.90] as [number, number],
 	// The imported pump points along +X; face the shared station (+0.18 X, +0.40 Z).
@@ -84,13 +84,15 @@ export const clinicalLayout = {
 	dialogueApproachRadius: 1.6,
 	dialogueTrigger: [-1.84, 1.85, -1.095] as Vec3,
 	/**
-	 * Pressure board (gauge reading and measurement controls) on the patient's left,
-	 * opposite the measured right arm and its instrument stand, at standing hand height.
+	 * Pressure board beside the measured arm, in the space formerly used by the spare-cuff tray.
+	 * Keep the readout in view from the right-arm station, clear of the wrist.
 	 * Scale 0.7 makes it about 41 × 28 cm, with buttons large enough to press with a fingertip.
 	 */
-	pressureBoard: { position: [-1.30, 1.22, -0.58] as Vec3, scale: 0.7 },
+	pressureBoard: { position: [-1.90, 1.33, -1.74] as Vec3, scale: 0.7 },
 	/** General XR guidance slate, offset from the wall behind the sanitizer. */
 	xrSlate: [-2.3, 1.85, -0.62] as Vec3,
+	/** Lift the final report above the clipboard in immersive sessions. */
+	xrDebriefHeightAboveRecord: 0.36,
 	/** Restart/mode panel on the empty front wall (+Z), facing into the room. */
 	restartPanel: [0, 1.45, 2.37] as Vec3,
 };

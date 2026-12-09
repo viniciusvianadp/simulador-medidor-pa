@@ -2,10 +2,12 @@ import { Scene } from "@babylonjs/core/scene";
 import { Mesh } from "@babylonjs/core/Meshes/mesh";
 import { TransformNode } from "@babylonjs/core/Meshes/transformNode";
 import { CreateCylinder } from "@babylonjs/core/Meshes/Builders/cylinderBuilder";
+import { CreateSphere } from "@babylonjs/core/Meshes/Builders/sphereBuilder";
 import { CreateTube } from "@babylonjs/core/Meshes/Builders/tubeBuilder";
 import { StandardMaterial } from "@babylonjs/core/Materials/standardMaterial";
 import { Color3 } from "@babylonjs/core/Maths/math.color";
 import { Ray } from "@babylonjs/core/Culling/ray";
+import { Curve3 } from "@babylonjs/core/Maths/math.path";
 import { Vector3 } from "@babylonjs/core/Maths/math.vector";
 
 const tubePoints = 16;
@@ -14,7 +16,7 @@ const tubePoints = 16;
  * The stethoscope chestpiece resting on the cubital fossa during auscultation.
  * The learner wears the earpieces (there is no avatar), so the real stethoscope
  * stays hidden; this stand-in sits on the arm and its tube runs to the learner.
- * Purely visual: it never takes part in picking or collisions.
+ * The chestpiece can receive listening confirmations. Its tube is visual only.
  */
 export class ChestpieceVisual {
 	private _root: TransformNode | null = null;
@@ -27,6 +29,11 @@ export class ChestpieceVisual {
 
 	public get isVisible(): boolean {
 		return this._visible;
+	}
+
+	public setListeningTarget(enabled: boolean): Vector3 | undefined {
+		for (const part of this._root?.getChildMeshes() ?? []) part.isPickable = enabled;
+		if (enabled && this._visible) return this._root?.position;
 	}
 
 	/** Places the chestpiece on the arm surface under (or at) the given cubital fossa anchor. */
@@ -63,12 +70,11 @@ export class ChestpieceVisual {
 		this._tubeEnd.copyFrom(end);
 		this._root.computeWorldMatrix(true);
 		Vector3.TransformCoordinatesFromFloatsToRef(0, 0.027, 0, this._root.getWorldMatrix(), this._stem);
-		// Quadratic curve that sags below the straight line, like a loose tube.
-		const control = Vector3.Center(this._stem, end).add(new Vector3(0, -0.12, 0));
-		const path = Array.from({ length: tubePoints }, (_, index) => {
-			const t = index / (tubePoints - 1);
-			return this._stem.scale((1 - t) * (1 - t)).add(control.scale(2 * t * (1 - t))).add(end.scale(t * t));
-		});
+		// Lift from the stem and lead toward the open side of the armrest
+		// before letting the tube sag toward the learner.
+		const lift = this._stem.add(new Vector3(0.055, 0.11, 0));
+		const towardLearner = end.add(new Vector3(0.10, -0.07, 0));
+		const path = Curve3.CreateCubicBezier(this._stem, lift, towardLearner, end, tubePoints - 1).getPoints();
 		this._tube = CreateTube("stethoscope-chestpiece-tube", { path, instance: this._tube }, this._scene);
 	}
 
@@ -101,8 +107,15 @@ export class ChestpieceVisual {
 			mesh.position.y = y;
 			mesh.material = material;
 			mesh.isPickable = false;
+			mesh.metadata = { logicalTarget: "stethoscope" };
 			mesh.checkCollisions = false;
 		}
+		const contact = CreateSphere("stethoscope-chestpiece-contact", { diameter: 0.07, segments: 8 }, scene);
+		contact.parent = root;
+		contact.position.y = 0.018;
+		contact.visibility = 0;
+		contact.isPickable = false;
+		contact.metadata = { logicalTarget: "stethoscope" };
 		this._root = root;
 
 		const start = new Vector3(0, 0, 0);

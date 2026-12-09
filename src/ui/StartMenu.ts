@@ -76,11 +76,6 @@ export class StartMenu {
 		this._element("#back-button").addEventListener("click", () => {
 			if (this._busy) return;
 			this._actions.back();
-			this._sessionActive = false;
-			this._activePatientName = null;
-			this._showSession(false);
-			this._element("#menu-status").textContent = "";
-			this._element("#start-button").focus();
 		}, options);
 		canvas.addEventListener("pointerdown", () => {
 			if (this._sessionActive) canvas.focus();
@@ -138,7 +133,7 @@ export class StartMenu {
 			this.showActiveSession(selected.config.patient.name, mode);
 			this._showSession(true);
 			status.textContent = "";
-			this._element("#session-title").focus();
+			this._canvas.focus();
 		} catch (error) {
 			console.error("Falha ao iniciar a simulação:", error);
 			this._sessionActive = false;
@@ -164,10 +159,16 @@ export class StartMenu {
 		this._element<HTMLSelectElement>("#mode-select").value = mode;
 	}
 
+	public showMenu(): void {
+		this._sessionActive = false;
+		this._activePatientName = null;
+		this._showSession(false);
+		this._element("#menu-status").textContent = "";
+		this._element("#start-button").focus();
+	}
+
 	private _showSession(active: boolean): void {
 		this._element(".start-menu").hidden = active;
-		this._element(".session-bar").hidden = !active;
-		this._element(".session-hint").hidden = !active;
 		this._canvas.hidden = !active;
 		this._element("#start-button span").textContent = labels.start;
 	}

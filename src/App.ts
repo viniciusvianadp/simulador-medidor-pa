@@ -19,8 +19,7 @@ import { CreateSphere } from "@babylonjs/core/Meshes/Builders/sphereBuilder";
 import { StandardMaterial } from "@babylonjs/core/Materials/standardMaterial";
 import { HavokPlugin } from "@babylonjs/core/Physics/v2/Plugins/havokPlugin";
 import XR from "./scripts/xr";
-import { buildCuffSet } from "./scene/buildCuffSet";
-import { raiseChairArmrest, posePatientRightArm } from "./scene/adjustChairAndPatientArm";
+import { removeAccessoryTrayFrame, raiseChairArmrest, posePatientRightArm } from "./scene/adjustChairAndPatientArm";
 import { planPatientDressing } from "./scene/dressPatient";
 import { buildSupplyProps } from "./scene/buildSupplyProps";
 import { clinicalLayout, teleportFloorBounds, type StationId } from "./scene/clinicalLayout";
@@ -281,9 +280,17 @@ export class App {
 		await this.startSimulation(config);
 	}
 
-	public returnToMenu(): void {
+	public async returnToMenu(): Promise<void> {
 		if (this._loading) return;
+		if (this._xr) {
+			try {
+				await this._xr.exit();
+			} catch (error) {
+				console.warn("Falha ao sair do modo XR:", error);
+			}
+		}
 		this._clearSession();
+		this._menu?.showMenu();
 	}
 
 	private _clearSession(): void {
@@ -464,12 +471,13 @@ export class App {
 		);
 
 		// Meshes are grouped by material: 2, 3, 10, and 11 include chair structure.
-		// Remove only the inspected bottle, packaging, syringe, and tool meshes.
-		for (const id of [4, 5, 6, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]) {
+		// Hide the unused accessory tray and its contents. The measured cuff is already fitted.
+		for (const id of [4, 5, 6, 7, 8, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]) {
 			scene.getMeshByName(`chair_Object_${id}`)?.setEnabled(false);
 		}
 		const chairBounds = chair.getHierarchyBoundingVectors(true, mesh => mesh.isEnabled());
 		chair.position.y -= chairBounds.min.y;
+		removeAccessoryTrayFrame(chair);
 		raiseChairArmrest(chair);
 
 		// Enable physical collision detection on all active chair meshes
@@ -478,10 +486,6 @@ export class App {
 				mesh.checkCollisions = true;
 			}
 		}
-
-		const chairTray = scene.getMeshByName("chair_Object_8") as Mesh | null;
-		if (!chairTray) throw new Error("Bandeja de manguitos não encontrada.");
-		await buildCuffSet(scene, chairTray);
 
 		// Load patient mannequin seated on the examination chair with arm at heart level
 		const patient = await this._loadModel(
@@ -622,7 +626,7 @@ export class App {
 		// Translate the complete, already posed patient station as one assembly.
 		// Pose helpers intentionally run before this because they inspect source coordinates.
 		const patientStation = new TransformNode("patient-station-root", scene);
-		for (const node of [chair, patient, scene.getTransformNodeByName("cuff-set"), armL, armR, wristL, wristR, cuffSleeve]) {
+		for (const node of [chair, patient, armL, armR, wristL, wristR, cuffSleeve]) {
 			node?.setParent(patientStation);
 		}
 		patientStation.position.set(...patientStationOffset);
@@ -680,7 +684,6 @@ export class App {
 					{ name: "stethoscope", position: stethoscope.getAbsolutePosition().asArray(), logicalTarget: "stethoscope" },
 					{ name: "patient-arm", position: selectedArmAnchor.getAbsolutePosition().asArray(), logicalTarget: "patient-arm" },
 					{ name: "patient-wrist", position: selectedWristAnchor.getAbsolutePosition().asArray(), logicalTarget: "patient-wrist" },
-					{ name: "cuffs", position: chairTray.getBoundingInfo().boundingBox.centerWorld.asArray(), logicalTarget: "cuffs" },
 				],
 			},
 			scripts: [{ enabled: true, key: "scripts/xr.ts", _id: "clinical-room-xr", debugOnly: false }],
@@ -751,9 +754,7 @@ export class App {
 	public moveToStation(station: StationId): void {
 		if (!this._scene) return;
 		const camera = this._scene.activeCamera;
-		const target = station === "direito" && this.getGuidanceMode() === "tutorial"
-			&& this.getSimulationSnapshot()?.currentStepId === "estimate-systolic"
-			? clinicalLayout.palpationDesktopView : clinicalLayout.stations[station];
+		const target = station === "direito" ? clinicalLayout.measurementDesktopView : clinicalLayout.stations[station];
 		if (!camera || !target) return;
 		if (camera instanceof UniversalCamera) {
 			camera.position.fromArray(target.position);

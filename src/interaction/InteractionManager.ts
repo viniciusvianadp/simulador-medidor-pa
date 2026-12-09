@@ -5,6 +5,8 @@ import { patientCases } from "../simulation/patientCases";
 import { HandInstruments, type InstrumentHandFrame } from "./HandInstruments";
 import { connectCuffInstrument } from "../scene/connectCuffInstrument";
 import { Scene } from "@babylonjs/core/scene";
+import { UniversalCamera } from "@babylonjs/core/Cameras/universalCamera";
+import { WebXRCamera } from "@babylonjs/core/XR/webXRCamera";
 import { Quaternion, Vector3 } from "@babylonjs/core/Maths/math.vector";
 import { Color3 } from "@babylonjs/core/Maths/math.color";
 import { TransformNode } from "@babylonjs/core/Meshes/transformNode";
@@ -215,7 +217,8 @@ export class InteractionManager {
 		this._initGuidanceHUD();
 		// Defer the reset: it disposes this manager, which is still handling the pick.
 		this._restartPanel = new RestartPanel(scene, app.getGuidanceMode(),
-			mode => setTimeout(() => this._app.resetSession(mode), 0));
+			mode => setTimeout(() => this._app.resetSession(mode), 0),
+			() => setTimeout(() => this._app.returnToMenu(), 0));
 		this._initPointerInteractions();
 		this._moveSphygmomanometerNearPatient();
 		this._updateGuidance();
@@ -823,6 +826,7 @@ export class InteractionManager {
 
 	private _initTargetArrow(): void {
 		const root = new TransformNode("target-indicator-arrow-root", this._scene);
+		root.scaling.setAll(0.25);
 		const material = new StandardMaterial("target-arrow-material", this._scene);
 		material.diffuseColor = Color3.FromHexString("#00E5FF");
 		material.emissiveColor = Color3.FromHexString("#00B0FF");
@@ -913,9 +917,9 @@ export class InteractionManager {
 		this._xrSlateRoot = slateRoot;
 		this._xrSlatePlane = plane;
 		this._xrSlateTexture = texture;
-		const confirmTarget = CreatePlane("xr-guidance-confirm-action", { width: 0.20, height: 0.065 }, this._scene);
+		const confirmTarget = CreatePlane("xr-guidance-confirm-action", { size: 1 }, this._scene);
 		confirmTarget.parent = slateRoot;
-		confirmTarget.position.set(0.11, -0.125, -0.004);
+		confirmTarget.position.z = -0.004;
 		const confirmMaterial = new StandardMaterial("xr-guidance-confirm-action-material", this._scene);
 		confirmMaterial.diffuseColor = Color3.White();
 		confirmMaterial.emissiveColor = Color3.White();
@@ -994,7 +998,6 @@ export class InteractionManager {
 	private _positionXrPressureBoard(): void {
 		const root = this._xrPressureBoardRoot;
 		if (!root) return;
-		// On the patient's left, clear of the measured arm and the instrument stand.
 		root.scaling.setAll(clinicalLayout.pressureBoard.scale);
 		root.position.fromArray(clinicalLayout.pressureBoard.position);
 		this._facePressureBoardToLearner();
@@ -1082,11 +1085,22 @@ export class InteractionManager {
 		ctx.fillText(`${Math.round(value)} mmHg`, cx, 318);
 		ctx.fillStyle = "#ffffff";
 		ctx.font = "21px 'Segoe UI', Arial, sans-serif";
-		ctx.fillText(this._xrPressureBoardInstruction || "Acompanhe a pressão do manguito.", cx, 356, 696);
+		const confirming = this._app.getCurrentSimulationAction()?.type === "disappearance-confirmed";
+		const feedback = this._feedbackState;
+		const warning = feedback && !feedback.isSuccess && feedback.until > performance.now() && confirming;
+		if (warning) ctx.fillStyle = "#FFAB91";
+		const instruction = confirming && !this._isEvaluationMode()
+			? value === 0 ? "Pressão em zero. Confirme para prosseguir." : "Confirme 20–30 mmHg abaixo da leitura diastólica."
+			: this._xrPressureBoardInstruction;
+		ctx.fillText(warning ? feedback.message : instruction || "Acompanhe a pressão do manguito.", cx, 356, 696);
 		ctx.textAlign = "left";
 
 		// Lay the controls out in equal widths across the row, each over its own target.
-		const controls = this._xrPressureBoardControls.slice(0, this._xrPressureBoardTargets.length);
+		const controls = this._xrPressureBoardControls
+			.filter(control => value > 0 || control.logicalTarget !== "deflation-pause-action")
+			.slice(0, this._xrPressureBoardTargets.length)
+			.map(control => confirming && value === 0 && control.logicalTarget === "confirm-action"
+				? { ...control, label: "✓ Confirmar a 0 mmHg" } : control);
 		const { top, height, left, gap } = boardRow;
 		const width = controls.length ? (boardRow.width - gap * (controls.length - 1)) / controls.length : 0;
 		ctx.font = `bold ${controls.length > 2 ? 22 : 26}px 'Segoe UI', Arial, sans-serif`;
@@ -1440,11 +1454,9 @@ export class InteractionManager {
 				break;
 			}
 			case "gauge": {
-				const sphygmo = this._scene.getTransformNodeByName("sphygmo-root");
-				if (sphygmo) {
-					const bounds = sphygmo.getHierarchyBoundingVectors(true);
-					return new Vector3((bounds.min.x + bounds.max.x) / 2, bounds.max.y + 0.08, (bounds.min.z + bounds.max.z) / 2);
-				}
+				const dial = this._scene.getTransformNodeByName("sphygmo-root")?.getChildMeshes()
+					.find(mesh => mesh.metadata?.logicalTarget === "gauge");
+				if (dial) return aboveVisibleBounds(dial, 0.09);
 				break;
 			}
 			case "record": {
@@ -1666,7 +1678,7 @@ export class InteractionManager {
 				// Any reading is recorded; only the tutorial says it is off. Without guidance it shows in the debrief.
 				const guided = !this._isEvaluationMode();
 				this._showFeedback(guided
-					? `Leitura de ${event.value} mmHg registrada, mas fora do esperado para este paciente. Ela aparecerá no relatório final.`
+					? result.feedback
 					: "Leitura registrada.", !guided);
 				this._audio.playChime(!guided);
 				this._updateGuidance();
@@ -1676,6 +1688,9 @@ export class InteractionManager {
 			this._showFeedback(cue ?? (result.feedback || "Ação realizada corretamente."), true);
 			this._audio.playChime(true);
 			this._updateGuidance();
+			if (event.type === "measurement-documented" && this._app.getSimulationSnapshot()?.completed) {
+				this._presentDebrief();
+			}
 			return true;
 		} else {
 			this._showFeedback(result.feedback || "Ação não aceita.", false);
@@ -1745,7 +1760,7 @@ export class InteractionManager {
 		}
 		this._arrowRoot?.setEnabled(false);
 		this._xrDialogueTargets.forEach(target => target.setEnabled(false));
-		this._xrDialogueSkipRoot?.setEnabled(this._speaking);
+		this._xrDialogueSkipRoot?.setEnabled(true);
 		this._xrDialogueSkipTarget?.setEnabled(this._speaking && !this._spokenSkipPending);
 		this._xrPressureBoardRoot?.setEnabled(false);
 		this._xrSlateRoot?.setEnabled(false);
@@ -1981,21 +1996,17 @@ export class InteractionManager {
 			return;
 		}
 		this._xrSlateRoot?.setEnabled(false);
-		if (this._speaking) {
-			// Keep the card at a stable world position while facing the learner.
-			// Yaw only, so looking up/down never tilts the text.
-			camera.computeWorldMatrix();
-			const skipRoot = this._xrDialogueSkipRoot;
-			if (skipRoot) {
-				const towardCamera = camera.globalPosition.subtract(skipRoot.position);
-				towardCamera.y = 0;
-				if (towardCamera.lengthSquared() > 0.0001) {
-					// The text plane's readable side faces local -Z.
-					skipRoot.rotation.y = Math.atan2(-towardCamera.x, -towardCamera.z);
-				}
+		// Keep the card above the patient and turn its readable side toward the learner.
+		camera.computeWorldMatrix();
+		const skipRoot = this._xrDialogueSkipRoot;
+		if (skipRoot) {
+			const towardCamera = camera.globalPosition.subtract(skipRoot.position);
+			towardCamera.y = 0;
+			if (towardCamera.lengthSquared() > 0.0001) {
+				skipRoot.rotation.y = Math.atan2(-towardCamera.x, -towardCamera.z);
 			}
-			return;
 		}
+		if (this._speaking) return;
 		const patient = this._scene.getTransformNodeByName("patient-root");
 		if (!patient) return;
 		const bounds = patient.getHierarchyBoundingVectors(true);
@@ -2158,6 +2169,7 @@ export class InteractionManager {
 		const card = document.createElement("section");
 		card.id = "step-guidance-hud";
 		card.className = "step-guidance-hud";
+		card.hidden = true;
 		card.setAttribute("aria-label", "Instruções do procedimento");
 
 		document.body.appendChild(card);
@@ -2229,28 +2241,28 @@ export class InteractionManager {
 		if (action.target === "gauge" && this._sphygmomanometerPositioned) {
 			target.station = snapshot.config.arm;
 		}
-		if (confirmationLabel && ["regular-beats-confirmed", "disappearance-confirmed", "sounds-at-zero-confirmed"].includes(action.type)) {
+		const listeningTarget = this._chestpiece.setListeningTarget(action.target === "stethoscope" && this._isPressurePhase(step.id, action.type));
+		if (confirmationLabel && listeningTarget) {
 			target.label = "Ausculta";
 			target.icon = "👂";
 			target.station = snapshot.config.arm;
 		}
 		const disinfectionPart = this._stethoscopePartMeshes(action.type === "chestpiece-disinfected" ? "bell" : "earpiece")[0];
-		const targetPos = disinfecting && !this._cottonReady
-			? this._cottonPosition()
+		const findingCotton = disinfecting && !this._cottonReady;
+		const targetPos = listeningTarget?.add(new Vector3(0, 0.09, 0)) ?? (findingCotton
+			? this._cottonPosition().add(new Vector3(0, 0.09, 0))
 			: disinfecting && disinfectionPart
 				? disinfectionPart.getBoundingInfo().boundingBox.centerWorld.add(new Vector3(0, 0.12, 0))
 				: this._resolveTargetPosition(
-					confirmationLabel && target.label === "Ausculta" ? "patient-arm" : action.target,
-					action.type
-				);
+					action.target, action.type
+				));
+		if (action.target === "patient-arm") targetPos.y += 0.14;
 		const targetChanged = Vector3.DistanceSquared(this._targetLerpPosition, targetPos) > 0.0025;
 		this._targetLerpPosition.copyFrom(targetPos);
 		// Don't leave the cue pointing between stations while it eases across the
 		// room; a new checkpoint should identify its target immediately.
 		if (targetChanged) this._arrowRoot?.position.copyFrom(targetPos);
 		const guided = !this._isEvaluationMode();
-		const compactCheckpoint = ["hygiene-station", "tray", "record"].includes(action.target);
-		this._arrowRoot?.scaling.setAll(compactCheckpoint ? 0.25 : 1);
 		this._arrowRoot?.setEnabled(guided && !isPumpingStep);
 
 		const progressPercent = this._getProgressPercent(snapshot);
@@ -2443,6 +2455,7 @@ export class InteractionManager {
 	}
 
 	private _getConfirmationLabel(actionType?: string): string | null {
+		if (actionType === "estimation-wait-finished") return "Avançar 1 min simulado";
 		if (this._isEvaluationMode()) return null;
 		switch (actionType) {
 			case "pulse-disappeared": return "Pulso desapareceu";
@@ -2551,7 +2564,28 @@ export class InteractionManager {
 		};
 	}
 
+	private _presentDebrief(): void {
+		const camera = this._scene.activeCamera;
+		const slate = this._xrSlateRoot;
+		if (!camera || !slate) return;
+		if (camera instanceof WebXRCamera) {
+			const record = this._scene.getMeshByName("Clipboard_blinn1_0");
+			if (!record) return;
+			slate.position.copyFrom(record.getBoundingInfo().boundingBox.centerWorld);
+			slate.position.y = record.getBoundingInfo().boundingBox.maximumWorld.y + clinicalLayout.xrDebriefHeightAboveRecord;
+			const towardLearner = camera.globalPosition.subtract(slate.position);
+			if (towardLearner.x * towardLearner.x + towardLearner.z * towardLearner.z > 0.0001) {
+				// The readable side of the plane faces local -Z.
+				slate.rotation.y = Math.atan2(-towardLearner.x, -towardLearner.z);
+			}
+		} else if (camera instanceof UniversalCamera) {
+			camera.cameraRotation.set(0, 0);
+			camera.setTarget(slate.getAbsolutePosition());
+		}
+	}
+
 	private _renderCompletionHUD(snapshot: SessionState): void {
+		this._arrowRoot?.setEnabled(false);
 		if (!this._guidanceCard) return;
 		this._xrConfirmationTarget?.setEnabled(false);
 
@@ -2573,6 +2607,7 @@ export class InteractionManager {
 
 	private _renderXrSlate(progressPercent: number, title: string, instruction: string, targetName: string, station: string, confirmationLabel: string | null, canInflate = false, deflationControlLabel: string | null = null, pressureBoardActive = false): void {
 		if (!this._xrSlateTexture) return;
+		this._xrSlateRoot?.setEnabled(true);
 		const ctx = this._xrSlateTexture.getContext() as unknown as CanvasRenderingContext2D;
 		const w = 1024;
 		const h = 512;
@@ -2638,7 +2673,7 @@ export class InteractionManager {
 				ctx.fill();
 				ctx.fillStyle = "#FFFFFF";
 				ctx.font = "bold 24px 'Segoe UI', Arial, sans-serif";
-				ctx.fillText(`✓ ${confirmationLabel}`, 769, 430);
+				ctx.fillText(`✓ ${confirmationLabel}`, 769, 430, 406);
 			}
 			ctx.textAlign = "left";
 		}
@@ -2650,7 +2685,7 @@ export class InteractionManager {
 			ctx.fillStyle = "#FFFFFF";
 			ctx.font = "bold 24px 'Segoe UI', Arial, sans-serif";
 			ctx.textAlign = "center";
-			ctx.fillText(`✓ ${confirmationLabel}`, canInflate ? 645 : 512, 430);
+			ctx.fillText(`✓ ${confirmationLabel}`, canInflate ? 645 : 512, 430, (canInflate ? 250 : 424) - 24);
 			ctx.textAlign = "left";
 		} else if (!pressureBoardActive && !canInflate && !deflationControlLabel) {
 			ctx.fillStyle = "#FFD54F";
@@ -2669,8 +2704,11 @@ export class InteractionManager {
 		this._xrInflateTarget?.setEnabled(canInflate && !pressureBoardActive);
 		this._xrDeflationPauseTarget?.setEnabled(Boolean(deflationControlLabel) && !pressureBoardActive);
 		if (this._xrConfirmationTarget) {
-			this._xrConfirmationTarget.position.x = deflationControlLabel && confirmationLabel ? 0.213 : canInflate && confirmationLabel ? 0.20 : 0;
-			this._xrConfirmationTarget.scaling.x = deflationControlLabel && confirmationLabel ? 2.0 : 1;
+			const button = deflationControlLabel ? { x: 554, width: 430 }
+				: canInflate ? { x: 520, width: 250 } : { x: 300, width: 424 };
+			this._xrConfirmationTarget.position.x = ((button.x + button.width / 2) / w - 0.5) * 0.95;
+			this._xrConfirmationTarget.position.y = (0.5 - (390 + 62 / 2) / h) * 0.50;
+			this._xrConfirmationTarget.scaling.set(button.width / w * 0.95, 62 / h * 0.50, 1);
 		}
 		if (this._xrInflateTarget) this._xrInflateTarget.position.x = canInflate && confirmationLabel ? -0.20 : 0;
 		if (this._xrDeflationPauseTarget) {
@@ -2816,7 +2854,7 @@ export class InteractionManager {
 		} else {
 			ctx.fillText("✓ Todas as etapas físicas sem tentativas incorretas.", 40, 414);
 		}
-		ctx.fillText("Utilize o menu para reiniciar ou retornar.", 40, 466);
+		ctx.fillText("Use o painel “Reiniciar simulação” na parede para reiniciar ou voltar ao menu.", 40, 466);
 
 		this._xrSlateTexture.update();
 	}
@@ -2843,6 +2881,9 @@ export class InteractionManager {
 	private _showFeedback(message: string, isSuccess: boolean): void {
 		this._feedbackState = { message: (isSuccess ? "✓ " : "⚠ ") + message, isSuccess, until: performance.now() + 3800 };
 		this._applyFeedback();
+		if (this._xrPressureBoardActive && this._app.getCurrentSimulationAction()?.type === "disappearance-confirmed") {
+			this._renderXrPressureBoard(this._app.getSimulationSnapshot()?.instruments.cuffPressure ?? 0);
+		}
 	}
 
 	/** Shows the current feedback message in the panel's toast until it expires. */
@@ -2864,6 +2905,7 @@ export class InteractionManager {
 		this._feedbackTimeout = setTimeout(() => {
 			toast.hidden = true;
 			this._feedbackState = null;
+			if (this._xrPressureBoardActive) this._renderXrPressureBoard(this._app.getSimulationSnapshot()?.instruments.cuffPressure ?? 0);
 		}, remaining);
 	}
 

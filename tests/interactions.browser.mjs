@@ -142,13 +142,12 @@ try {
 		const html = document.querySelector("#step-guidance-hud").innerHTML;
 		const neutral = ["hud-neutral-bulb", "hud-neutral-valve", "hud-note-reading"].every(id => html.includes(id)) && !html.includes("hud-confirm-action");
 		const board = manager._xrPressureBoardControls.map(control => control.logicalTarget);
-		// The board sits on the patient's left, away from the measured right arm, and a
+		// The board sits beside the measured wrist, and a
 		// fingertip presses its buttons: hovering lights one, touching presses it once.
 		const scene = testApp._scene;
 		const root = scene.getTransformNodeByName("xr-pressure-board-root");
 		const rightWrist = scene.getMeshByName("patient-wrist-direito").getAbsolutePosition();
-		const patientZ = scene.getTransformNodeByName("patient-root").getAbsolutePosition().z;
-		const boardOnLeft = root.position.z > patientZ + 0.3 && rightWrist.z < patientZ;
+		const boardNearWrist = root.position.subtract(rightWrist).length() < 0.5 && root.position.z < rightWrist.z;
 		const button = scene.getMeshByName("xr-pressure-board-control-0");
 		const Vector3 = root.position.constructor;
 		const center = button.getAbsolutePosition().clone();
@@ -167,8 +166,8 @@ try {
 		const complaint = document.querySelector("#hud-toast")?.textContent ?? "";
 		const peak = testApp.getSimulationSnapshot().instruments.cuffPressure;
 		const reported = manager._noteReading();
-		return { neutral, board, boardOnLeft, hovered, once, early, errors: rejected() - before, peak, complaint: complaint.includes("apertando"), reported, next: testApp.getCurrentSimulationAction().type };
-	}), { neutral: true, board: ["note-reading"], boardOnLeft: true, hovered: true, once: true, early: false, errors: 1, peak: 200, complaint: true, reported: true, next: "slow-deflation-performed" });
+		return { neutral, board, boardNearWrist, hovered, once, early, errors: rejected() - before, peak, complaint: complaint.includes("apertando"), reported, next: testApp.getCurrentSimulationAction().type };
+	}), { neutral: true, board: ["note-reading"], boardNearWrist: true, hovered: true, once: true, early: false, errors: 1, peak: 200, complaint: true, reported: true, next: "slow-deflation-performed" });
 	assert.deepEqual(await run(() => {
 		const manager = testApp.getInteractionManager(), scene = testApp._scene;
 		manager._useInstrumentControl("instrument-valve");

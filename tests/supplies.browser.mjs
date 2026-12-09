@@ -106,21 +106,46 @@ try {
 		const step = snapshot.currentStepId;
 		const type = testApp.getCurrentSimulationAction()?.type;
 		if (["identify-patient", "check-readiness", "explain-and-rest", "inform-patient"].includes(step)) return testApp.completeSpokenDialogue(step);
-		if (type === "estimation-wait-finished") testApp.advanceSimulatedTime(61000);
+		if (type === "estimation-wait-finished") {
+			const button = testApp._scene.getMeshByName("xr-guidance-confirm-action");
+			if (!button?.isEnabled(false) || !manager.handleMeshInteraction(button)) throw new Error("Shared interval button failed");
+			return true;
+		}
 		if (type === "pulse-disappeared" && snapshot.instruments.cuffPressure < snapshot.config.pressure.systolic) return manager._dispatchInflationIncrement();
 		// Deflation runs at 2 mmHg/s; jump simulated time to the pressure each reading needs.
 		const { systolic, diastolic } = snapshot.config.pressure;
-		const target = { "first-sound-recorded": systolic, "sound-disappearance-recorded": diastolic, "disappearance-confirmed": diastolic - 25 }[type];
+		const target = { "first-sound-recorded": systolic, "sound-disappearance-recorded": diastolic, "disappearance-confirmed": 0 }[type];
 		const current = testApp._simulation.getCuffPressure();
 		if (target !== undefined && current > target) {
 			testApp.advanceSimulatedTime((current - target) / 2 * 1000);
 			// Apply the jump now, as the render loop would, so the reading is the one on the gauge.
 			testApp._simulation.advancePressure(testApp.getSimulatedTime());
 		}
+		if (type === "regular-beats-confirmed") {
+			const chestpiece = testApp._scene.getMeshByName("stethoscope-chestpiece-diaphragm");
+			if (!chestpiece?.isPickable || !manager.handleMeshInteraction(chestpiece)) throw new Error("Chestpiece confirmation failed");
+			return true;
+		}
+		if (type === "disappearance-confirmed") {
+			manager.updatePressureDisplay(0);
+			const button = testApp._scene.getMeshByName("xr-pressure-board-control-0");
+			if (button.metadata.logicalTarget !== "confirm-action" || !manager.handleMeshInteraction(button)) {
+				throw new Error("Zero-pressure confirmation failed");
+			}
+			if (!testApp.getSimulationSnapshot().attempts.at(-1).inaccurate) throw new Error("Late confirmation not flagged");
+			return true;
+		}
+		if (type === "measurement-documented") return manager.handleMeshInteraction(testApp._scene.getMeshByName("Clipboard_blinn1_0"));
 		return manager.executeActiveActionFromScene();
 	});
 	for (let guard = 0; guard < 120 && (await evaluate("testApp.getCurrentSimulationAction()?.type")) !== "chestpiece-placed"; guard++) await advance();
 	assert.equal(await evaluate("testApp.getCurrentSimulationAction()?.type"), "chestpiece-placed");
+	assert.equal(await evaluate(`(() => {
+		const manager = testApp.getInteractionManager();
+		const anchor = manager._resolveTargetPosition("patient-arm", "chestpiece-placed");
+		return manager._arrowRoot.scaling.y === 0.25 && manager._targetLerpPosition.y >= anchor.y + 0.13;
+	})()`), true, "the compact chestpiece placement arrow clears the arm");
+
 	assert.equal(await evaluate("testApp.getInteractionManager()._chestpiece.isVisible"), false, "no chestpiece before it is placed");
 
 	assert.equal(await evaluate("testApp.getInteractionManager().executeActiveActionFromScene()"), true);
@@ -157,6 +182,14 @@ try {
 		await advance();
 	}
 	assert.equal(await evaluate("testApp.getSimulationSnapshot().completed"), true);
+	assert.ok(await run(() => {
+		const scene = testApp._scene;
+		const camera = scene.activeCamera;
+		const towardDebrief = scene.getTransformNodeByName("xr-guidance-slate-root").getAbsolutePosition().subtract(camera.position).normalize();
+		return towardDebrief.constructor.Dot(towardDebrief, camera.getForwardRay().direction) > 0.99;
+	}), "accepting the clipboard entry turns the desktop camera toward the debrief");
+
+	assert.equal(await evaluate("testApp.getInteractionManager()._arrowRoot.isEnabled()"), false, "the final arrow clears when the record is accepted");
 	assert.equal(await evaluate("testApp.getInteractionManager()._chestpiece.isVisible"), false, "chestpiece leaves after auscultation");
 	// Once the cuff is off, everything used with it is put away, so nothing is left on the stand.
 	const cuffEquipment = `["fitted-cuff-sleeve"].map(name => testApp._scene.getMeshByName(name)?.isEnabled())

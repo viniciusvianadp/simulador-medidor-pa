@@ -22,6 +22,11 @@ export default class XR {
 
     public constructor(public scene: Scene) {}
 
+    public async exit(): Promise<void> {
+        const helper = this._experience?.baseExperience;
+        if (helper?.state === WebXRState.IN_XR) await helper.exitXRAsync();
+    }
+
     /** Short vibration on every connected controller; tracked hands have no actuator. */
     public pulseHaptics(intensity: number, durationMs: number): void {
         for (const controller of this._experience?.input.controllers ?? []) {

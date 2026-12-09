@@ -18,8 +18,8 @@ export const labels = {
 	beforeStart: "Antes de começar",
 	instructions: [
 		{ title: "Escolha um paciente", text: "Cada caso tem suas próprias características de medida." },
-		{ title: "Conheça o ambiente", text: "Explore a cena no navegador ou entre em realidade virtual com um dispositivo compatível." },
-		{ title: "Comece de novo quando precisar", text: "Reiniciar restaura o ambiente e apaga o progresso da sessão atual." },
+		{ title: "Conheça o ambiente", text: "No navegador, use WASD ou as setas para andar e arraste para olhar. As teclas 1 a 5 mudam de estação." },
+		{ title: "Comece de novo quando precisar", text: "Use o painel na parede para reiniciar ou voltar ao menu." },
 	],
 	start: "Iniciar simulação",
 	starting: "Preparando sua sessão…",

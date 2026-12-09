@@ -64,9 +64,10 @@ try {
 	await screenshot("/tmp/projeto-xr-menu-mobile.png");
 	await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
 	await evaluate("document.querySelector('#patient-select').value = 'bruno-large-cuff'; document.querySelector('#start-button').click(); document.querySelector('#start-button').click()");
-	await waitFor("!document.querySelector('.session-bar').hidden && !document.querySelector('#restart-button').disabled");
+	await waitFor("!document.querySelector('#canvas').hidden && !document.querySelector('#restart-button').disabled");
 	assert.equal(await evaluate("testApp.getSimulationSnapshot().config.patient.name"), "Bruno");
-	assert.equal(await evaluate("document.activeElement.id"), "session-title");
+	assert.equal(await evaluate("document.activeElement.id"), "canvas");
+	assert.equal(await evaluate("['.session-bar', '.session-hint', '#step-guidance-hud'].every(selector => document.querySelector(selector).hidden)"), true);
 	assert.equal(await evaluate("testApp._scene.metadata.clinicalRoom.units"), "meters");
 	const hygieneArrow = await evaluate(`(() => {
 		const manager = testApp.getInteractionManager();
@@ -119,27 +120,9 @@ try {
 	assert.ok(await evaluate("testApp._scene.getMeshByName('ground').getTotalVertices() > 0"));
 	assert.equal(await evaluate("testApp._scene.meshes.some(mesh => mesh.name === 'box')"), false);
 	assert.equal(await evaluate("testApp._scene.meshes.filter(mesh => mesh.getTotalVertices() === 0).length"), 0);
-	// Every storage cuff must fit its supporting tray and retain its clinical ID.
-	assert.deepEqual(await evaluate("testApp._scene.transformNodes.filter(n => n.parent?.name === 'cuff-set').map(n => n.metadata.cuffId)"),
-		["newborn", "child", "infant", "small-adult", "adult", "large-adult", "thigh"]);
-	assert.equal(await evaluate(`(() => {
-		const scene = testApp._scene;
-		const tray = scene.getMeshByName('chair_Object_8');
-		tray.computeWorldMatrix(true);
-		const surface = tray.getBoundingInfo().boundingBox;
-		const roots = scene.transformNodes.filter(n => n.parent?.name === 'cuff-set');
-		const footprints = roots.map(root => root.getHierarchyBoundingVectors(true));
-		return roots.every((root, index) => {
-			const b = footprints[index];
-			const fabric = scene.getMeshByName(root.name + '-fabric');
-			return fabric.getTotalVertices() === 466 && fabric.isPickable &&
-				fabric.metadata.cuffId === root.metadata.cuffId &&
-				b.min.x >= surface.minimumWorld.x && b.max.x <= surface.maximumWorld.x &&
-				b.min.z >= surface.minimumWorld.z && b.max.z <= surface.maximumWorld.z &&
-				Math.abs(fabric.getBoundingInfo().boundingBox.minimumWorld.y - surface.maximumWorld.y - 0.002) < 0.0001 &&
-				footprints.every((other, j) => j === index || b.max.x <= other.min.x || b.min.x >= other.max.x || b.max.z <= other.min.z || b.min.z >= other.max.z);
-		});
-	})()`), true, "Cuff geometry/tags must rest on the tray without overlapping or losing selection metadata");
+	assert.equal(await evaluate("testApp._scene.getTransformNodeByName('cuff-set')"), null);
+	assert.equal(await evaluate("testApp._scene.getMeshByName('chair_Object_8').isEnabled()"), false);
+	assert.equal(await evaluate("testApp._scene.getMeshByName('fitted-cuff-sleeve').isEnabled()"), true);
 	// Exercise real keyboard navigation, then restore the learner's initial view.
 	await evaluate("window.startCameraPosition = testApp._scene.activeCamera.position.clone(); document.querySelector('#canvas').focus()");
 	await send("Input.dispatchKeyEvent", { type: "keyDown", key: "w", code: "KeyW", windowsVirtualKeyCode: 87 });
@@ -172,12 +155,20 @@ try {
 	assert.equal(await evaluate("testApp._scene.getMeshByName('tray').position.equalsWithEpsilon(originalPosition)"), true);
 	assert.deepEqual(await evaluate("testApp.getSimulationSnapshot().instruments"), { cuffPressure: 0, cuffAttached: false, selectedCuff: null });
 	await screenshot("/tmp/projeto-xr-session.png");
-	await evaluate("window.restartedScene = testApp._scene; document.querySelector('#back-button').click()");
+	await evaluate(`(() => {
+		window.restartedScene = testApp._scene;
+		const manager = testApp.getInteractionManager();
+		const button = restartedScene.getMeshByName("restart-panel-menu");
+		manager.handleMeshInteraction(button);
+	})()`);
+	assert.ok(await evaluate("testApp.getSimulationSnapshot()"));
+	await evaluate('testApp.getInteractionManager().handleMeshInteraction(restartedScene.getMeshByName("restart-panel-menu"))');
+	await waitFor("testApp.getSimulationSnapshot() === null");
 	assert.equal(await evaluate("testApp.getSimulationSnapshot()"), null);
 	assert.equal(await evaluate("restartedScene.isDisposed"), true);
 	assert.equal(await evaluate("document.activeElement.id"), "start-button");
 	await evaluate("document.querySelector('#patient-select').value = 'diego-persistent'; document.querySelector('#start-button').click()");
-	await waitFor("!document.querySelector('.session-bar').hidden && !document.querySelector('#restart-button').disabled");
+	await waitFor("!document.querySelector('#canvas').hidden && !document.querySelector('#restart-button').disabled");
 	assert.equal(await evaluate("testApp.getSimulationSnapshot().config.persistentSounds"), true);
 	assert.equal(await evaluate("testApp.getSimulationSnapshot().config.patient.name"), "Diego");
 	await send("Emulation.setDeviceMetricsOverride", { width: 800, height: 600, deviceScaleFactor: 1, mobile: false });
@@ -193,7 +184,7 @@ try {
 	assert.equal(await evaluate("document.querySelector('.start-menu').hidden"), false);
 	await send("Network.setBlockedURLs", { urls: [] });
 	await evaluate("document.querySelector('#start-button').click()");
-	await waitFor("!document.querySelector('.session-bar').hidden && !document.querySelector('#restart-button').disabled");
+	await waitFor("!document.querySelector('#canvas').hidden && !document.querySelector('#restart-button').disabled");
 	assert.equal(await evaluate("testApp.getSimulationSnapshot().attempts.length"), 0);
 	await evaluate("document.querySelector('#back-button').click()");
 	assert.deepEqual(errors, [], "Uncaught browser exceptions");

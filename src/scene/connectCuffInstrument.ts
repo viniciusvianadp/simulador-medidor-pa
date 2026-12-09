@@ -1,3 +1,4 @@
+import { BoundingInfo } from "@babylonjs/core/Culling/boundingInfo";
 import { Mesh } from "@babylonjs/core/Meshes/mesh";
 import { TransformNode } from "@babylonjs/core/Meshes/transformNode";
 import { CreateBox } from "@babylonjs/core/Meshes/Builders/boxBuilder";
@@ -52,14 +53,20 @@ export function connectCuffInstrument(cuff: Mesh, instrument: TransformNode, tab
 	const vertices = source.getVerticesData("position")!;
 	const indices = new Set(source.getIndices()!);
 	let nearest = Infinity;
-	let center = Vector3.Zero();
+	const center = Vector3.Zero();
+	const min = new Vector3(Infinity, Infinity, Infinity);
+	const max = new Vector3(-Infinity, -Infinity, -Infinity);
 	for (const index of indices) {
-		const point = Vector3.TransformCoordinates(Vector3.FromArray(vertices, index * 3), source.getWorldMatrix());
+		const vertex = Vector3.FromArray(vertices, index * 3);
+		min.minimizeInPlace(vertex);
+		max.maximizeInPlace(vertex);
+		const point = Vector3.TransformCoordinates(vertex, source.getWorldMatrix());
 		nearest = Math.min(nearest, Vector3.Dot(point, outward));
 		center.addInPlace(point);
 	}
 	center.scaleInPlace(1 / indices.size);
 	const clearance = Vector3.Dot(center, outward) - nearest;
+	source.setBoundingInfo(new BoundingInfo(min, max));
 	source.setAbsolutePosition(source.getAbsolutePosition().add(mount.subtract(center)).add(outward.scale(clearance)));
 
 	const root = new TransformNode("fitted-cuff-hoses", scene);

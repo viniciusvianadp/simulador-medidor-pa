@@ -245,6 +245,17 @@ test("phase V records near silence, then confirmation requires a further drop be
 	assert.equal(context.controller.dispatch({ type: "disappearance-confirmed", target: "stethoscope", value: 44 }).accepted, true);
 });
 
+test("at zero a missed confirmation window can be completed with a debrief penalty", () => {
+	const context = setup();
+	until(context, "disappearance-confirmed");
+	const { controller, clock } = context;
+	const event = { type: "disappearance-confirmed", target: "stethoscope", value: 0 };
+	assert.equal(controller.dispatch(event).accepted, false);
+	clock.advance(controller.getCuffPressure() / clinicalParameters.deflation.mmHgPerSecond * 1000 + 1000);
+	assert.equal(controller.dispatch(event).inaccurate, true);
+	assert.equal(controller.getCurrentAction().type, "remaining-air-released");
+});
+
 for (const lateReading of [62, 0]) {
 	test(`a late diastolic of ${lateReading} mmHg is saved and lowers both scores`, () => {
 		const context = setup();

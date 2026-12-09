@@ -13,11 +13,14 @@ const textureSize = { width: 1024, height: 640 };
 const panelSize = { width: 0.8, height: 0.5 };
 const confirmWindowMs = 5000;
 
-const buttons: { mode: GuidanceMode; label: string; x: number }[] = [
-	{ mode: "tutorial", label: "Com orientação", x: 60 },
-	{ mode: "evaluation", label: "Sem orientação", x: 532 },
+type PanelAction = GuidanceMode | "menu";
+
+const buttons: { mode: PanelAction; label: string; x: number; y: number }[] = [
+	{ mode: "tutorial", label: "Com orientação", x: 60, y: 265 },
+	{ mode: "evaluation", label: "Sem orientação", x: 532, y: 265 },
+	{ mode: "menu", label: "Voltar ao menu", x: 296, y: 425 },
 ];
-const buttonBox = { y: 300, width: 432, height: 150 };
+const buttonBox = { width: 432, height: 140 };
 
 /**
  * Wall panel that restarts the session in a chosen guidance mode. It is a
@@ -27,14 +30,15 @@ const buttonBox = { y: 300, width: 432, height: 150 };
 export class RestartPanel {
 	private _root: TransformNode;
 	private _texture: DynamicTexture;
-	private _armedMode: GuidanceMode | null = null;
+	private _armedMode: PanelAction | null = null;
 	private _armedAt = 0;
 	private _disarmTimeout: ReturnType<typeof setTimeout> | null = null;
 
 	public constructor(
 		scene: Scene,
 		private _currentMode: GuidanceMode,
-		private _onRestart: (mode: GuidanceMode) => void
+		private _onRestart: (mode: GuidanceMode) => void,
+		private _onMenu: () => void
 	) {
 		this._root = new TransformNode("restart-panel-root", scene);
 		this._root.position.fromArray(clinicalLayout.restartPanel);
@@ -61,7 +65,7 @@ export class RestartPanel {
 			}, scene);
 			hit.parent = this._root;
 			const centerX = button.x + buttonBox.width / 2;
-			const centerY = buttonBox.y + buttonBox.height / 2;
+			const centerY = button.y + buttonBox.height / 2;
 			hit.position.set(
 				(centerX / textureSize.width - 0.5) * panelSize.width,
 				(0.5 - centerY / textureSize.height) * panelSize.height,
@@ -77,11 +81,12 @@ export class RestartPanel {
 	/** Handles a pick on one of the panel's buttons; returns true when it was one. */
 	public handlePick(mesh: Mesh): boolean {
 		if (mesh.metadata?.logicalTarget !== "restart-session") return false;
-		const mode = mesh.metadata.mode as GuidanceMode;
+		const mode = mesh.metadata.mode as PanelAction;
 		const now = performance.now();
 		if (this._armedMode === mode && now - this._armedAt <= confirmWindowMs) {
 			this._disarm();
-			this._onRestart(mode);
+			if (mode === "menu") this._onMenu();
+			else this._onRestart(mode);
 			return true;
 		}
 		this._armedMode = mode;
@@ -116,27 +121,27 @@ export class RestartPanel {
 		ctx.fillStyle = "#51685e";
 		ctx.font = "34px 'Segoe UI', Arial, sans-serif";
 		ctx.fillText(`Modo atual: ${labels.modes[this._currentMode]}`, w / 2, 180);
-		ctx.fillText("Escolha o modo da nova sessão:", w / 2, 250);
+		ctx.fillText("Escolha como continuar:", w / 2, 233);
 
 		for (const button of buttons) {
 			const armed = this._armedMode === button.mode;
 			ctx.fillStyle = armed ? "#bc651f" : "#1b5947";
 			ctx.beginPath();
-			ctx.roundRect(button.x, buttonBox.y, buttonBox.width, buttonBox.height, 24);
+			ctx.roundRect(button.x, button.y, buttonBox.width, buttonBox.height, 24);
 			ctx.fill();
 			ctx.fillStyle = "#ffffff";
 			ctx.font = "bold 44px 'Segoe UI', Arial, sans-serif";
-			ctx.fillText(armed ? "Confirmar?" : button.label, button.x + buttonBox.width / 2, buttonBox.y + 70);
+			ctx.fillText(armed ? "Confirmar?" : button.label, button.x + buttonBox.width / 2, button.y + (button.mode === "menu" && !armed ? 86 : 63));
 			ctx.font = "30px 'Segoe UI', Arial, sans-serif";
-			ctx.fillText(armed ? "Selecione de novo" : (button.mode === "tutorial" ? "(tutorial)" : "(avaliação)"),
-				button.x + buttonBox.width / 2, buttonBox.y + 118);
+			if (armed || button.mode !== "menu") ctx.fillText(armed ? "Selecione de novo" : (button.mode === "tutorial" ? "(tutorial)" : "(avaliação)"),
+				button.x + buttonBox.width / 2, button.y + 108);
 		}
 
 		ctx.fillStyle = "#51685e";
 		ctx.font = "italic 28px 'Segoe UI', Arial, sans-serif";
 		ctx.fillText(this._armedMode
 			? "O progresso atual será perdido. Selecione o mesmo botão para confirmar."
-			: "Aponte para um botão e selecione. O progresso atual será perdido.", w / 2, 540);
+			: "Aponte para um botão e selecione. O progresso atual será perdido.", w / 2, 610);
 		ctx.textAlign = "left";
 		this._texture.update();
 	}
