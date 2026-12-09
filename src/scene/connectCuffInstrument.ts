@@ -17,7 +17,7 @@ export function connectCuffInstrument(cuff: Mesh, instrument: TransformNode, tab
 	cuff.computeWorldMatrix(true);
 	source.computeWorldMatrix(true);
 	const connections = [new Vector3(0.435, 0.20, 0), new Vector3(-0.287, 0.179, 0.846)];
-	const dialPort = Vector3.FromArray(cuff.metadata.hosePorts[0]);
+	const distalRim = cuff.metadata.hosePorts[0][1];
 	// Choose a point on the fitted fabric facing the table, close to the distal rim.
 	const towardTable = tableTop.subtract(cuff.getAbsolutePosition());
 	towardTable.y = 0;
@@ -30,13 +30,12 @@ export function connectCuffInstrument(cuff: Mesh, instrument: TransformNode, tab
 	const bulbPort = Vector3.Zero();
 	for (let i = 0; i < fabric.length; i += 3) {
 		const point = Vector3.FromArray(fabric, i);
-		const score = Vector3.Dot(point, localDirection) - Math.abs(point.y - dialPort.y);
+		const score = Vector3.Dot(point, localDirection) - Math.abs(point.y - distalRim);
 		if (score > best) {
 			best = score;
 			bulbPort.copyFrom(point);
 		}
 	}
-	const ports = [dialPort, bulbPort];
 	// Align the dial neck with the outer cuff surface independently of the hand controls.
 	const mount = Vector3.TransformCoordinates(Vector3.FromArray(cuff.metadata.dialMount), cuff.getWorldMatrix());
 	// Use only the retained dial triangles. The imported vertex buffer also
@@ -68,6 +67,22 @@ export function connectCuffInstrument(cuff: Mesh, instrument: TransformNode, tab
 	const clearance = Vector3.Dot(center, outward) - nearest;
 	source.setBoundingInfo(new BoundingInfo(min, max));
 	source.setAbsolutePosition(source.getAbsolutePosition().add(mount.subtract(center)).add(outward.scale(clearance)));
+	source.computeWorldMatrix(true);
+	// Leave a visible bend between the gauge neck and the fabric below it.
+	const dialEnd = Vector3.TransformCoordinates(connections[0], source.getWorldMatrix());
+	const dialEndLocal = Vector3.TransformCoordinates(dialEnd, cuff.getWorldMatrix().clone().invert());
+	dialEndLocal.y = Math.max(distalRim, dialEndLocal.y - 0.032);
+	let closest = Infinity;
+	const dialPort = Vector3.Zero();
+	for (let i = 0; i < fabric.length; i += 3) {
+		const point = Vector3.FromArray(fabric, i);
+		const distance = Vector3.DistanceSquared(point, dialEndLocal);
+		if (distance < closest) {
+			closest = distance;
+			dialPort.copyFrom(point);
+		}
+	}
+	const ports = [dialPort, bulbPort];
 
 	const root = new TransformNode("fitted-cuff-hoses", scene);
 	const stand = new TransformNode("measurement-stand", scene);
@@ -103,8 +118,16 @@ export function connectCuffInstrument(cuff: Mesh, instrument: TransformNode, tab
 	const rubber = new StandardMaterial("fitted-cuff-hose-rubber", scene);
 	rubber.diffuseColor = Color3.FromHexString("#171c20");
 	rubber.specularColor.setAll(0.08);
+	const dialFitting = CreateCylinder("cuff-dial-hose-fitting", { diameter: 0.011, height: 0.012, tessellation: 12 }, scene);
+	dialFitting.parent = root;
+	const fittingMaterial = new StandardMaterial("cuff-dial-hose-fitting-material", scene);
+	fittingMaterial.diffuseColor = Color3.FromHexString("#626b70");
+	fittingMaterial.specularColor.setAll(0.15);
+	dialFitting.material = fittingMaterial;
+	dialFitting.metadata = { logicalTarget: "gauge" };
 	const tubes: Mesh[] = [];
 	const lastEnds: Vector3[] = [];
+	const hoseRadius = 0.003;
 	const update = (): void => {
 		for (let index = 0; index < connections.length; index++) {
 			const connector = index === 1 && valveBody ? valveBody : source;
@@ -112,13 +135,29 @@ export function connectCuffInstrument(cuff: Mesh, instrument: TransformNode, tab
 			const end = Vector3.TransformCoordinates(connections[index], connector.getWorldMatrix());
 			if (lastEnds[index] && Vector3.DistanceSquared(lastEnds[index], end) < 0.000001) continue;
 			const start = Vector3.TransformCoordinates(ports[index], cuff.getWorldMatrix());
-			// Lead into the connector from the side instead of rising above the table.
-			const path = Curve3.CreateCubicBezier(
-				start, index === 0 ? Vector3.Lerp(start, end, 0.33) : start.add(towardTable.scale(0.19)),
-				index === 0 ? Vector3.Lerp(start, end, 0.67) : end.add(towardTable.scale(0.035)).add(new Vector3(0, 0.12, 0)), end, 40,
-			).getPoints();
+			const lead = Vector3.Lerp(start, end, 1 / 3);
+			const tail = Vector3.Lerp(start, end, 2 / 3);
+			if (index === 0) {
+				// The short dial hose bows away from the cuff before joining the dial neck.
+				lead.addInPlace(outward.scale(0.020));
+				tail.addInPlace(outward.scale(0.020));
+				const exit = lead.subtract(start).normalize();
+				// Sink the foot into the fabric and sleeve the first few millimeters of hose.
+				dialFitting.position.copyFrom(start.add(exit.scale(0.002)));
+				const fittingRotation = Quaternion.Identity();
+				Quaternion.FromUnitVectorsToRef(Vector3.Up(), exit, fittingRotation);
+				dialFitting.rotationQuaternion = fittingRotation;
+			} else {
+				// Clear the arm on the table side, then let the slack fall toward the surface.
+				// When the bulb is raised, keep the low part of the hose below the valve.
+				lead.copyFrom(start).addInPlace(towardTable.scale(0.15));
+				lead.y -= 0.015;
+				const restingHeight = tableTop.y + hoseRadius;
+				tail.y = Math.max(Math.min(restingHeight, end.y), Math.min(start.y, end.y) - 0.08);
+			}
+			const path = Curve3.CreateCubicBezier(start, lead, tail, end, 40).getPoints();
 			const tube = CreateTube(`fitted-cuff-hose-${index}`, {
-				path, radius: 0.003, tessellation: 10, cap: Mesh.CAP_ALL,
+				path, radius: hoseRadius, tessellation: 10, cap: Mesh.CAP_ALL,
 				updatable: true, instance: tubes[index],
 			}, scene);
 			tube.parent = root;

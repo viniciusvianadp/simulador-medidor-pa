@@ -31,7 +31,7 @@ O [plano de revisão](CLINICAL_REVIEW_PLAN.md) descreve as propostas e os crité
 | R9 | Estimativa palpatória visível | Tutorial verificado no Chromium desktop, do zero ao registro do reaparecimento. O emulador confirmou o indicador no punho e o avanço por seleção à distância. Pendentes: revisão da gravação contínua com a docente, teste de leitura e alcance no headset físico e decisão sobre exigir contato com o punho durante a insuflação em XR. |
 | R10 | Visibilidade do manômetro e início pela pera | No desktop, painel verde reposicionado ao lado do braço, no espaço liberado pela retirada da bandeja de manguitos (R11). A primeira compressão da pera inicia a insuflação após a palpação. Pendente no headset físico: verificar se o painel verde, o mostrador no manguito e o braço ficam visíveis juntos a partir da estação de medida e se os controles ficam ao alcance. |
 | R11 | Apoios e manguitos avulsos | Integrado ao R10. Bandeja, manguitos avulsos e armação metálica retirados da cena. A retirada da armação foi conferida em captura do Chromium. A mesa branca apoia a pera. |
-| R12 | Curvatura da mangueira | Aberto |
+| R12 | Curvatura da mangueira | A mangueira da pera sai pelo lado da mesa e cai em direção ao tampo. A mangueira curta do manômetro se encaixa em um conector visível no manguito, abaixo do mostrador. No Chromium, a mangueira acompanhou a pera em simulações de pegada com as duas mãos e voltou à posição de repouso após a soltura. Pendente conferir a folga e a passagem pelo braço, apoio e mesa durante o uso no headset físico. |
 | R13 | Destaque às ações clínicas | Aberto |
 
 ## Recently completed
