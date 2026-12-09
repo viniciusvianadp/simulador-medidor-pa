@@ -4,8 +4,8 @@
 
 The active manifest lists 346 Brazilian Portuguese WAVs supplied with the
 Edge TTS v2 pack. The generator metadata records a rate of +18% and the original
-pitch. Antônio voices the professional, narration, Bruno and Diego. Francisca
-voices Ana, Clara and Elisa. Each file is mono PCM at 24 kHz and 16 bits.
+pitch. Francisca voices the professional Maria, the narration, Ana, Clara and
+Elisa. Antônio voices Bruno and Diego. Each file is mono PCM at 24 kHz and 16 bits.
 
 The guided conversation follows the captions in `src/interaction/dialogueNatural.ts`.
 Each preparation question has its own recorded reply. The professional announces
