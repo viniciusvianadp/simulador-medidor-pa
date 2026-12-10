@@ -141,7 +141,7 @@ export function buildDebrief(session: SessionState): DebriefReport {
 	const tolerance = readingTolerance;
 	const recordedSystolic = observed("identify-systolic:first-sound-recorded");
 	const recordedDiastolic = observed(persistentSounds ? "persistent-sounds:muffling-recorded" : "identify-diastolic:sound-disappearance-recorded");
-	const recordedEstimate = observed("estimate-systolic:pulse-reappearance-recorded");
+	const recordedEstimate = observed("estimate-systolic:pulse-disappeared");
 	const points = {
 		estimate: readingPoints(recordedEstimate, pressure.systolic, tolerance.estimateMmHg),
 		systolic: readingPoints(recordedSystolic, pressure.systolic, tolerance.systolicMmHg),
@@ -169,7 +169,7 @@ export function buildDebrief(session: SessionState): DebriefReport {
 			persistentSounds,
 			systolicAccurate: accuracy("first-sound-recorded"),
 			diastolicAccurate: accuracy(diastolicType),
-			estimateAccurate: accuracy("pulse-reappearance-recorded"),
+			estimateAccurate: recordedEstimate === null ? null : points.estimate === 100,
 		},
 		communication,
 		readiness,

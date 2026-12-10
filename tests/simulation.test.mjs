@@ -335,8 +335,8 @@ test("debrief gives full procedure credit and reports the readings when no attem
 });
 test("debrief deducts rejected attempts from the step where they happened", () => {
 	const context = setup();
-	until(context, "pulse-reappearance-recorded");
-	assert.equal(context.controller.dispatch({ type: "pulse-reappearance-recorded", target: "gauge", value: 999 }).accepted, false);
+	until(context, "pulse-disappeared");
+	assert.equal(context.controller.dispatch({ type: "pulse-disappeared", target: "cuff", value: 0 }).accepted, false);
 	const report = buildDebrief(finish(context));
 	assert.deepEqual(report.stepsWithErrors.map(step => [step.stepId, step.checklistNumber, step.errors]), [["estimate-systolic", 14, 1]]);
 	assert.ok(report.stepsWithErrors[0].lastFeedback.length > 0);
@@ -550,10 +550,10 @@ for (const { config } of patientCases) {
 	});
 }
 
-test("palpatory estimate: free inflation, early report rejected, slow deflation runs at 2 mmHg/s", () => {
+test("palpatory estimate: free inflation, early release rejected, full release returns to zero", () => {
 	const context = setup();
 	until(context, "pulse-disappeared");
-	const { controller, clock } = context;
+	const { controller } = context;
 	const { systolic } = defaultConfig.pressure;
 	const pump = () => controller.dispatch({ type: "estimation-inflation-increment", target: "cuff", value: controller.getCuffPressure() + 10 });
 	// Increments must follow the gauge; a skipped value is rejected.
@@ -566,15 +566,8 @@ test("palpatory estimate: free inflation, early report rejected, slow deflation 
 	while (controller.getCuffPressure() < systolic) assert.equal(pump().accepted, true);
 	const peak = controller.getCuffPressure();
 	assert.equal(controller.dispatch({ type: "pulse-disappeared", target: "cuff", value: peak }).accepted, true);
-	assert.equal(controller.dispatch({ type: "slow-deflation-performed", target: "cuff", value: true }).accepted, true);
-	assert.equal(controller.isDeflationActive(), true);
-	clock.advance(5000);
-	controller.advancePressure(clock.now());
-	assert.equal(controller.getCuffPressure(), peak - 10);
-	// The reading is the learner's: within two seconds of deflation of the reference.
-	assert.equal(controller.dispatch({ type: "pulse-reappearance-recorded", target: "gauge", value: systolic + 4 }).accepted, true);
-	assert.equal(controller.getSnapshot().observations["estimate-systolic:pulse-reappearance-recorded"], systolic + 4);
-	assert.equal(controller.dispatch({ type: "estimation-air-released", target: "cuff", value: 0 }).accepted, true);
+	assert.equal(controller.getCurrentAction().type, "estimation-wait-finished");
+	assert.equal(controller.getSnapshot().observations["estimate-systolic:pulse-disappeared"], peak);
 	assert.equal(controller.isDeflationActive(), false);
 	assert.equal(controller.getCuffPressure(), 0);
 });

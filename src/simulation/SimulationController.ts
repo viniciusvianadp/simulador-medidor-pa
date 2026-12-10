@@ -178,14 +178,15 @@ export class SimulationController {
 
     // Assign the event value to the observations
 		state.observations[`${step.id}:${event.type}`] = structuredClone(event.value ?? true);
-		if (action.rule === "start-timer" || action.rule === "release-start-timer") state.timerStartedAt = now;
+		if (action.rule === "start-timer" || action.rule === "release-start-timer" || action.rule === "pulse-disappearance") state.timerStartedAt = now;
 		if (action.rule === "rest" || action.rule === "estimation-wait") state.timerStartedAt = null;
 		if (action.rule === "cuff") state.instruments.selectedCuff = event.value as string;
 		if (event.type === "cuff-fitted") state.instruments.cuffAttached = true;
 		if (event.type === "cuff-removed") state.instruments.cuffAttached = false;
-		if (action.rule === "inflate" || extraInflation || ["pulse-disappearance", "release-start-timer"].includes(action.rule)
+		if (action.rule === "inflate" || extraInflation || action.rule === "release-start-timer"
 			|| event.type === "remaining-air-released" || event.type === "sounds-at-zero-confirmed") state.instruments.cuffPressure = event.value as number;
-		if (event.type === "deflation-started" || event.type === "slow-deflation-performed") {
+		if (action.rule === "pulse-disappearance") state.instruments.cuffPressure = 0;
+		if (event.type === "deflation-started") {
 			this._deflationStartedAt = now;
 			this._deflationPausedAt = null;
 			this._deflationStartingPressure = state.instruments.cuffPressure;
@@ -400,7 +401,7 @@ export class SimulationController {
 	}
 
 	private _estimate(): number {
-		return this._state.observations["estimate-systolic:pulse-reappearance-recorded"] as number;
+		return this._state.observations["estimate-systolic:pulse-disappeared"] as number;
 	}
 
 	private _validate(action: ActionDefinition, event: InteractionEvent, now: number): boolean {
@@ -463,12 +464,11 @@ export class SimulationController {
 
 	/**
 	 * Tolerance around the case reference. The systolic readings allow two seconds of
-	 * deflation at 2 mmHg/s to react to the first beat or the returning radial pulse.
+	 * deflation at 2 mmHg/s to react to the first beat.
 	 */
 	private _withinTolerance(action: ActionDefinition, value: number): boolean {
 		const tolerance = readingTolerance;
-		const window = action.type === "pulse-reappearance-recorded" ? tolerance.estimateMmHg
-			: action.type === "first-sound-recorded" ? tolerance.systolicMmHg
+		const window = action.type === "first-sound-recorded" ? tolerance.systolicMmHg
 			: tolerance.diastolicMmHg;
 		return Math.abs(value - this._readingReference(action)) <= window;
 	}

@@ -167,23 +167,7 @@ try {
 		const peak = testApp.getSimulationSnapshot().instruments.cuffPressure;
 		const reported = manager._noteReading();
 		return { neutral, board, boardNearWrist, hovered, once, early, errors: rejected() - before, peak, complaint: complaint.includes("apertando"), reported, next: testApp.getCurrentSimulationAction().type };
-	}), { neutral: true, board: ["note-reading"], boardNearWrist: true, hovered: true, once: true, early: false, errors: 1, peak: 200, complaint: true, reported: true, next: "slow-deflation-performed" });
-	assert.deepEqual(await run(() => {
-		const manager = testApp.getInteractionManager(), scene = testApp._scene;
-		manager._useInstrumentControl("instrument-valve");
-		const deflating = testApp.isPressureDeflationActive();
-		manager._updatePulseIndicator();
-		// The pulse cue sits on the pressure board, next to the gauge, and stays visible while it is absent.
-		const onBoard = manager._pulseIndicator.parent === scene.getTransformNodeByName("xr-pressure-board-root") && manager._pulseIndicator.isEnabled();
-		const absentAbove = !manager._pulsePalpable;
-		// Deflate at 2 mmHg/s to just below Bruno's 158 mmHg.
-		testApp.advanceSimulatedTime(22000);
-		testApp._simulation.advancePressure(testApp.getSimulatedTime());
-		manager._updatePulseIndicator();
-		const back = manager._pulsePalpable;
-		const recorded = manager._noteReading();
-		return { deflating, onBoard, absentAbove, back, recorded, estimate: testApp.getSimulationSnapshot().observations["estimate-systolic:pulse-reappearance-recorded"] };
-	}), { deflating: true, onBoard: true, absentAbove: true, back: true, recorded: true, estimate: 156 });
+	}), { neutral: true, board: ["note-reading"], boardNearWrist: true, hovered: true, once: true, early: false, errors: 1, peak: 200, complaint: true, reported: true, next: "estimation-wait-finished" });
 
 	// --- Tutorial: fingertip holds at the wrist and the cubital fossa.
 	await run(() => testApp.resetSession("tutorial"));
@@ -221,7 +205,7 @@ try {
 	// The guided estimate offers the specific confirmation and the live pulse state.
 	assert.deepEqual(await run(() => {
 		const html = document.querySelector("#step-guidance-hud").innerHTML;
-		return { confirm: html.includes("Pulso desapareceu"), state: document.querySelector("#hud-pulse-state")?.textContent };
+		return { confirm: html.includes("Liberar todo o ar"), state: document.querySelector("#hud-pulse-state")?.textContent };
 	}), { confirm: true, state: "palpável" });
 
 	await run(() => testApp.resetSession("tutorial"));
@@ -243,18 +227,12 @@ try {
 			manager._updatePulseIndicator();
 		}
 		const absent = !manager._pulsePalpable && manager._pulseIndicator.isEnabled();
-		document.querySelector("#hud-confirm-action").click();
-		manager.handleMeshInteraction(scene.getMeshByName("instrument-valve"));
-		const pressure = testApp.getSimulationSnapshot().config.pressure.systolic - 1;
-		testApp.advanceSimulatedTime((testApp.getSimulationSnapshot().instruments.cuffPressure - pressure) * 500);
-		testApp._simulation.advancePressure(testApp.getSimulatedTime());
-		manager._updatePulseIndicator();
-		const returned = manager._pulsePalpable;
-		document.querySelector("#hud-deflation-control").click();
-		document.querySelector("#hud-confirm-action").click();
-		const recorded = testApp.getSimulationSnapshot().observations["estimate-systolic:pulse-reappearance-recorded"];
-		return { marked, zero, clicked, palpable, absent, returned, recordedEstimate: Math.abs(recorded - pressure) <= 1 };
-	}), { marked: true, zero: 0, clicked: true, palpable: true, absent: true, returned: true, recordedEstimate: true });
+		const peak = testApp.getSimulationSnapshot().instruments.cuffPressure;
+		const released = manager.handleMeshInteraction(scene.getMeshByName("instrument-valve"));
+		const snapshot = testApp.getSimulationSnapshot();
+		return { marked, zero, clicked, palpable, absent, released, finalPressure: snapshot.instruments.cuffPressure, boardVisible: manager._xrPressureBoardRoot.isEnabled(),
+			recordedEstimate: snapshot.observations["estimate-systolic:pulse-disappeared"] === peak };
+	}), { marked: true, zero: 0, clicked: true, palpable: true, absent: true, released: true, finalPressure: 0, boardVisible: true, recordedEstimate: true });
 
 	assert.equal(await walkTo("cubital-artery-palpated"), true);
 	assert.equal((await hold("fossa", 1100)).action, "chestpiece-placed");

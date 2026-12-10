@@ -28,7 +28,7 @@ O [plano de revisão](CLINICAL_REVIEW_PLAN.md) descreve as propostas e os crité
 | --- | --- | --- |
 | R7 | Apresentação profissional e sobrenomes | Introdução atual gravada e verificada em desktop. Atualizar a fala para identificar Maria como enfermeira e adicionar sobrenome a cada paciente. |
 | R8 | Conversa com menos cliques | Adiado. A interação por fala ficou como possibilidade futura e não é viável para o escopo atual. |
-| R9 | Estimativa radial simplificada | Alterar a sequência para liberar o ar logo após a inflação palpatória e zerar o manômetro antes da próxima etapa. |
+| R9 | Estimativa radial simplificada | Done. Confirmed in desktop Chromium and by the project team. Opening the valve after pulse loss saves the pressure as the estimate, empties the cuff, and starts the one-minute wait with the pressure board at zero. Physical headset validation remains open. |
 | R10 | Visibilidade do manômetro e início pela pera | No desktop, painel verde ao lado do braço e a primeira compressão da pera inicia a insuflação após a palpação. Pendente no headset físico: verificar visibilidade simultânea do painel, mostrador e braço, além do alcance dos controles. |
 | R11 | Manguitos e fita métrica como representação | Reintroduzir os manguitos avulsos e a fita métrica na sala sem criar ações de seleção ou ajuste. O manguito correto continua pré-selecionado e ajustado no cenário. A mesa branca apoia a pera. |
 | R12 | Curvatura das mangueiras do esfigmomanômetro | Mangueira da pera cai em direção ao tampo e acompanha pegada e soltura em simulação no Chromium. O tubo curto do manômetro tem conexão visível no manguito. Pendente conferir a folga e a passagem pelo braço, apoio e mesa durante o uso no headset físico. |

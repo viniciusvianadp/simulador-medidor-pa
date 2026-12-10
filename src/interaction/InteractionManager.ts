@@ -69,7 +69,6 @@ const pressureInteractionSteps = [
 ];
 
 /** Palpatory estimate actions during which the cuff is pumped and deflated (item 14). */
-const palpatoryPressureActions = ["pulse-disappeared", "slow-deflation-performed", "pulse-reappearance-recorded", "estimation-air-released"];
 
 /** Highest pressure the gauge shows; the palpatory inflation stops there. */
 const maxGaugePressure = 300;
@@ -590,7 +589,7 @@ export class InteractionManager {
 		const snapshot = this._app.getSimulationSnapshot();
 		const action = this._app.getCurrentSimulationAction();
 		const feeling = Boolean(snapshot && snapshot.currentStepId === "estimate-systolic"
-			&& action && palpatoryPressureActions.includes(action.type) && action.type !== "estimation-air-released");
+			&& action && action.type === "pulse-disappeared");
 		this._pulsePalpable = feeling && snapshot!.instruments.cuffPressure < snapshot!.config.pressure.systolic;
 		const tutorial = this._app.getGuidanceMode() === "tutorial";
 		const findingWrist = tutorial && snapshot?.currentStepId === "estimate-systolic"
@@ -748,7 +747,7 @@ export class InteractionManager {
 
 	private _isPressurePhase(stepId: string | null, actionType: string | undefined): boolean {
 		return pressureInteractionSteps.includes(stepId ?? "")
-			|| (stepId === "estimate-systolic" && palpatoryPressureActions.includes(actionType ?? ""));
+			|| (stepId === "estimate-systolic" && actionType === "pulse-disappeared");
 	}
 
 	/** Unguided "note the reading": correct only when the gauge reading is what the step asks for. */
@@ -792,7 +791,7 @@ export class InteractionManager {
 		if (target === "instrument-bulb") {
 			if (action.rule === "inflate" || action.rule === "inflate-stop" || action.type === "pulse-disappeared") accepted = this._dispatchInflationIncrement();
 		} else {
-			if (["inflation-stopped", "deflation-started", "slow-deflation-performed", "estimation-air-released", "remaining-air-released"].includes(action.type)) {
+			if (["pulse-disappeared", "inflation-stopped", "deflation-started", "remaining-air-released"].includes(action.type)) {
 				accepted = this.executeActiveActionFromScene();
 				// Opening the valve after inflation both accepts the stopping
 				// point and starts the already configured controlled deflation.
@@ -1509,13 +1508,6 @@ export class InteractionManager {
 				// The learner reports the pulse gone at the pressure they pumped to.
 				event = { type: action.type, target: "cuff", value: snapshot.instruments.cuffPressure };
 				break;
-			case "slow-deflation-performed":
-				event = { type: action.type, target: "cuff", value: true };
-				break;
-			case "pulse-reappearance-recorded":
-				event = { type: action.type, target: "gauge", value: this._roundedReading(snapshot.instruments.cuffPressure) };
-				break;
-			case "estimation-air-released":
 			case "remaining-air-released":
 			case "sounds-at-zero-confirmed":
 				event = { type: action.type, target: action.target, value: 0 };
@@ -2280,7 +2272,7 @@ export class InteractionManager {
 			? `<p class="step-detail">Ao ouvir a primeira batida, pause a deflação para manter a leitura e então registre a pressão exibida.</p>`
 			: "";
 		const pressureNow = snapshot.instruments.cuffPressure;
-		const estimate = Number(snapshot.observations["estimate-systolic:pulse-reappearance-recorded"] ?? 0);
+		const estimate = Number(snapshot.observations["estimate-systolic:pulse-disappeared"] ?? 0);
 		const minimumStopPressure = estimate + clinicalParameters.inflation.minAboveEstimate;
 		const canInflate = (isInflationStep && pressureNow + clinicalParameters.inflation.increment
 			<= estimate + clinicalParameters.inflation.maxAboveEstimate)
@@ -2295,9 +2287,7 @@ export class InteractionManager {
 			}</p>
 		` : "";
 		const estimateHints: Record<string, string> = {
-			"pulse-disappeared": "Aperte a pera e observe o pulso no punho. Quando o pulso parar, confirme o desaparecimento.",
-			"slow-deflation-performed": "Abra a válvula para desinflar lentamente, mantendo a palpação.",
-			"pulse-reappearance-recorded": "Quando o pulso voltar, pause a deflação e registre a pressão exibida.",
+			"pulse-disappeared": "Aperte a pera e observe o pulso no punho. Quando o pulso parar, abra a válvula para liberar todo o ar.",
 		};
 		const findingWrist = guided && action.type === "radial-pulse-palpated";
 		const estimateGuidanceHtml = findingWrist ? `
@@ -2338,27 +2328,27 @@ export class InteractionManager {
 		const pressureHtml = pressurePhase || findingWrist ? `
 			<p class="step-detail">Pressão no manguito: <strong id="hud-cuff-pressure-value">${Math.round(pressureNow)} mmHg</strong></p>
 		` : "";
-		const pressureBoardActive = pressurePhase;
+		const pressureBoardActive = pressurePhase || action.rule === "estimation-wait";
 		this._xrPressureBoardActive = pressureBoardActive;
 		this._xrPressureBoardRoot?.setEnabled(pressureBoardActive);
 		this._xrPressureBoardInstruction = !pressureBoardActive
 			? "Acompanhe a leitura do manguito durante a medida."
+			: action.rule === "estimation-wait" ? "Manguito vazio. Aguarde antes da próxima medida."
 			: !guided ? "Use a pera e a válvula; anote a leitura no momento certo."
-			: action.type === "pulse-disappeared" ? "Infle com a pera até o pulso radial desaparecer."
+			: action.type === "pulse-disappeared" ? "Quando o pulso parar, abra a válvula para liberar o ar."
 			: isPumpingStep ? "Segure a pera; afrouxe e aperte para inflar." : "Toque a válvula com o indicador da mão livre.";
 		const boardControls: Array<{ label: string; logicalTarget: string }> = [];
-		if (pressureBoardActive && guided) {
+		if (pressurePhase && guided) {
 			if (canInflate) boardControls.push({ label: "＋ Inflar +10", logicalTarget: "inflate-action" });
 			if (deflationControlLabel) boardControls.push({ label: deflationControlLabel, logicalTarget: "deflation-pause-action" });
 			if (confirmationLabel) boardControls.push({ label: `✓ ${confirmationLabel}`, logicalTarget: "confirm-action" });
-		} else if (pressureBoardActive) {
+		} else if (pressurePhase) {
 			if (deflationControlLabel) boardControls.push({ label: deflationControlLabel, logicalTarget: "deflation-pause-action" });
-			boardControls.push({ label: "📝 Anotar leitura", logicalTarget: "note-reading" });
+			boardControls.push({ label: action.type === "pulse-disappeared" ? "Liberar todo o ar" : "📝 Anotar leitura", logicalTarget: "note-reading" });
 			if (auscultating) boardControls.push({ label: "👂 Confirmar ausculta", logicalTarget: "note-auscultation" });
 		}
 		this._xrPressureBoardControls = boardControls;
-		this._xrPressureBoardPulse = this._app.getGuidanceMode() !== "tutorial" && step.id === "estimate-systolic" && palpatoryPressureActions.includes(action.type)
-			&& action.type !== "estimation-air-released";
+		this._xrPressureBoardPulse = this._app.getGuidanceMode() !== "tutorial" && step.id === "estimate-systolic" && action.type === "pulse-disappeared";
 		this._positionXrPressureBoard();
 		this._renderXrPressureBoard(pressureNow);
 
@@ -2458,15 +2448,13 @@ export class InteractionManager {
 		if (actionType === "estimation-wait-finished") return "Avançar 1 min simulado";
 		if (this._isEvaluationMode()) return null;
 		switch (actionType) {
-			case "pulse-disappeared": return "Pulso desapareceu";
+			case "pulse-disappeared": return "Liberar todo o ar";
 			case "inflation-stopped": return "Iniciar deflação";
 			case "deflation-started": return "Iniciar deflação";
-			case "estimation-air-released": return "Liberar todo o ar";
 			case "remaining-air-released": return "Liberar o ar restante";
 			case "regular-beats-confirmed": return "Confirmar batidas regulares";
 			case "disappearance-confirmed": return "Confirmar após 20–30 mmHg";
 			case "sounds-at-zero-confirmed": return "Confirmar sons até zero";
-			case "pulse-reappearance-recorded": return "Registrar estimativa sistólica";
 			case "first-sound-recorded": return "Registrar primeiro som";
 			case "sound-disappearance-recorded": return "Registrar diastólica (fim do som)";
 			case "muffling-recorded": return "Registrar pressão de abafamento";

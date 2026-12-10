@@ -50,7 +50,7 @@ Each case has full-path tests. Non-default cases also reject Ana's identity and 
 
 `ScenarioConfig.readiness` (optional) sets what the patient answers about item 6: bladder, minutes since exercise and minutes since coffee, alcohol, food or tobacco. Bruno had a coffee 10 minutes ago and Diego a brisk walk 45 minutes ago. These answers apply only to the unguided dialogue (`orderedDialogue=false`); the guided dialogue keeps `defaultReadiness`, which matches its recorded phrases. `dispatchLateralDialogue` accepts the three questions separately (`readiness-bladder`, `readiness-exercise`, `readiness-intake`); item 6 completes when all three are asked, while `check-readiness` still asks them together. `getRequiredRestMs()` returns five minutes, or longer to cover an unmet interval the learner has already identified; `src/simulation/readiness.ts` holds the answers, the unmet conditions and the debrief findings.
 
-In item 14, `estimation-inflation-increment` events (+10 mmHg, up to 300) raise the cuff while `pulse-disappeared` is current without advancing the step. `pulse-disappeared` reports the pressure reached and is rejected below the case systolic. `slow-deflation-performed` starts the 2 mmHg/s deflation timeline, and `pulse-reappearance-recorded` accepts the learner's reading within 4 mmHg of the systolic (two seconds of deflation, as for the first Korotkoff sound). The recorded value, not the case reference, is the estimate used by item 17.
+In item 14, the learner inflates in 10 mmHg increments and opens the valve once the radial pulse disappears. The simulator records the pressure at release as the estimate for item 17, empties the cuff, and starts the one-minute wait.
 
 ## Typed conditions
 
