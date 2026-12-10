@@ -4,9 +4,9 @@ This document records stable product scope and procedural source mapping. Curren
 
 ## Product scope
 
-Build a Portuguese-language guided simulator for auscultatory blood-pressure measurement. The scenario uses one measured arm per session. The patient starts seated with the arm supported at heart level and a fitted cuff. Preparation and measurement follow the supplied checklist, with setup conditions established in the scene where specified. Patient communication is available on demand, remains non-blocking, and is assessed for timing in the debrief.
+Build a Portuguese-language guided simulator for auscultatory blood-pressure measurement. The scenario uses one measured arm per session. The patient starts seated with the arm supported at heart level and the correct cuff already fitted. Spare cuffs and a measuring tape are present as visual room props, but the simplified flow does not ask the learner to select or fit them. Preparation and measurement follow the supplied checklist, with setup conditions established in the scene where specified. Patient communication is available on demand, remains non-blocking, and is assessed for timing in the debrief.
 
-Do not add bilateral session orchestration or manual cuff fitting without an explicit scope change. Clinical teaching content, thresholds, timing, and scoring require subject-matter review before they are treated as validated.
+Do not add bilateral session orchestration or manual cuff fitting without an explicit scope change. Clinical teaching content, thresholds, timing, and scoring require subject-matter review before they are treated as validated. The supervisor's revised pending items and their acceptance criteria are in the [follow-up plan](CLINICAL_REVIEW_PLAN.md).
 
 ## Sources and implementation
 
@@ -21,7 +21,7 @@ Do not add bilateral session orchestration or manual cuff fitting without an exp
 
 ## Workflow
 
-The scenario contains 26 numbered checklist steps and the conditional persistent-sounds path. Steps for sizing, posture, artery alignment, and cuff fitting are represented by the initial scene and satisfied as specified by the scenario. Patient identification, readiness/anamnese, explanation/rest, and results communication remain separately accessible and non-blocking. The debrief records communication timing and omissions alongside physical performance and recorded readings.
+The scenario maps to the supplied checklist and includes the conditional persistent-sounds path. Posture, artery alignment, and cuff fitting are represented by the initial scene. The supervisor agreed to shorten the radial estimate by releasing the air after palpatory inflation and resetting the gauge to zero before the next phase. Systolic and diastolic values will be collected once at the end of measurement, rather than through intermediate registration actions. The response format and updated debrief behavior remain to be implemented. Patient identification, readiness/anamnese, explanation/rest, and results communication remain separately accessible and non-blocking.
 
 The source checklist's bilateral first-assessment note is not part of the current one-arm session workflow. Any change to that scope or clinical parameters requires review against the supplied source and the subject-matter reviewer.
 

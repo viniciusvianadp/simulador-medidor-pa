@@ -1,13 +1,19 @@
-# Revisão de fidelidade clínica
+# Supervisor Follow-up Plan
 
-As propostas vieram de uma avaliação por vídeo. Acompanhe o status no [catálogo de funcionalidades](FEATURE_REGISTER.md).
+The nursing school supervisor reviewed the remaining work and agreed on the items below. Current status and validation evidence live in the [feature register](FEATURE_REGISTER.md).
 
-1. **Apresentação.** Abrir com “Olá, meu nome é Maria. Vou medir sua pressão arterial.” e seguir para a identificação. Gravar a fala em português e permitir que o estudante escolha quando se apresentar na avaliação. Conferir a abertura e seu registro no debriefing.
-2. **Diálogo.** Reproduzir cada bloco do tutorial com uma interação, oferecendo legenda e opção de pular a fala. Na avaliação, agrupar ações por intenção e preservar as escolhas avaliadas. Comparar a quantidade de interações por conversa.
-3. **Estimativa.** Mostrar a mão no punho e o desaparecimento do pulso durante a insuflação. Deixar a colocação do estetoscópio para a ausculta e conferir o zero antes de uma nova sequência de insuflação. Validar a sequência em uma gravação contínua.
-4. **Manômetro.** Usar a pera para iniciar a insuflação após a palpação. Posicionar o painel verde no espaço da antiga bandeja de manguitos. Verificar se o painel, a escala e o braço podem ser vistos juntos da estação de medida, no desktop e no headset.
-5. **Apoios.** Junto com o item 4, retirar a bandeja de manguitos avulsos. O exercício começa com o manguito selecionado e colocado. A mesa branca apoia a pera.
-6. **Mangueira.** Dar folga e queda à curva até a pera, acompanhando seu movimento. Conferir a passagem pelo apoio de braço e pela mesa com a pera apoiada, na mão e após a devolução.
-7. **Técnica.** Sincronizar falas breves e indicações visuais com acolhimento, conferência de manguito e braço, palpação, leitura, ausculta e registro. Usar os valores observados pelo estudante no registro final.
+1. **Professional introduction and patient identity.** Introduce Maria with her role, for example: “Olá, meu nome é Maria, eu sou enfermeira e vou medir sua pressão arterial. Pode me dizer seu nome completo e sua data de nascimento?” Add a surname to each patient and use it consistently in identification and dialogue. Spoken interaction remains a future possibility only and is out of the current scope.
+2. **Patient pressure values.** Synchronize the systolic dimensions/values across patient cases. Wait for the supervisor to provide the correct case values before changing the clinical parameters.
+3. **Radial estimate.** After the palpatory inflation, release the air immediately and return the gauge to zero. Update the flow and guidance to match this shortened sequence.
+4. **Stethoscope tube.** Shape the chestpiece tube with a gentle wave instead of a straight line, preserving reach and clearance during use.
+5. **Final pressure response.** Remove the systolic and diastolic registration actions from the middle of measurement. Ask the learner to provide the result at the end. Choose the simplest workable response format during implementation. Remove the current feedback screen associated with the intermediate registrations and revise the debrief to use the learner’s final response.
+6. **Cuffs and measuring tape in the room.** Restore the spare cuffs and measuring tape for visual representation. The simplified scenario still starts with the correct cuff selected and fitted, so these props do not add sizing or fitting actions to the learner workflow.
 
-O exercício conserva o manguito pré-colocado. A escolha e a colocação como habilidades avaliadas dependem de uma decisão de escopo com a docente.
+## Acceptance
+
+- Dialogue identifies the professional as a nurse and each simulated patient has a surname.
+- Case-specific systolic values come from the supervisor before clinical parameters are changed.
+- The radial-estimate flow releases air after palpation and resets the gauge to zero before the next phase.
+- The chestpiece tube has a visible gentle curve and remains usable without crossing the patient’s arm.
+- The learner gives a final pressure result once, with no intermediate reading entries. The final feedback and debrief reflect that response.
+- Spare cuffs and a measuring tape are visible in the room while the scenario continues to begin with the cuff fitted.
