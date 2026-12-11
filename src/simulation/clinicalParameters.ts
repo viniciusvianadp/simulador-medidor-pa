@@ -6,7 +6,7 @@ export const clinicalParameters = {
 	rest: { milliseconds: 300_000, source: `${pdfSource}, item 7` },
 	cuffOffset: { minCm: 2, maxCm: 3, source: `${pdfSource}, item 12` },
 	// The revised checklist specifies one minute, with no maximum wait.
-	estimationWait: { minMs: 60_000, source: `${pdfSource}, item 14` },
+	estimationWait: { minMs: 30_000, source: `${pdfSource}, item 14, with supervisor clarification (15–30 seconds)` },
 	betweenMeasurements: { minMs: 60_000, source: `${pdfSource}, OBS após item 26` },
 	inflation: { increment: 10, minAboveEstimate: 20, maxAboveEstimate: 30, source: `${pdfSource}, item 17` },
 	deflation: { mmHgPerSecond: 2, source: `${pdfSource}, item 18` },

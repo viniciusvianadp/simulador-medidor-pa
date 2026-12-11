@@ -21,7 +21,7 @@ Do not add bilateral session orchestration or manual cuff fitting without an exp
 
 ## Workflow
 
-The scenario maps to the supplied checklist and includes the conditional persistent-sounds path. Posture, artery alignment, and cuff fitting are represented by the initial scene. The supervisor agreed to shorten the radial estimate by releasing the air after palpatory inflation and resetting the gauge to zero before the next phase. Systolic and diastolic values will be collected once at the end of measurement, rather than through intermediate registration actions. The response format and updated debrief behavior remain to be implemented. Patient identification, readiness/anamnese, explanation/rest, and results communication remain separately accessible and non-blocking.
+The scenario maps to the supplied checklist and includes the conditional persistent-sounds path. Posture, artery alignment, and cuff fitting are represented by the initial scene. For the radial estimate, record the pressure when the pulse returns during slow deflation. Release the remaining air, verify zero, and wait 30 seconds before the auscultatory phase. Systolic and diastolic values will be collected once at the end of measurement, rather than through intermediate registration actions. The response format and updated debrief behavior remain to be implemented. Patient identification, readiness/anamnese, explanation/rest, and results communication remain separately accessible and non-blocking.
 
 The source checklist's bilateral first-assessment note is not part of the current one-arm session workflow. Any change to that scope or clinical parameters requires review against the supplied source and the subject-matter reviewer.
 

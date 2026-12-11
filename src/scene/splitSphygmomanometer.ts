@@ -1,3 +1,4 @@
+import { CreateBox } from "@babylonjs/core/Meshes/Builders/boxBuilder";
 import { CreateCylinder } from "@babylonjs/core/Meshes/Builders/cylinderBuilder";
 import { StandardMaterial } from "@babylonjs/core/Materials/standardMaterial";
 import { Color3 } from "@babylonjs/core/Maths/math.color";
@@ -81,6 +82,12 @@ export function splitSphygmomanometer(root: TransformNode): Mesh[] {
 			metal.diffuseColor = Color3.FromHexString("#bcc6c9");
 			metal.specularColor.setAll(0.65);
 			knob.material = metal;
+			// A raised grip makes the rotation of the round knob visible.
+			const grip = CreateBox("instrument-valve-grip", { width: 0.11, height: 0.025, depth: 0.033 }, root.getScene());
+			grip.parent = knob;
+			grip.position.y = 0.053;
+			grip.material = metal;
+			grip.isPickable = false;
 			knob.metadata = { logicalTarget: name };
 			knob.computeWorldMatrix(true);
 			controls.push(knob);

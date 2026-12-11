@@ -50,7 +50,7 @@ Each case has full-path tests. Non-default cases also reject Ana's identity and 
 
 `ScenarioConfig.readiness` (optional) sets what the patient answers about item 6: bladder, minutes since exercise and minutes since coffee, alcohol, food or tobacco. Bruno had a coffee 10 minutes ago and Diego a brisk walk 45 minutes ago. These answers apply only to the unguided dialogue (`orderedDialogue=false`); the guided dialogue keeps `defaultReadiness`, which matches its recorded phrases. `dispatchLateralDialogue` accepts the three questions separately (`readiness-bladder`, `readiness-exercise`, `readiness-intake`); item 6 completes when all three are asked, while `check-readiness` still asks them together. `getRequiredRestMs()` returns five minutes, or longer to cover an unmet interval the learner has already identified; `src/simulation/readiness.ts` holds the answers, the unmet conditions and the debrief findings.
 
-In item 14, the learner inflates in 10 mmHg increments and opens the valve once the radial pulse disappears. The simulator records the pressure at release as the estimate for item 17, empties the cuff, and starts the one-minute wait.
+In item 14, `estimation-inflation-increment` events (+10 mmHg, up to 300) raise the cuff while `pulse-disappeared` is current without advancing the step. `pulse-disappeared` reports the pressure reached and is rejected below the case systolic. `slow-deflation-performed` starts the 2 mmHg/s deflation timeline, and `pulse-reappearance-recorded` accepts the learner's reading within 4 mmHg of the systolic (two seconds of deflation, as for the first Korotkoff sound). Item 17 uses the recorded value as the estimate. Opening the valve again empties the cuff and starts the 30-second wait.
 
 ## Typed conditions
 
@@ -115,7 +115,7 @@ The room workflow (`decoupledFlow=true`) is also tested across all five patient 
 
 ## 2026 migration scope
 
-Readiness now requires 90 minutes without exercise/walking/physiotherapy; the intake/smoking interval remains 30 minutes. The post-estimation wait is one minute, bringing the ordinary mock's simulated waiting time to 360,000 ms (five-minute rest plus one-minute post-estimation wait). This is not the total real procedure duration. All seven updated cuff ranges and bladder dimensions are in `clinicalParameters.ts`, including Coxa (45–52 cm). Elisa's renamed `elisa-infant-cuff` case verifies the removed 21 cm overlap.
+Readiness now requires 90 minutes without exercise/walking/physiotherapy; the intake/smoking interval remains 30 minutes. The post-estimation wait is 30 seconds, bringing the ordinary mock's simulated waiting time to 330,000 ms (five-minute rest plus 30 seconds after the estimate). This is not the total real procedure duration. All seven updated cuff ranges and bladder dimensions are in `clinicalParameters.ts`, including Coxa (45–52 cm). Elisa's renamed `elisa-infant-cuff` case verifies the removed 21 cm overlap.
 
 `supportingContent.firstAssessment` preserves the PDF's note about measuring both arms at first assessment as source learning content. It does not define a second pass in the simulator. The project workflow remains one measured arm per session; no bilateral orchestration, second-pass timing, or reference-arm selection is planned.
 
