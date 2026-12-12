@@ -87,69 +87,29 @@ export function poseRightArmPositions(original: ArrayLike<number>, indices?: Arr
 	return posed;
 }
 
-/** How much the torso vertices on the armpit seam follow their arm neighbours, and how much the next ring of torso vertices follows them. */
-export const armpitFollow = { seam: 0.8, nextRing: 0.4, back: 0.12 };
+// Only these three points of sitting_mannequin.glb are fused to the inner arm.
+// The middle point shares a short edge with the arm and needs more travel.
+// Leave the surrounding chest, back and shoulder at their original width.
+const armpitWeights = new Map([[969, 0.18], [970, 0.72], [971, 0.16]]);
 
-/**
- * The mannequin's inner arm is fused to the torso down to the cuff's height, so raising
- * the arm stretched the few triangles of that seam up to five times their length, into
- * a membrane running from under the cuff to the chest. The torso vertices on the seam
- * now follow most of their arm neighbours' movement and the next ring of torso vertices
- * a little, which spreads the stretch into a short fold under the arm (worst edge about
- * 1.7 times its length). Vertices repeated at one position (texture seams) move together.
- */
 function followArmpit(original: ArrayLike<number>, posed: Float32Array, indices: ArrayLike<number>): void {
-	const count = original.length / 3;
-	const keyOf = (v: number) => [0, 1, 2].map(axis => Math.round(original[v * 3 + axis] * 1e6)).join(",");
-	const same = new Map<string, number[]>();
-	for (let v = 0; v < count; v++) {
-		const key = keyOf(v);
-		same.set(key, [...(same.get(key) ?? []), v]);
-	}
-	// Neighbours by position, so a seam split by texture coordinates still counts as one point.
-	const neighbours = new Map<string, Set<number>>();
-	for (let i = 0; i + 2 < indices.length; i += 3) {
-		for (let k = 0; k < 3; k++) {
-			const a = indices[i + k], b = indices[i + (k + 1) % 3];
-			for (const [from, to] of [[a, b], [b, a]]) {
-				const key = keyOf(from);
-				const set = neighbours.get(key) ?? new Set<number>();
-				set.add(to);
-				neighbours.set(key, set);
+	for (const [vertex, weight] of armpitWeights) {
+		const neighbours = new Set<number>();
+		for (let i = 0; i < indices.length; i++) {
+			if (indices[i] !== vertex) continue;
+			const triangle = i - i % 3;
+			for (let k = triangle; k < triangle + 3; k++) {
+				if (isRightArmVertex(indices[k])) neighbours.add(indices[k]);
 			}
 		}
-	}
-	const isArmPoint = (key: string) => (same.get(key) ?? []).some(isRightArmVertex);
-	const moved = (v: number): Vec => [posed[v * 3] - original[v * 3], posed[v * 3 + 1] - original[v * 3 + 1], posed[v * 3 + 2] - original[v * 3 + 2]];
-	const mean = (shifts: Vec[]): Vec => scale(shifts.reduce((sum, shift) => add(sum, shift), [0, 0, 0] as Vec), 1 / shifts.length);
-
-	const seam = new Map<string, Vec>();
-	for (const [key, set] of neighbours) {
-		if (isArmPoint(key)) continue;
-		const arms = [...set].filter(isRightArmVertex);
-		if (arms.length) {
-			const shift = mean(arms.map(moved));
-			seam.set(key, shift);
+		if (!neighbours.size) continue;
+		for (let axis = 0; axis < 3; axis++) {
+			let shift = 0;
+			for (const arm of neighbours) shift += posed[arm * 3 + axis] - original[arm * 3 + axis];
+			posed[vertex * 3 + axis] += weight * shift / neighbours.size;
 		}
-	}
-	const nextRing = new Map<string, Vec>();
-	const backRing = new Map<string, Vec>();
-	for (const key of seam.keys()) {
-		for (const v of neighbours.get(key) ?? []) {
-			const next = keyOf(v);
-			if (isArmPoint(next) || seam.has(next) || nextRing.has(next)) continue;
-			const upstream = [...(neighbours.get(next) ?? [])].map(keyOf).filter(other => seam.has(other));
-			const shift = mean(upstream.map(other => seam.get(other)!));
-			// Coordinates use -Y toward the front, so positive Y is the patient's back.
-			(Number(next.split(",")[1]) > 100000 ? backRing : nextRing).set(next, shift);
-		}
-	}
-	for (const [shifts, weight] of [[seam, armpitFollow.seam], [nextRing, armpitFollow.nextRing], [backRing, armpitFollow.back]] as const) {
-		for (const [key, shift] of shifts) {
-			for (const v of same.get(key) ?? []) {
-				for (let axis = 0; axis < 3; axis++) posed[v * 3 + axis] = original[v * 3 + axis] + shift[axis] * weight;
-			}
-		}
+		// Lift the bottom of the fold so the sleeve meets the torso higher up.
+		if (vertex === 970) posed[vertex * 3 + 2] += 0.009;
 	}
 }
 

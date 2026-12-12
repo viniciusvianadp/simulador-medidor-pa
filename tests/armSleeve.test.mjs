@@ -44,8 +44,8 @@ test("the armpit seam follows the raised arm instead of stretching into a membra
 	for (let v = 0; v < 1464; v++) if (isRightArmVertex(v)) assert.deepEqual(at(posed, v), at(bare, v), `arm vertex ${v}`);
 	// Only a few torso vertices around the armpit move, and none of them far.
 	const movedTorso = [...Array(1464).keys()].filter(v => !isRightArmVertex(v) && distance(at(posed, v), at(positions, v)) > 1e-9);
-	assert.ok(movedTorso.length > 5 && movedTorso.length < 60, `${movedTorso.length} torso vertices moved`);
-	for (const v of movedTorso) assert.ok(positions[v * 3 + 2] > 0.7, `torso vertex ${v} below the armpit moved`);
+	assert.deepEqual(movedTorso, [969, 970, 971], "only the fused underarm seam moves");
+	for (const v of [969, 971]) assert.ok(distance(at(posed, v), at(positions, v)) < 0.016, "front and back stay within 16 mm");
 	// Edges at the seam stretch far less than with the arm alone (that reached five times their length).
 	const worst = list => Math.max(...edges().filter(([a, b]) => isRightArmVertex(a) !== isRightArmVertex(b))
 		.map(([a, b]) => distance(at(list, a), at(list, b)) / Math.max(1e-6, distance(at(positions, a), at(positions, b)))));

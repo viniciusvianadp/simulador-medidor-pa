@@ -103,6 +103,21 @@ export function rebuildPatientArm(patient: TransformNode): void {
 		});
 	}
 
+	// The original shirt fans from the lower ribs straight to the sleeve.
+	// Add a fold just below the armpit so the side hangs vertically first.
+	const fold = positions.length / 3;
+	const rib = 967, sleeve = 970;
+	positions.push(positions[rib * 3] - 0.011, positions[rib * 3 + 1], positions[sleeve * 3 + 2] - 0.014);
+	for (let axis = 0; axis < 2; axis++) uv.push((uv[rib * 2 + axis] + uv[sleeve * 2 + axis]) / 2);
+	faces = faces.flatMap(face => {
+		const { corners, material } = face;
+		if (!corners.includes(sleeve) || !corners.includes(966) && !corners.includes(rib)) return [face];
+		const triangles: Triangle[] = [corners.map(v => v === sleeve ? fold : v) as Triangle];
+		if (corners.includes(969)) triangles.push([fold, 969, sleeve]);
+		if (corners.includes(971)) triangles.push([fold, sleeve, 971]);
+		return triangles.map(corners => ({ corners, material }));
+	});
+
 	const groups = new Map<number, number[]>();
 	for (const { corners, material } of faces) {
 		const group = groups.get(material) ?? [];

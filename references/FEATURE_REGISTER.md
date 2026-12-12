@@ -14,7 +14,7 @@ This is the single source of truth for planned work, open review, and feature st
 | ID | Area | Status | Next action |
 | --- | --- | --- | --- |
 | R1 | XR interaction and reach | Open | Walk through both hands, grabs, fingertip controls, dialogue, pressure board, and arm access on the target headset. Record device/browser and fix verified reach, occlusion, or accidental activation issues. |
-| R2 | Equipment and patient visuals | Open | Review cuff fit, gauge readability and attachment, bulb hose path, chestpiece visibility, and patient silhouette from learner viewpoints in XR. The stethoscope tube clears the visible forearm from the desktop measurement station. Check clearance while moving in XR. |
+| R2 | Equipment and patient visuals | Open | Review cuff fit, gauge readability and attachment, bulb hose path, chestpiece visibility, and patient silhouette from learner viewpoints in XR. Check the short underarm fold and vertical shirt side from the front and back in XR. The stethoscope tube clears the visible forearm from the desktop measurement station. Check clearance while moving in XR. |
 | R3 | Dialogue and voice | Open | Add each patient's surname and use it in identification and dialogue. Check dialogue panel readability, comfort, close/skip targeting, and patient response timing on the target headset. Spoken interaction is deferred. |
 | R4 | Measurement audio | Open | Complete the pressure-phase and persistent-sounds walkthrough, including headset audibility and stop/reset behavior. Confirm the fixed 72 bpm beat assumption with the clinical reviewer. |
 | R5 | Clinical model approval | Open | Record the supervisor's decisions on procedural content and scoring after the agreed workflow and pressure-value updates are ready for review. |
