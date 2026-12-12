@@ -103,7 +103,7 @@ try {
 	await new Promise(resolve => setTimeout(resolve, 400));
 	await screenshot("/tmp/preparation-arrow-materials.png");
 	const recordArrow = await evaluate(`(() => {
-		const clip = testApp._scene.getMeshByName('record-clipboard');
+		const clip = testApp._scene.getMeshByName('Clipboard_blinn1_0');
 		const bounds = clip.getBoundingInfo().boundingBox;
 		const target = testApp.getInteractionManager()._resolveTargetPosition('record');
 		return { target: target.asArray(), center: [(bounds.minimumWorld.x + bounds.maximumWorld.x) / 2, (bounds.minimumWorld.z + bounds.maximumWorld.z) / 2], top: bounds.maximumWorld.y };
@@ -176,7 +176,7 @@ try {
 	await evaluate("document.querySelector('#back-button').click()");
 	// Exercise actual scene-load failure and retry without changing application code.
 	await send("Network.enable");
-	await send("Network.setBlockedURLs", { urls: ["*hospital_examination_and_treatment_chair.glb*"] });
+	await send("Network.setBlockedURLs", { urls: ["*doctors_office.glb*"] });
 	await evaluate("document.querySelector('#start-button').click()");
 	await waitFor("document.querySelector('#menu-status').textContent.includes('Não foi possível') && !document.querySelector('#start-button').disabled");
 	assert.equal(await evaluate("testApp.getSimulationSnapshot()"), null);

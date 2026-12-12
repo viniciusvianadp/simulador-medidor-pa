@@ -1,6 +1,6 @@
 # Clinical Room Visual Specification
 
-This document records stable visual conventions for the runtime room. It is not a task tracker. Current implementation and placement values live in `src/scene/clinicalLayout.ts`, and the room shell and fixtures are generated in `src/scene/buildClinicalRoom.ts`. Current review tasks are listed in the [feature register](FEATURE_REGISTER.md).
+This document records stable visual conventions for the runtime room. It is not a task tracker. Current implementation and placement values live in `src/scene/clinicalLayout.ts`, and model composition lives in `src/App.ts`. Current review tasks are listed in the [feature register](FEATURE_REGISTER.md).
 
 ## Visual direction
 
@@ -24,11 +24,11 @@ Use a calm clinical palette, matte surfaces, clear silhouettes, and readable con
 - Use stable lowercase kebab-case mesh names and `esquerdo` / `direito` arm identifiers.
 - Keep room bounds, learner stations, teleport points, patient anchors, and item positions centralized in `src/scene/clinicalLayout.ts`.
 - Prefer simple matte geometry and shared materials. Keep decorative meshes non-pickable.
-- The app generates the room enclosure and fixtures at runtime, then places the patient, treatment chair, and instruments.
+- The procedural room blockout documented here was removed on 2026-11-16. The current room is assembled from GLBs and procedural scene additions at runtime. The old generator and Editor scene are historical and must not be used as current build instructions.
 
 ## Runtime asset sources
 
-The patient, treatment chair, and instruments are loaded from `assets/Models` through `src/App.ts`. See the [asset inventory](../assets/README.md) for individual model usage.
+Models are loaded from `assets/Models` through `src/App.ts`. Do not depend on duplicate Editor-managed copies under `public/scene/assets/Models`. The runtime room is not loaded from an Editor scene export.
 
 ## Validation boundary
 

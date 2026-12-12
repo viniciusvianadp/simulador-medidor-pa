@@ -700,7 +700,7 @@ export class InteractionManager {
 		const controls = new Set(this._instrumentControls);
 		return [
 			meshesOf("sanitizer-root"), meshesOf("stethoscope-root"), meshesOf("alcohol-bottle-root"), meshesOf("cotton-dish-root"),
-			meshesOf("cuff-set"), single("record-clipboard"), single("fitted-cuff-sleeve"),
+			meshesOf("cuff-set"), single("Clipboard_blinn1_0"), single("fitted-cuff-sleeve"),
 			...this._instrumentControls.map(control => [control]),
 			meshesOf("sphygmo-root").filter(mesh => !controls.has(mesh)),
 		].map(group => group.filter(mesh => mesh.isEnabled() && mesh.isVisible && mesh.visibility > 0))
@@ -1430,7 +1430,7 @@ export class InteractionManager {
 			case "hygiene-station": {
 				const sanitizer = this._scene.getTransformNodeByName("sanitizer-root");
 				if (sanitizer) return aboveVisibleBounds(sanitizer, 0.035);
-				const soap = this._scene.getMeshByName("soap-dispenser");
+				const soap = this._scene.getMeshByName("Soap_blinn1_0");
 				if (soap) return aboveVisibleBounds(soap, 0.06);
 				break;
 			}
@@ -1485,7 +1485,7 @@ export class InteractionManager {
 				break;
 			}
 			case "record": {
-				const clip = this._scene.getMeshByName("record-clipboard");
+				const clip = this._scene.getMeshByName("Clipboard_blinn1_0");
 				if (clip) return aboveVisibleBounds(clip, 0.14);
 				break;
 			}
@@ -2595,7 +2595,7 @@ export class InteractionManager {
 		const slate = this._xrSlateRoot;
 		if (!camera || !slate) return;
 		if (camera instanceof WebXRCamera) {
-			const record = this._scene.getMeshByName("record-clipboard");
+			const record = this._scene.getMeshByName("Clipboard_blinn1_0");
 			if (!record) return;
 			slate.position.copyFrom(record.getBoundingInfo().boundingBox.centerWorld);
 			slate.position.y = record.getBoundingInfo().boundingBox.maximumWorld.y + clinicalLayout.xrDebriefHeightAboveRecord;

@@ -19,8 +19,18 @@ const eyeHeight = 1.6;
 export const clinicalLayout = {
 	eyeHeight,
 
-	room: { minX: -2.45, maxX: 2.28, minZ: -2.52, maxZ: 2.40, height: 2.88, wallThickness: 0.10 },
-	baseboard: { height: 0.12, depth: 0.02 },
+	/** doctors_office.glb is authored at roughly half real-world size. */
+	officeScale: 2.4,
+
+	/** Interior bounds: GLB walls on −X/−Z, added enclosure walls on +X/+Z. */
+	room: { minX: -2.45, maxX: 2.28, minZ: -2.52, maxZ: 2.40, height: 2.88 },
+
+	/**
+	 * Baseboard of the added +X/+Z walls, matching the GLB's own: 12 cm tall, 2 cm deep,
+	 * coloured from the uniform grey band of the office atlas (texture v 0.384–0.392).
+	 * The added walls' texture starts above that band (v 0.3935), on plain wall.
+	 */
+	baseboard: { height: 0.12, depth: 0.02, atlasUv: [0.2, 0.389] as [number, number], wallBottomV: 0.3935 },
 
 	/** Distance kept between the XR teleport floor and the walls. */
 	teleportWallMargin: 0.2,
@@ -43,7 +53,6 @@ export const clinicalLayout = {
 	measurementDesktopView: { position: [-0.72, eyeHeight, -1.58] as Vec3, lookAt: [-1.65, 1.27, -1.63] as Vec3 },
 	measurementStandOffset: [0.25, -0.13, 0.14] as Vec3,
 	supplyTableCenter: [-0.95, -1.90] as [number, number],
-	supplyTable: { width: 0.81, depth: 0.38, height: 0.978 },
 	// The imported pump points along +X; face the shared station (+0.18 X, +0.40 Z).
 	sanitizerRotationY: -Math.atan2(0.40, 0.18),
 	supplyPositions: {
@@ -62,7 +71,7 @@ export const clinicalLayout = {
 	chair: { position: [-1.15, 0.02, -1.25] as Vec3, rotationY: Math.PI / 2, scale: 0.035 },
 	patient: { position: [-1.04, 0.332, -1.095] as Vec3, rotationY: Math.PI / 2, scale: 1.0 },
 
-	/** Supply tray sits on the instrument table. */
+	/** Supply tray shares the relocated table; heights come from its mesh. */
 	supplyTray: { x: -1.08, width: 0.53, depth: 0.32 },
 
 	/** Invisible interaction anchors on the patient's arms. */
