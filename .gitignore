@@ -34,6 +34,16 @@ Desktop.ini
 # References
 !references/*.md
 
+# LaTeX build output
+/docs/*.aux
+/docs/*.bbl
+/docs/*.blg
+/docs/*.fdb_latexmk
+/docs/*.fls
+/docs/*.log
+/docs/*.synctex.gz
+/docs/main.pdf
+
 # Scratch scripts and temporary test files
 scratch/
 

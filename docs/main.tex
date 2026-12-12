@@ -1,0 +1,227 @@
+\documentclass[12pt,oneside,a4paper,article]{abntex2}
+
+% Modelo de relatório final — Simulador de medida de pressão arterial.
+% Limite do relatório: até 10 páginas. Compile com abnTeX2 (pdfLaTeX).
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage[num]{abntex2cite}
+\citebrackets{[}{]}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{1.2em}
+\renewcommand{\arraystretch}{1.12}
+
+\titulo{PCS3859 — Tecnologias para Aplicações Interativas\\[0.5em]
+Simulador de medida de pressão arterial}
+\autor{Gabriel Palassi \\ Gustavo Hess Vaz de Lima \\ Gustavo Scardino \\ Vinícius Viana de Paula - NUSP: 12550650}
+\local{São Paulo}
+\data{Dezembro de 2026}
+\instituicao{Universidade de São Paulo \\ Escola Politécnica}
+\tipotrabalho{Relatório final de projeto}
+
+\begin{document}
+\begingroup
+\centering
+\vspace*{1cm}
+{\large Gabriel Palassi \\ Gustavo Hess Vaz de Lima \\ Gustavo Scardino \\ Vinícius Viana de Paula -- NUSP: 12550650\par}
+
+\vfill
+{\bfseries\Large PCS3859 -- Tecnologias para Aplicações Interativas\par}
+\vspace{1.5em}
+{\bfseries\Large Simulador de Realidade Virtual sobre Medida de Pressão Arterial\par}
+
+\vfill
+\begin{flushright}
+\begin{minipage}{0.52\textwidth}
+Relatório final do projeto de um Simulador de Realidade Virtual sobre Medida de Pressão Arterial, desenvolvido durante a disciplina PCS3859 -- Tecnologias para Aplicações Interativas, da Escola Politécnica da Universidade de São Paulo.
+\end{minipage}
+\end{flushright}
+
+\vfill
+{Universidade de São Paulo \\ Escola Politécnica\par}
+\vspace{0.5em}
+{São Paulo \\ 2026\par}
+\clearpage\endgroup
+
+\section{Introdução}
+% Apresente o projeto, seu público-alvo e o contexto anterior à atuação do grupo.
+% Descreva os objetivos esperados e o problema que a solução procura atender.
+
+O projeto foi idealizado com o objetivo de contribuir para a formação voltada à realização do procedimento de medida correto. A pressão arterial é um dos sinais vitais utilizados para analisar/verificar a saúde de um paciente, possibilitando, por exemplo, identificar hipertensão, ou mesmo auxiliar na tomada de decisão de algum possível tratamento baseando-se em medidas confiáveis. Apesar disso, e mesmo o procedimento de medida de pressão arterial sendo relativamente simples e direto, os resultados ainda podem ser afetados por diferentes variáveis, como os equipamentos, os pacientes, a técnica empregada, entre outros.
+
+Anteriormente ao desenvolvimento do projeto descrito neste relatório, havia uma proposta inicial e um checklist do procedimento, mas ainda não havia nenhuma implementação preliminar. Deste modo, o projeto desenvolvido pelo grupo partiu de materiais técnicos e requisitos existentes, e teve como foco implementar um fluxo completo baseado no checklist disponibilizado. 
+
+A partir desse contexto e dos materiais disponíveis, o simulador descrito neste relatório foi desenvolvido. Com um ambiente simulado, é possível possibilitar aos estudantes (ou usuários, no geral) este treinamento contínuo a partir de interações diretas com os pacientes e equipamentos virtuais, seguindo o passo a passo recomendado no processo de medida da pressão. Assim, a contribuição deste ambiente virtual está na adição de oportunidades de prática aos estudantes, em paralelo a práticas presenciais que podem ser mais difíceis de serem agendadas, e potencialmente contribuindo também na redução do uso de materiais descartáveis que eram utilizados nos treinamentos presenciais.
+
+Assim como indicado anteriormente, o público-alvo para este projeto inclui estudantes de enfermagem -- e profissionais na área de saúde,-- e como caso de uso, a proposta inclui a prática de habilidades nas etapas da medida de pressão, contribuindo para o treinamento profissional no geral.
+
+Finalmente, dado o contexto e a problemática apresentados, tem-se como objetivos para este projeto a aderência à técnica e às diretrizes recomendadas no procedimento da medida, a necessidade de participação ativa nas etapas do procedimento (o que torna a solução em realidade virtual uma opção adequada), como também a usabilidade, possibilitando uma fácil navegação, conduzida por instruções compreensíveis, além de permitir o uso do ambiente simulado sem experiência prévia em realidade virtual. Além disso, este simulador apresenta como foco o método auscultatório, para o qual foi disponibilizada uma lista que percorre extensivamente os passos a serem executados no procedimento. Assim, visa-se um simulador de realidade virtual utilizável que possibilita aos estudantes praticar o método auscultatório de medida de pressão arterial.
+
+
+\section{Requisitos}
+% Explique como os requisitos foram definidos com a EEUSP, como foram priorizados e quais desafios e simplificações de escopo surgiram.
+Em termos de escopo para a implementação do projeto, as definições formalizadas dos passos seguidos no procedimento de medida de pressão arterial já compunham um material bem especificado. Os requisitos preliminares foram definidos principalmente com base no documento do checklist com estas definições -- e também foram influenciados por uma conversa inicial com a professora, no qual foram discutidos outros potenciais requisitos não direcionados pelo checklist. Para a primeira apresentação deste projeto, que continha a validação do problema, objetivos e requisitos (28/10), os requisitos tomados estão apresentados na Tabela~\ref{tab:req-funcionais}. A coluna de prioridade indica a reformulação do escopo, priorizando parte dos requisitos inicialmente apresentados. A prioridade definida como 1 indica os requisitos considerados mais relevantes do que os demais; prioridade 2 representa requisitos considerados menos importantes, e que foram simplificados. Nesse sentido, os requisitos foram definidos principalmente com o intuito de garantir o fluxo do procedimento especificado e adições possíveis em um ambiente simulado -- por exemplo, feedback imediato no treinamento e repetição. Especificamente com relação à segunda apresentação, os antigos requisitos RF06 e RF07 passaram a representar apenas um (atual RF06), já que o processo de feedback foi simplificado.
+
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Requisitos funcionais preliminares, prioridades acordadas e estado atual.}
+\label{tab:req-funcionais}
+\begin{tabularx}{\textwidth}{@{}l p{4.4cm} p{2.2cm} X@{}}
+\toprule
+ID & Requisito funcional & Prioridade acordada & Estado atual / observação \\
+\midrule
+RF01 & Cobrir o procedimento nas cinco áreas: preparação, paciente, equipamento, medida e finalização. & Prioridade 2 & No geral, este requisito indica que o sistema deve ser capaz de permitir ao estudante completar o procedimento especificado no checklist de referência. O escopo implementado e suas simplificações estão descritos na Seção~\ref{sec:scope-simplifications}. \\
+RF02 & Permitir interação do estudante com o paciente e os instrumentos principais. & Prioridade 1 & As interações com os principais objetos, incluindo movimentos relevantes ao processo de medida, estão implementadas. Para tais interações, foram efetuados diversos testes no headset ao longo das semanas, especialmente considerando que tais interações ocorrem de forma diferente utilizando o headset em relação à simulação na web. \\
+RF03 & Incluir o preparo e o posicionamento do paciente. & Prioridade 2 & O preparo inclui comunicação com o paciente, e para o posicionamento, a postura e colocação do manguito são condições iniciais do cenário -- as simplificações estão descritas na Seção~\ref{sec:scope-simplifications}. \\
+RF04 & Permitir completar o procedimento em realidade virtual. & Prioridade 1 & A simulação é possível tanto diretamente na web quanto utilizando o headset. No ambiente virtual utilizando o headset, as interações principais (RF03) são visíveis.\\
+RF05 & Simular estimativa sistólica, insuflação, deflação e ausculta. & Prioridade 1 & Implementado no fluxo atual; as etapas contemplando estas partes foram bem desenvolvidas, priorizando as interações, movimentos e sons que estão presentes durante o processo.\\
+RF06 & Reconhecer erros relevantes contemplados no cenário. & Prioridade 2 & Inicialmente contemplava as interações com o paciente e os registros de medida. Após simplificações, os resultados apresentados ao estudante após o final da simulação estão relacionados apenas a medida estimada. \\
+RF07 & Permitir repetir a simulação. & Prioridade 1 & A sessão pode ser reiniciada e o simulador pode ser usado para novas tentativas. Diferentemente de treinamentos físicos, a repetição é facilitada, sem necessidade por exemplo da reposição de materiais. \\
+RF08 & No ambiente XR, permitir o uso direto das mãos para interações, sem o uso dos controles do XR. & Prioridade 1 & As interações diretamente com as mãos estão implementadas. Nesse sentido, interações com os instrumentos e mesmo com o braço do paciente priorizam gestos naturais com as mãos.\\ 
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Ademais, a especificação preliminar estabeleceu atributos desejados para a experiência no ambiente simulado. Eles são apresentados na Tabela~\ref{tab:req-qualidade}. No geral, será relevante que estes pontos sejam avaliados com usuários finais posteriormente.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Atributos de qualidade considerados no projeto.}
+\label{tab:req-qualidade}
+\begin{tabularx}{\textwidth}{@{}p{3.1cm} X@{}}
+\toprule
+Atributo & Intenção para o simulador\\
+\midrule
+Fidelidade clínica & Basear o procedimento e as instruções no checklist e nas recomendações clínicas adotadas. \\
+Usabilidade & Permitir compreender a navegação e realizar as ações sem exigir experiência prévia em realidade virtual. \\
+Interação e imersão & Oferecer participação ativa em um ambiente virtual de atendimento, com interação com paciente e instrumentos. \\
+Clareza das instruções & Apresentar orientações e feedback compreensíveis durante e ao final do procedimento. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Simplificações no escopo}
+\label{sec:scope-simplifications}
+
+Durante o processo de desenvolvimento do projeto, foram marcadas múltiplas conversas com a professora, além de discussões diretamente via e-mail. Estas discussões possibilitaram redefinições e simplificações no escopo.
+
+Considerando o tempo de desenvolvimento, a quantidade de requisitos e etapas e outras restrições encontradas, o cenário atual não transforma todas as ações do checklist em ações executadas pelo estudante. Nesse sentido, alguns passos foram simplificados.
+
+Inicialmente, em relação a uma das observações presente no checklist de referência, cada sessão contempla a medida de um único braço (braço direito). O checklist recomenda medir ambos os braços na avaliação inicial do paciente, comparar os valores e usar como referência o braço com maior pressão nas medidas posteriores. Assim, para a simulação, essa comparação inicial não faz parte do fluxo simulado, uma vez que as repetições já possibilitam efetuar múltiplas medições caso este seja o interesse do usuário, e caso em uma prática real seja necessária a medida utilizando ambos os braços, o processo é análogo para o segundo braço.
+
+Após discussão em uma das reuniões com a professora, também foi decidido que o paciente poderia começar sentado, reduzindo a prioridade do requisito RF03. Desse modo, o paciente inicia com o braço apoiado na altura do coração e com o manguito correto já colocado, e o estudante não pratica no simulador a medida da circunferência do braço, a seleção do manguito, o posicionamento do paciente nem a colocação do manguito. Estas simplificações foram adotadas para reduzir a carga de trabalho no desenvolvimento de uma primeira versão completa do fluxo da medida de pressão arterial.
+
+Além disso, todas as interações de diálogo com o paciente -- as interações de identificação, preparo, explicação e comunicação do valor medido -- inicialmente ficavam disponíveis separadamente do procedimento físico, sem bloquear a progressão. Entretanto, após outra discussão com a professora, optou-se por manter todos os passos do diálogo na ordem em que aparecem no checklist, e sendo executados automaticamente. Para estes passos, o estudante apenas observa e escuta a conversa, sem nenhuma interação direta nestas etapas.
+
+Finalmente, o processo de feedback foi simplificado. Anteriormente, eram consideradas avaliações com relação ao tempo correto de serem efetuados múltiplos passos: as interações de diálogo com o paciente e todos os registros de medidas. Em diferentes momentos, ambos deixaram de ser parte da implementação. As interações de diálogo passaram a recompor o fluxo normal de passos, assim como mencionado anteriormente, visando simplificar o desenvolvimento, enquanto os registros de medidas foram removidos porque o fluxo inicial na simulação, seguindo passo a passo o checklist, apresentava um excesso de cliques, e após simplificação, possibilita dar maior foco nas interações com o braço do paciente e verificação das atualizações nos processos de inflação e deflação.
+
+No geral, estas simplificações possibilitaram o desenvolvimento mais cuidadoso das etapas da medida da pressão em si.
+
+\subsection{Priorização e desafios}
+
+As simplificações consideradas acima ocorreram principalmente devido à grande quantidade de passos presentes no checklist, os quais necessitaram implementação cuidadosa um a um. Além disso, como comentado anteriormente, os desafios que levaram às simplificações também englobam as restrições de tempo de desenvolvimento -- duração da disciplina -- e de disponibilização do headset, que foi utilizado durante as aulas semanais, e o rigor clínico desejado.
+
+Em termos de implementação, as principais dificuldades encontradas estão relacionadas às adaptações de interações do browser para o headset. Por exemplo, inicialmente, já considerando o uso das mãos livres ao invés dos controles de XR, optou-se em adotar o gesto de pinça para interações no geral. Isto porque o Immersive Web Emulator~\cite{meta-immersive-web-emulator}, a extensão na web utilizada para simular o XR, permitia três tipos de interações: \textit{default} (mão aberta), \textit{pinch} (pinça), e \textit{point} (apontar o dedo). Este tipo de gesto não afeta a simulação no browser, porém, quando os testes no headset foram iniciados, houve grande dificuldade de interagir com objetos, especialmente alvos pequenos e à distância, com este tipo de gesto. Ademais, não é um gestão natural para as interações desejadas no geral. De qualquer forma, esta dualidade entre browser e headset apresentou diferenças claras em múltiplos momentos, o que resultou na necessidade de adaptações visuais, posições dos itens no geral, e mecanismos de interação com os itens. 
+
+Finalmente, em decorrência destes comportamentos distintos, foi necessário priorizar o tempo em laboratório para efetuar os testes e ajustes relacionados à simulação em headset. No geral, a abordagem adotada foi de preparar os ajustes de interação para que já pudessem ser testados durante o período da aula, enquanto os demais ajustes foram efetuados independentemente, geralmente sendo testados diretamente no browser. Além disso, vale ressaltar que devido ao uso do headset limitado ao período de aula, e a necessidade de priorizar as interações e movimentos principalmente atrelados aos passos de medida da pressão, testes adicionais focados nas demais partes do ambiente simulado foram menos extensivos, de modo que no geral, mudava-se o que identificava durante uma execução, sem necessariamente priorizar a análise destas partes durante a simulação -- por exemplo, e em especial, as diferenças entre os múltiplos pacientes existentes não foram testadas extensivamente, assim como o modo sem orientação. 
+
+\section{Implementação}
+
+
+\subsection{Implementação inicial e validação do fluxo}
+\label{sec:impl-inicial}
+
+Antes de gerar o cenário 3D, foram adotados dois pontos de partida. No quesito de simulação, considerando a necessidade de interações utilizando diretamente as mãos, excluindo o uso dos controles de XR, foi implementado um protótipo focado em verificar as interações utilizando as mãos no browser, com a extensão web de simulação do ambiente XR. Paralelamente, foram definidas as etapas do procedimento, em TypeScript, e as regras de aceite de cada uma das ações a serem implementadas de acordo com estas etapas. Além disso, também foi inicialmente definido o fluxo do procedimento, ou seja, a ordenação entre os passos definidos. Isto foi definido mesmo sem um ambiente 3D, já permitindo desde o início verificar o fluxo e efetuar testes baseados em representações das etapas e de pacientes. Foram definidos cinco casos de pacientes fictícios, buscando variar suas características de forma a cobrir todos os casos possíveis apresentados nos passos do procedimento, além de diferentes valores de pressão.
+
+Em relação ao segundo ponto de partida descrito, sua criação permitiu a presença de uma validação automatizada desde a implementação inicial.
+
+\subsection{Arquitetura}
+% Descreva a arquitetura do sistema, seus componentes e a comunicação entre eles, quando aplicável.
+
+Em termos arquiteturais, pode-se consider o projeto como sendo dividido em três principais módulos: a apresentação em 3D (cenário), a camada de interação que faz interface com o usuário, e o motor de simulação, que aplica as regras definiadas para o seguimento do procedimento. A cena apresenta o consultório, paciente, instrumentos e demais objetos, e quadro de orientações. Por sua vez, a camada de interação interpreta as entradas e as traduz em ações do procedimento. E finalmente, o motor de simulação aplica as regras de acordo com o paciente e o estado da sessão, garantindo a atualização das etapas.
+
+Dessa forma, por exemplo, quando o usuário informa a estimativa da pressão, a camada de interação recebe o valor de entrada, e encaminha ao motor de simulação, que compara este valor com a referência e registra o retorno ao paciente (acerto ou divergência).  
+
+\subsection{Tecnologias e recursos}
+% Liste linguagens, bibliotecas, plug-ins, modelos, equipamentos e demais recursos utilizados.
+
+A implementação deste projeto foi efetuada utilizando o Babylon.js \cite{babylonJS}. Ademais, o GitHub foi utilizado para versionamento do projeto. O link do repositório se encontra na Seção~\ref{sec:links}. Para os testes e verificação no browser, a extensão web Immersive Web Emulator também foi utilizada \cite{meta-immersive-web-emulator}, especialmente no início do desenvolvimento do projeto, para verificação das ações possíveis com as mãos. O projeto foi desenvolvido usando principalmente TypeScript, mas também contém alguns arquivos escritos em JavaScript e dois scripts de casos bastante específicos que utilizam Python -- geração de áudio e extração do manguito do modelo do esfigmomanômetro.   
+
+Para os sons gerados na simulação, foram utilizadas diferentes bibliotecas. Os sons de Korotkoff, escutados durante o processo auscultatório de medida da pressão, foram sintetizados com a Web Audio API \cite{web-audio-api}. O simulador gera os pulsos e varia suas características de acordo com a pressão simulada no manguito, dependendo do paciente na simulação. Ademais, para as falas dos diálogos foram utilizados o Piper e Kokoro ONNX \cite{piper-tts,kokoro-onnx}. 
+
+Os modelos utilizados estão em formato GLB e indicados na Tabela~\ref{tab:modelos}. Em relação aos modelos utilizados, houve dificuldade em adaptar modelos pré-existentes para uma forma desejada no projeto. No caso, o modelo de pessoa sentada utilizado \cite{modelo-paciente} apresentava os dois braços apoiados sobre suas coxas, como ainda é o caso do braço esquerdo. Levantar o braço direito na altura do coração foi desafiador. Ademais, posicionar o manguito corretamente neste braço também foi complicado. Nas duas situações, a dificuldade nos ajustes decorre do fato de braço e tronco do paciente fazerem parte de uma mesma malha, de modo que elevar o braço tem consequência nos vértices em outras partes do corpo; para o manguito, a partir do modelo inicial foi necessário adaptar a malha para o contorno do braço e posicioná-lo de acordo com o posicionamento espacial do braço.  
+
+\begin{table}[htbp]
+\centering
+\caption{Modelos 3D importados no simulador}
+\label{tab:modelos}
+\begin{tabularx}{\textwidth}{@{} X X @{}}
+\toprule
+\textbf{Modelo} & \textbf{Origem} \\
+\midrule
+Cadeira de exame &
+Sketchfab \cite{modelo-cadeira} \\
+Manequim sentado & Fab \cite{modelo-paciente} \\
+Esfigmomanômetro & Sketchfab \cite{modelo-esfigmomanometro} \\
+Estetoscópio & Sketchfab \cite{modelo-estetoscopio} \\
+Dispensador de álcool em gel & Sketchfab \cite{modelo-dispensador} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Finalmente, utilizou-se o Meta Quest 2, headset disponibilizado em laboratório para os testes do ambiente simulado, em especial as interações com instrumentos e as etapas da medida de pressão.
+
+\subsection{Limitações}
+% Relate limitações técnicas, de escopo, acesso, desempenho ou compatibilidade observadas.
+\label{sec:limitations}
+
+A principal limitação atual está relacionada a ausência da avaliação com especialistas e estudantes. Sem esta avaliação, ainda será necessário verificar a clareza das orientações e a adequação com relação ao rigor clínico.
+
+
+\subsection{Uso de inteligência artificial}
+% Descreva como a IA apoiou a implementação, incluindo estratégias, ferramentas/modelos e revisão humana.
+
+Diferentes agentes de programação foram utilizados no desenvolvimento do simulador. Inicialmente, foi definido um fluxo de desenvolvimento orientado por especificações (SDD)~\cite{stanford-cs146s}, para o qual, baseando no checklist de referência e requisitos, foi gerado um backlog que serviu para orientar as tarefas realizadas com apoio dos agentes de programação. Considerando as evoluções dos modelos, diferentes versões foram utilizadas: 6-Sol, 6.1-Sol, 6.2-Sol, além do 6-Luna para algumas tarefas mais simples e discussões, e o 6.2-Astra para tarefas visuais. Além disso, a aceleração no desenvolvimento com o uso dos agentes possibilitou alocar mais tempo na verificação, validação e testes, que foram efetuados extensivamente após as modificações propostas em cada iteração, no navegador e no headset. 
+
+
+\section{Resultados}
+% Apresente dados dos experimentos, avaliações com usuários e/ou testes realizados pelo grupo.
+% Analise os resultados e discuta evidências de funcionamento, problemas e oportunidades de melhoria.
+
+O funcionamento do simulador desenvolvido foi avaliado por meio de testes automatizados, que compõem o fluxo de validação automatizada desenvolvida desde a implementação inicial (Seção~\ref{sec:impl-inicial}) e por testes manuais extensivos, tanto no navegador quanto no headset, em laboratório.
+
+Os testes automatizados podem ser dividiso em quatro áreas principais, cobrindo, em especial, o fluxo do procedimento na simulação, a lógica dos gestos, a integração com o navegador e o modelo do paciente. Esta última área foi incluída em decorrência da dificuldade nos ajustes nos os modelos pré-existentes, para auxiliar no processo de validação própria dos agentes, em paralelo a validações manuais.
+
+Os testes manuais foram efetuados com grande foco no fluxo da simulação. No geral, observou-se que ajustes relacionados à lógica dos gestos ou aspectos visuais, seriam indiretamente verificados ao percorrer o fluxo, e as eventuais divergências eram observadas ao seguir as etapas do fluxo da simulação.
+
+Durante os testes com o headset, foram completadas múltiplas sessões, demonstrando a viabilidade de concluir o procedimento no ambiente imersivo criado. A partir destes experimentos, o posicionamento das cadeiras, pacientes, objetos e instrumentos foi otimizado, facilitando a movimentação do usuário e combinando os aspectos relevantes no campo visual do usuário no momento da medida da pressão.
+
+Vale ressaltar que, assim comentado na Seção~\ref{sec:limitations}, a avaliação com usuários ainda não foi efetuada.
+
+\section{Imagens do sistema}
+% Inclua pelo menos três capturas de tela e/ou fotos do sistema desenvolvido.
+% Sugestão: mantenha os arquivos de imagem nesta pasta ou em uma subpasta de docs/.
+
+\section{Links}
+\label{sec:links}
+% Informe o endereço do repositório de código-fonte.
+% Quando aplicável, informe o link para o executável, APK ou protótipo.
+
+\section{Instruções de configuração e uso}
+% Explique os pré-requisitos, a instalação/configuração e como iniciar o projeto.
+% Descreva os passos principais para usar o simulador.
+
+\bibliography{references}
+
+\end{document}
