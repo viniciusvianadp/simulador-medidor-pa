@@ -613,7 +613,8 @@ export class InteractionManager {
 			indicator.parent = null;
 			const wrist = this._scene.getMeshByName(`patient-wrist-${snapshot!.config.arm}`);
 			indicator.position.copyFrom(wrist?.getAbsolutePosition() ?? this._resolveTargetPosition("patient-wrist"));
-			indicator.position.y += 0.015;
+			// Center the tutorial ring over the radial pulse site just proximal to the wrist crease.
+			indicator.position.y -= 0.025;
 			indicator.rotation.set(0, 0, 0);
 		} else if (indicator.parent !== board) {
 			indicator.parent = board;
