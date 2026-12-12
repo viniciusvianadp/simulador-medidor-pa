@@ -153,15 +153,27 @@ try {
 		if (Math.min(...Array.from(source.getIndices(), index => positions[index * 3 + 2])) < -0.3) throw new Error("Storage cuff/hoses remain on the stand");
 		const original = scene.getMeshByName("fitted-cuff-sleeve");
 		const center = original.getAbsolutePosition().asArray();
-		if (original.metadata.arm !== "direito" || scene.getTransformNodeByName("fitted-cuff-hoses").getChildMeshes().length !== 2) throw new Error("Fitted right-arm cuff is not connected");
+		if (original.metadata.arm !== "direito" || scene.getTransformNodeByName("fitted-cuff-hoses").getChildMeshes().filter(mesh => mesh.metadata?.instrumentRole === "pressure-hose").length !== 2) throw new Error("Fitted right-arm cuff is not connected");
 		if (scene.getMeshByName("clothing-sleeve-right-roll")) throw new Error("Separate rolled hem still overlaps the cuff edge");
 		const body = scene.meshes.find(mesh => mesh.metadata?.patientBody);
 		body.computeWorldMatrix(true);
 		original.computeWorldMatrix(true);
 		const cuffAxis = Vector3.TransformNormal(Vector3.Up(), original.getWorldMatrix()).normalize();
-		const elbow = Vector3.TransformCoordinates(Vector3.FromArray(rightArmJoints.elbowTarget), body.getWorldMatrix());
-		const elbowFromCuff = Vector3.Dot(elbow.subtract(original.getAbsolutePosition()), cuffAxis);
-		if (Math.abs(elbowFromCuff + 0.098) > 0.015) throw new Error(`Cuff distal edge should sit 3.8 cm above the elbow crease (got ${(-elbowFromCuff - 0.06).toFixed(3)} m)`);
+		// Checklist step 12. The mannequin has no crease marker, so use the
+		// elbow joint after the rigid turn, preserving the original arm length.
+		const shoulder = Vector3.FromArray(rightArmJoints.shoulder);
+		const upperLength = Vector3.Distance(shoulder, Vector3.FromArray(rightArmJoints.elbow));
+		const direction = Vector3.FromArray(rightArmJoints.elbowTarget).subtract(shoulder).normalize();
+		const elbow = Vector3.TransformCoordinates(shoulder.add(direction.scale(upperLength)), body.getWorldMatrix());
+		const hem = scene.getMeshByName("fitted-cuff-hem-bottom");
+		const hemWorld = hem.computeWorldMatrix(true);
+		const rim = hem.getVerticesData("position");
+		let gap = Infinity;
+		for (let i = 0; i < rim.length; i += 3) {
+			const point = Vector3.TransformCoordinates(Vector3.FromArray(rim, i), hemWorld);
+			gap = Math.min(gap, Vector3.Dot(point.subtract(elbow), cuffAxis));
+		}
+		if (!(gap >= 0.02 && gap <= 0.03)) throw new Error(`Cuff lower rim must be 2–3 cm above the elbow (got ${(gap * 100).toFixed(2)} cm)`);
 		testApp.togglePressureDeflation();
 		const clock = { now: () => testApp.getSimulatedTime(), advance: ms => testApp.advanceSimulatedTime(ms) };
 		const manager = testApp.getInteractionManager();

@@ -1,3 +1,4 @@
+import { clinicalLayout } from "./clinicalLayout";
 import { Mesh } from "@babylonjs/core/Meshes/mesh";
 import { TransformNode } from "@babylonjs/core/Meshes/transformNode";
 
@@ -27,7 +28,8 @@ export function removeAccessoryTrayFrame(chairRoot: TransformNode): void {
  */
 export function raiseChairArmrest(chairRoot: TransformNode, deltaElevationY = 0.15): void {
 	// The chair model hierarchy scales local units by 0.035 to world meters.
-	const localDeltaZ = deltaElevationY / 0.035;
+	const localDeltaZ = deltaElevationY / clinicalLayout.chair.scale;
+	const localDeltaX = clinicalLayout.armrestOffset.inward / clinicalLayout.chair.scale;
 
 	// 1. Armrest pad cushion (chair_Object_11)
 	const m11 = chairRoot.getChildMeshes().find(m => m.name.endsWith("Object_11")) as Mesh | undefined;
@@ -41,6 +43,9 @@ export function raiseChairArmrest(chairRoot: TransformNode, deltaElevationY = 0.
 				const wy = pos[i] * wm[1] + pos[i + 1] * wm[5] + pos[i + 2] * wm[9] + wm[13];
 				// Armrest cushion is located on the patient's right side (wz < -1.40) and above seat frame (wy > 0.85)
 				if (wz < -1.40 && wy > 0.85) {
+					pos[i] += localDeltaX;
+					// Slide the pad along its plate to support the palm.
+					pos[i + 1] -= clinicalLayout.armrestOffset.padForward / clinicalLayout.chair.scale;
 					pos[i + 2] += localDeltaZ;
 				}
 			}
@@ -60,6 +65,7 @@ export function raiseChairArmrest(chairRoot: TransformNode, deltaElevationY = 0.
 				const wz = pos[i] * wm[2] + pos[i + 1] * wm[6] + pos[i + 2] * wm[10] + wm[14];
 				const wy = pos[i] * wm[1] + pos[i + 1] * wm[5] + pos[i + 2] * wm[9] + wm[13];
 				if (wz < -1.40 && wy > 0.80) {
+					pos[i] += localDeltaX;
 					pos[i + 2] += localDeltaZ;
 				}
 			}
@@ -80,6 +86,7 @@ export function raiseChairArmrest(chairRoot: TransformNode, deltaElevationY = 0.
 				const wy = pos[i] * wm[1] + pos[i + 1] * wm[5] + pos[i + 2] * wm[9] + wm[13];
 				// Telescoping post: raise upper section while keeping lower vertices anchored in clamp collar (wy <= 0.72)
 				if (wz < -1.40 && wy > 0.72) {
+					pos[i] += localDeltaX;
 					pos[i + 2] += localDeltaZ;
 				}
 			}

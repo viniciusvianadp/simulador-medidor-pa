@@ -44,7 +44,7 @@ export function buildFittedCuff(scene: Scene, patient: TransformNode): Mesh {
 		height: halfWidth * 2, diameter: radius * 2, subdivisions: 24,
 		tessellation: 128, cap: Mesh.NO_CAP, sideOrientation: Mesh.DOUBLESIDE,
 	}, scene);
-	// The distal edge should sit about 3.8 cm above the elbow crease. The original ring
+	// The rounded lower rim should sit 2–3 cm above the elbow crease. The original ring
 	// landmark was too proximal, where the arm is fused to the torso and occludes the cuff.
 	cuff.position.copyFrom(center).addInPlace(axis.scale(-0.047));
 	cuff.rotationQuaternion = Quaternion.Identity();

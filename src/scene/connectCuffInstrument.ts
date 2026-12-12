@@ -151,6 +151,8 @@ export function connectCuffInstrument(cuff: Mesh, instrument: TransformNode, tab
 				// Clear the arm on the table side, then let the slack fall toward the surface.
 				// When the bulb is raised, keep the low part of the hose below the valve.
 				lead.copyFrom(start).addInPlace(towardTable.scale(0.15));
+				// Bow around the inner edge of the raised pad before descending.
+				lead.z += 0.16;
 				lead.y -= 0.015;
 				const restingHeight = tableTop.y + hoseRadius;
 				tail.y = Math.max(Math.min(restingHeight, end.y), Math.min(start.y, end.y) - 0.08);

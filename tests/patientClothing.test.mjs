@@ -97,6 +97,13 @@ test("the right arm is posed by rigid turns, keeping each limb's length and shap
 	const posed = poseRightArmPositions(positions);
 	const at = (list, v) => [list[v * 3], list[v * 3 + 1], list[v * 3 + 2]];
 	const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+	// The elbow swings inward at the same elevation and reach. The hand
+	// follows by the same amount so the forearm stays aligned with the pad.
+	const { shoulder, elbowTarget, handTarget } = rightArmJoints;
+	assert.ok(Math.abs(elbowTarget[0] + 0.35) < 1e-6);
+	assert.equal(elbowTarget[2], 0.75);
+	assert.ok(Math.abs(distance(shoulder, elbowTarget) - distance(shoulder, [-0.41, 0.065, 0.75])) < 1e-6);
+	assert.ok(distance(handTarget.map((x, i) => x - elbowTarget[i]), [0.025, -0.295, 0.068]) < 1e-6);
 	// Only the right arm moves.
 	for (let v = 0; v < 1464; v++) {
 		if (!isRightArmVertex(v)) assert.deepEqual(at(posed, v), at(positions, v), `vertex ${v} outside the arm moved`);
@@ -120,4 +127,42 @@ test("the right arm is posed by rigid turns, keeping each limb's length and shap
 	// Normals turn with the arm and stay unit length.
 	const normals = poseRightArmNormals(positions, positions.map((_, index) => (index % 3 === 2 ? 1 : 0)));
 	for (const v of upper) assert.ok(Math.abs(Math.hypot(...at(normals, v)) - 1) < 1e-6);
+});
+
+test("palm turns up without moving the cuff rings or opposite arm", async () => {
+	const { poseRightArmPositions, turnPalmUp } = await import(pathToFileURL(join(output, "patientArmPose.js")).href);
+	const before = Array.from(poseRightArmPositions(positions, indices));
+	const after = before.slice();
+	turnPalmUp(after, indices);
+	const fingers = [1310, 1327, 1330, 1245];
+	for (let i = 1; i < fingers.length; i++) {
+		const spacing = after[3 * fingers[i]] - after[3 * fingers[i - 1]];
+		assert.ok(spacing > 0.010, "adjacent finger landmarks remain separated");
+	}
+	for (let v = 0; v < 1464; v++) {
+		if (!isRightArmVertex(v) || [1022, 1023, 1028, 1038, 1039, 1040, 1041, 1042, 1045, 1025, 1026, 1027, 1029, 1032, 1037, 1043, 1044, 1046].includes(v)) {
+			assert.deepEqual(after.slice(3 * v, 3 * v + 3), before.slice(3 * v, 3 * v + 3));
+		}
+	}
+	// In the palm-up pose the thumb lies outside the little finger (-X),
+	// and the fingers spread across the pad rather than stacking vertically.
+	assert.ok(after[1140 * 3] < after[1245 * 3] - 0.05);
+	assert.ok(after[1310 * 3 + 2] > after[1225 * 3 + 2] + 0.012, "index fingertip curls above the palm");
+	assert.ok(Math.abs(after[1310 * 3] - after[1225 * 3]) < 0.018, "index finger follows the palm without hooking sideways");
+	assert.ok(after[1310 * 3 + 1] > -0.36, "index fingertip stays on the pad");
+	assert.ok(after[1310 * 3 + 1] > -0.355, "index reach remains visibly shorter at distance");
+	assert.ok(after[1310 * 3 + 1] > -0.36, "index remains short in reach");
+	assert.ok(after[1245 * 3 + 1] - after[1310 * 3 + 1] < 0.027, "index finger rests close to the other fingers");
+	const widthAt = forward => {
+		const xs = [];
+		for (let i = 0; i < after.length; i += 3) {
+			if (isRightArmVertex(i / 3) && Math.abs(after[i + 1] + forward) < 0.013) xs.push(after[i]);
+		}
+		return Math.max(...xs) - Math.min(...xs);
+	};
+	assert.ok(widthAt(0.14) > widthAt(0.215) + 0.01, "forearm tapers toward the wrist");
+	assert.ok(widthAt(0.30) > widthAt(0.225) + 0.008, "wrist narrows before the palm");
+	assert.ok(widthAt(0.30) < 0.070, "hand remains narrower than 70 mm across the knuckles");
+	assert.ok(after[1310 * 3 + 2] > after[1245 * 3 + 2] + 0.01, "thumb side tilts up while the palm remains open");
+	assert.ok(Math.abs(after[1310 * 3 + 2] - after[1245 * 3 + 2]) < 0.02);
 });

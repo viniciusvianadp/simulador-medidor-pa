@@ -1,3 +1,4 @@
+import { shapeInnerElbow } from "./rebuildPatientArm";
 import { Mesh } from "@babylonjs/core/Meshes/mesh";
 import { SubMesh } from "@babylonjs/core/Meshes/subMesh";
 import { VertexData } from "@babylonjs/core/Meshes/mesh.vertexData";
@@ -96,6 +97,7 @@ export function hemRightSleeve(body: Mesh, planePoint: Vector3, towardShoulder: 
 	}
 	const ordered = [...groups.entries()].sort(([a], [b]) => a - b);
 	const rebuilt = ordered.flatMap(([, group]) => group);
+	body.setVerticesData("color", shapeInnerElbow(cut.positions));
 	const normals: number[] = [];
 	VertexData.ComputeNormals(cut.positions, rebuilt, normals);
 	body.setVerticesData("position", cut.positions);

@@ -16,8 +16,17 @@ export interface Station {
 
 const eyeHeight = 1.6;
 
+// Swing the upper arm forward at constant elevation. Preserve its horizontal
+// reach so the elbow and hand move together without shortening either limb.
+const inward = 0.06;
+const forward = Math.sqrt(0.225 ** 2 + 0.06 ** 2 - (0.225 - inward) ** 2) - 0.06;
+
+const wristOffset = { back: 0.044, inward: -0.021 };
+
 export const clinicalLayout = {
 	eyeHeight,
+	wristOffset,
+	armrestOffset: { inward, forward, padForward: 0.055 },
 
 	/** doctors_office.glb is authored at roughly half real-world size. */
 	officeScale: 2.4,
@@ -76,8 +85,8 @@ export const clinicalLayout = {
 
 	/** Invisible interaction anchors on the patient's arms. */
 	anchors: {
-		forearm: { esquerdo: [-0.85, 0.85, -0.95] as Vec3, direito: [-0.98, 1.085, -1.5] as Vec3 },
-		wrist: { esquerdo: [-0.85, 0.85, -0.72] as Vec3, direito: [-0.87, 1.13, -1.486] as Vec3 },
+		forearm: { esquerdo: [-0.85, 0.85, -0.95] as Vec3, direito: [-0.98 + forward, 1.085, -1.5 + inward] as Vec3 },
+		wrist: { esquerdo: [-0.85, 0.85, -0.72] as Vec3, direito: [-0.87 + forward - wristOffset.back, 1.13, -1.486 + inward + wristOffset.inward] as Vec3 },
 	},
 
 	soapDispenser: [0.792, 1.272, -2.391] as Vec3,
