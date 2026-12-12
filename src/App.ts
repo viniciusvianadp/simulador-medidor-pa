@@ -4,8 +4,6 @@ import { Scene } from "@babylonjs/core/scene";
 import { Engine } from "@babylonjs/core/Engines/engine";
 import { UniversalCamera } from "@babylonjs/core/Cameras/universalCamera";
 import { Vector3 } from "@babylonjs/core/Maths/math.vector";
-import { Mesh } from "@babylonjs/core/Meshes/mesh";
-import { VertexData } from "@babylonjs/core/Meshes/mesh.vertexData";
 import { Color3, Color4 } from "@babylonjs/core/Maths/math.color";
 import { SceneLoader } from "@babylonjs/core/Loading/sceneLoader";
 import { SceneLoaderFlags } from "@babylonjs/core/Loading/sceneLoaderFlags";
@@ -16,19 +14,18 @@ import { DirectionalLight } from "@babylonjs/core/Lights/directionalLight";
 import { CreateGround } from "@babylonjs/core/Meshes/Builders/groundBuilder";
 import { CreateBox } from "@babylonjs/core/Meshes/Builders/boxBuilder";
 import { CreateSphere } from "@babylonjs/core/Meshes/Builders/sphereBuilder";
-import { StandardMaterial } from "@babylonjs/core/Materials/standardMaterial";
 import { HavokPlugin } from "@babylonjs/core/Physics/v2/Plugins/havokPlugin";
 import XR from "./scripts/xr";
 import { removeAccessoryTrayFrame, raiseChairArmrest, posePatientRightArm } from "./scene/adjustChairAndPatientArm";
 import { planPatientDressing } from "./scene/dressPatient";
 import { buildSupplyProps } from "./scene/buildSupplyProps";
+import { buildClinicalRoom } from "./scene/buildClinicalRoom";
 import { clinicalLayout, teleportFloorBounds, type StationId } from "./scene/clinicalLayout";
 
 const { patientStationOffset, supplyTableCenter, supplyPositions } = clinicalLayout;
 
 // Bundle source models independently of the Editor-managed public/scene export.
 const clinicalModelUrls = {
-	"doctors_office.glb": new URL("../assets/Models/doctors_office.glb", import.meta.url).href,
 	"hospital_examination_and_treatment_chair.glb": new URL("../assets/Models/hospital_examination_and_treatment_chair.glb", import.meta.url).href,
 	"sphygmomanometer_low_poly.glb": new URL("../assets/Models/sphygmomanometer_low_poly.glb", import.meta.url).href,
 	"rigged_stethoscope.glb": new URL("../assets/Models/rigged_stethoscope.glb", import.meta.url).href,
@@ -327,138 +324,8 @@ export class App {
 		const dirLight = new DirectionalLight("clinical-dir-light", new Vector3(-0.4, -1, -0.5), scene);
 		dirLight.intensity = 0.5;
 
-		// Load doctors office GLB directly as the scene room
-		await SceneLoader.AppendAsync("", clinicalModelUrls["doctors_office.glb"], scene, undefined, ".glb");
-		if (scene.isDisposed) throw new Error("O carregamento foi interrompido.");
-
-		const officeRoot = new TransformNode("doctors-office-root", scene);
-		const gltfRoot = scene.getMeshByName("__root__");
-		if (gltfRoot) {
-			const children = [...gltfRoot.getChildren()];
-			for (const child of children) {
-				if (child instanceof TransformNode) {
-					child.setParent(officeRoot);
-				} else {
-					child.parent = officeRoot;
-				}
-			}
-			gltfRoot.dispose();
-		}
-		officeRoot.scaling.scaleInPlace(clinicalLayout.officeScale);
-		scene.getMeshByName("Poster_blinn1_0")?.setEnabled(false);
-
-		// Enable collisions on room shell, counter, and table
-		const officeShell = scene.getMeshByName("DoctorsOffice_blinn1_0") as Mesh | null;
-		if (officeShell) {
-			officeShell.checkCollisions = true;
-			officeShell.metadata = { assetId: "room" };
-		}
-		const counter = scene.getMeshByName("Counter_blinn1_0");
-		if (counter) counter.checkCollisions = true;
-		const table = scene.getMeshByName("Table_blinn1_0");
-		if (table) table.checkCollisions = true;
-
-		// Create matching enclosure walls for the two cutaway open sides of the GLB model
-		// so the doctor's office is completely enclosed with all 4 walls.
-		const officeMat = officeShell?.material;
-		const createWall = (
-			name: string,
-			p0: Vector3,
-			p1: Vector3,
-			p2: Vector3,
-			p3: Vector3,
-			uv0: [number, number],
-			uv1: [number, number],
-			uv2: [number, number],
-			uv3: [number, number]
-		): Mesh => {
-			const wall = new Mesh(name, scene);
-			const vertexData = new VertexData();
-			vertexData.positions = [
-				p0.x, p0.y, p0.z,
-				p1.x, p1.y, p1.z,
-				p2.x, p2.y, p2.z,
-				p3.x, p3.y, p3.z,
-			];
-			vertexData.indices = [0, 1, 2, 0, 2, 3];
-			vertexData.uvs = [
-				uv0[0], uv0[1],
-				uv1[0], uv1[1],
-				uv2[0], uv2[1],
-				uv3[0], uv3[1],
-			];
-			const normals: number[] = [];
-			VertexData.ComputeNormals(vertexData.positions, vertexData.indices, normals);
-			vertexData.normals = normals;
-			vertexData.applyToMesh(wall);
-			wall.checkCollisions = true;
-			if (officeMat) wall.material = officeMat;
-			return wall;
-		};
-
-		const room = clinicalLayout.room;
-		// The atlas strip just above the floor line holds baked objects and floorboards,
-		// so the added walls start on plain wall and get their own baseboard below.
-		const { baseboard } = clinicalLayout;
-		const wallBottomV = baseboard.wallBottomV;
-		const createBaseboard = (name: string, length: number, center: Vector3, alongX: boolean): void => {
-			const strip = CreateBox(name, {
-				width: alongX ? length : baseboard.depth,
-				depth: alongX ? baseboard.depth : length,
-				height: baseboard.height,
-			}, scene);
-			strip.position.copyFrom(center);
-			// One atlas texel for every vertex: the same grey as the GLB's baseboards, under the same material.
-			const uvCount = strip.getTotalVertices();
-			strip.setVerticesData("uv", Array.from({ length: uvCount }, () => baseboard.atlasUv).flat());
-			if (officeMat) strip.material = officeMat;
-			strip.isPickable = false;
-		};
-		// Wall at +X enclosing the right open cutaway next to the counter
-		createWall(
-			"office-wall-right",
-			new Vector3(room.maxX, 0, room.maxZ),
-			new Vector3(room.maxX, 0, room.minZ),
-			new Vector3(room.maxX, room.height, room.minZ),
-			new Vector3(room.maxX, room.height, room.maxZ),
-			[0.774, wallBottomV],
-			[0.385, wallBottomV],
-			[0.385, 0.614],
-			[0.774, 0.614]
-		);
-		createBaseboard("office-baseboard-right", room.maxZ - room.minZ,
-			new Vector3(room.maxX - baseboard.depth / 2, baseboard.height / 2, (room.minZ + room.maxZ) / 2), false);
-
-		// Wall at +Z enclosing the front open cutaway of the room
-		createWall(
-			"office-wall-front",
-			new Vector3(room.minX, 0, room.maxZ),
-			new Vector3(room.maxX, 0, room.maxZ),
-			new Vector3(room.maxX, room.height, room.maxZ),
-			new Vector3(room.minX, room.height, room.maxZ),
-			[0.385, wallBottomV],
-			[0.001, wallBottomV],
-			[0.001, 0.614],
-			[0.385, 0.614]
-		);
-		createBaseboard("office-baseboard-front", room.maxX - room.minX,
-			new Vector3((room.minX + room.maxX) / 2, baseboard.height / 2, room.maxZ - baseboard.depth / 2), true);
-
-		// Soap dispenser (hygiene) and clipboard (record)
-		const soap = scene.getMeshByName("Soap_blinn1_0");
-		if (soap) {
-			soap.isPickable = true;
-			soap.metadata = { assetId: "hygiene-station", logicalTarget: "hygiene-station" };
-		}
-		const clipboard = scene.getMeshByName("Clipboard_blinn1_0");
-		if (clipboard) {
-			clipboard.isPickable = true;
-			clipboard.metadata = { assetId: "record", logicalTarget: "record" };
-		}
-
-		// Hide generic examination bed from doctor's office model to feature the dedicated treatment chair
-		const genericBed = scene.getMeshByName("Bed_blinn1_0");
-		if (genericBed) genericBed.setEnabled(false);
+		const clipboard = buildClinicalRoom(scene);
+		const desktopY = clinicalLayout.supplyTable.height;
 
 		// Load clinical examination and treatment chair
 		const chair = await this._loadModel(
@@ -507,20 +374,6 @@ export class App {
 		dressing?.dress();
 		rebuildPatientArm(patient);
 
-		// Use the actual desktop height, not the model origin or an assumed desk height.
-		if (!table) throw new Error("Mesa de instrumentos não encontrada.");
-		// Detach with its world transform preserved, then put the narrow table
-		// crosswise beside the measured arm instead of behind the patient.
-		table.setParent(null);
-		table.rotate(new Vector3(0, 1, 0), Math.PI / 2);
-		table.computeWorldMatrix(true);
-		const tableBounds = table.getBoundingInfo().boundingBox;
-		table.position.addInPlace(new Vector3(
-			supplyTableCenter[0] - tableBounds.centerWorld.x, 0,
-			supplyTableCenter[1] - tableBounds.centerWorld.z,
-		));
-		table.computeWorldMatrix(true);
-		const desktopY = table.getBoundingInfo().boundingBox.maximumWorld.y;
 		const trayTopY = desktopY + 0.02;
 
 		// Load instruments onto the consultation desk / tray
@@ -556,15 +409,7 @@ export class App {
 		// Alcohol 70% and cotton for the stethoscope.
 		buildSupplyProps(scene, trayTopY);
 
-		// Ground plane for WebXR floor teleportation
-		const ground = CreateGround("ground", { width: 10, height: 10 }, scene);
-		ground.checkCollisions = true;
-		ground.isPickable = true;
-		ground.visibility = 0;
-
-		// Teleport only onto the room interior, never walls, ceiling or the oversized ground.
-		officeShell?.computeWorldMatrix(true);
-		const floorY = officeShell?.getBoundingInfo().boundingBox.minimumWorld.y ?? 0;
+		// Teleport only onto the room interior.
 		const teleportArea = teleportFloorBounds();
 		const teleportFloor = CreateGround("teleport-floor", {
 			width: teleportArea.maxX - teleportArea.minX,
@@ -572,18 +417,11 @@ export class App {
 		}, scene);
 		teleportFloor.position.set(
 			(teleportArea.minX + teleportArea.maxX) / 2,
-			floorY + 0.005,
+			0.005,
 			(teleportArea.minZ + teleportArea.maxZ) / 2
 		);
 		teleportFloor.visibility = 0;
 		teleportFloor.isPickable = false;
-
-		// Invisible collision / test fixtures for test compatibility
-		const wallSide = CreateBox("wall-side-1", { width: 0.1, height: 3, depth: 5 }, scene);
-		wallSide.position.set(room.maxX, 1.5, 0);
-		wallSide.checkCollisions = true;
-		wallSide.visibility = 0;
-		wallSide.isPickable = false;
 
 		const tray = CreateBox("tray", { width: clinicalLayout.supplyTray.width, height: 0.02, depth: clinicalLayout.supplyTray.depth }, scene);
 		tray.position.set(clinicalLayout.supplyTray.x, desktopY + 0.01, supplyTableCenter[1]);
@@ -633,12 +471,6 @@ export class App {
 		patientStation.computeWorldMatrix(true);
 		for (const node of patientStation.getChildMeshes()) node.computeWorldMatrix(true);
 		patient.computeWorldMatrix(true);
-		if (clipboard instanceof Mesh) {
-			clipboard.setParent(null);
-			this._placeModelOnSurface(clipboard, new Vector3(supplyPositions.record[0], desktopY + 0.002, supplyPositions.record[1]), "record");
-		}
-
-		// Camera placed in the center of the doctor's office
 		const camera = new UniversalCamera("clinical-camera", Vector3.FromArray(clinicalLayout.spawn.position), scene);
 		camera.setTarget(Vector3.FromArray(clinicalLayout.spawn.lookAt));
 		camera.speed = 0.45;
@@ -671,11 +503,11 @@ export class App {
 			clinicalRoom: {
 				version: 1,
 				units: "meters",
-				status: "glb-room",
+				status: "runtime-room",
 				anchors: [
 					{ name: "hygiene-station", position: [supplyPositions.sanitizer[0], desktopY + 0.12, supplyPositions.sanitizer[1]], logicalTarget: "hygiene-station" },
 					{ name: "soap-dispenser", position: clinicalLayout.soapDispenser, logicalTarget: "hygiene-station" },
-					{ name: "record", position: clipboard?.getAbsolutePosition().asArray() ?? [], logicalTarget: "record" },
+					{ name: "record", position: clipboard.getAbsolutePosition().asArray(), logicalTarget: "record" },
 					{ name: "table", position: [supplyTableCenter[0], desktopY, supplyTableCenter[1]], logicalTarget: "table" },
 					{ name: "treatment-chair", position: patient.getAbsolutePosition().asArray(), logicalTarget: "patient" },
 					{ name: "tray", position: tray.position.asArray(), logicalTarget: "tray" },

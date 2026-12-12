@@ -135,7 +135,7 @@ try {
 			if (!testApp.getSimulationSnapshot().attempts.at(-1).inaccurate) throw new Error("Late confirmation not flagged");
 			return true;
 		}
-		if (type === "measurement-documented") return manager.handleMeshInteraction(testApp._scene.getMeshByName("Clipboard_blinn1_0"));
+		if (type === "measurement-documented") return manager.handleMeshInteraction(testApp._scene.getMeshByName("record-clipboard"));
 		return manager.executeActiveActionFromScene();
 	});
 	for (let guard = 0; guard < 120 && (await evaluate("testApp.getCurrentSimulationAction()?.type")) !== "chestpiece-placed"; guard++) await advance();
