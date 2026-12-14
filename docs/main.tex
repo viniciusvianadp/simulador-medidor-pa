@@ -21,7 +21,7 @@
 
 \titulo{PCS3859 — Tecnologias para Aplicações Interativas\\[0.5em]
 Simulador de medida de pressão arterial}
-\autor{Gabriel Palassi \\ Gustavo Hess Vaz de Lima \\ Gustavo Scardino \\ Vinícius Viana de Paula - NUSP: 12550650}
+\autor{Gabriel Palassi - NUSP: 11820242 \\ Gustavo Hess Vaz de Lima - NUSP: 12550601 \\ Gustavo Scardino - NUSP: 11797229 \\ Vinícius Viana de Paula - NUSP: 12550650}
 \local{São Paulo}
 \data{Dezembro de 2026}
 \instituicao{Universidade de São Paulo \\ Escola Politécnica}
@@ -31,7 +31,7 @@ Simulador de medida de pressão arterial}
 \begingroup
 \centering
 \vspace*{1cm}
-{\large Gabriel Palassi \\ Gustavo Hess Vaz de Lima \\ Gustavo Scardino \\ Vinícius Viana de Paula -- NUSP: 12550650\par}
+{\large Gabriel Palassi -- NUSP: 11820242 \\ Gustavo Hess Vaz de Lima -- NUSP: 12550601 \\ Gustavo Scardino -- NUSP: 11797229 \\ Vinícius Viana de Paula -- NUSP: 12550650\par}
 
 \vfill
 {\bfseries\Large PCS3859 -- Tecnologias para Aplicações Interativas\par}
@@ -219,9 +219,19 @@ Vale ressaltar que, assim comentado na Seção~\ref{sec:limitations}, a avaliaç
 % Informe o endereço do repositório de código-fonte.
 % Quando aplicável, informe o link para o executável, APK ou protótipo.
 
+O código-fonte está no repositório público \url{https://github.com/viniciusvianadp/simulador-medidor-pa}, e a versão executável, publicada pelo GitHub Pages a partir do ramo \texttt{main} desse mesmo repositório, abre diretamente no navegador, tanto no computador quanto no headset, em \url{https://viniciusvianadp.github.io/simulador-medidor-pa/}.
+
 \section{Instruções de configuração e uso}
 % Explique os pré-requisitos, a instalação/configuração e como iniciar o projeto.
 % Descreva os passos principais para usar o simulador.
+
+O simulador roda no navegador, sem instalação, a partir do link da versão online da Seção~\ref{sec:links}:
+\begin{itemize}
+\item sem o óculos, basta abrir o link no navegador do computador, como o Google Chrome ou o Microsoft Edge, escolher o paciente e o modo de orientação e clicar em ``Iniciar simulação'';
+\item com o óculos, o link é aberto no navegador do Meta Quest e, depois de iniciar a simulação, a realidade virtual começa ao tocar no ícone de óculos, no canto inferior direito da tela.
+\end{itemize}
+
+Para executar a partir do código-fonte, disponível no repositório do GitHub da mesma seção, são necessários o Git e o Node.js na versão 22 ou superior: depois de clonar o repositório, as dependências são instaladas com \texttt{npm ci} e o comando \texttt{npm run dev} abre o simulador em \url{http://localhost:3000}.
 
 \bibliography{references}
 
