@@ -214,6 +214,88 @@ Vale ressaltar que, assim comentado na Seção~\ref{sec:limitations}, a avaliaç
 % Inclua pelo menos três capturas de tela e/ou fotos do sistema desenvolvido.
 % Sugestão: mantenha os arquivos de imagem nesta pasta ou em uma subpasta de docs/.
 
+As figuras a seguir mostram o simulador em dois contextos: capturas do navegador (Chrome, com o servidor de desenvolvimento) e quadros de uma gravação de uma sessão completa no Meta Quest 2, com interação direta pelas mãos.
+
+A Figura~\ref{fig:menu} apresenta o menu inicial, em que o estudante escolhe o paciente (ou o sorteio) e o modo de orientação. Ao iniciar, o estudante é posicionado no consultório diante do paciente, já sentado com o braço apoiado na altura do coração e o manguito colocado (Figura~\ref{fig:sala}). As setas ciano indicam o próximo objeto a ser utilizado. Mesmo sem fazer parte do fluxo simulado, a bancada traz o conjunto de manguitos de diferentes tamanhos e a fita métrica (Figura~\ref{fig:bancada}), representando a etapa de seleção do manguito simplificada no escopo (Seção~\ref{sec:scope-simplifications}).
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figuras/menu-inicial.jpg}
+\caption{Menu inicial, com escolha do paciente e do modo de orientação.}
+\label{fig:menu}
+\fonte{Elaborado pelos autores (navegador).}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figuras/sala-paciente.jpg}
+\caption{Paciente sentado com o manguito colocado; a seta indica o dispensador para a higienização das mãos.}
+\label{fig:sala}
+\fonte{Elaborado pelos autores (navegador).}
+\end{minipage}
+\end{figure}
+
+Os diálogos com o paciente ocorrem na ordem do checklist e são exibidos em painéis sobre o paciente, acompanhados de áudio (Figura~\ref{fig:vr-dialogo}). Na estimativa da pressão sistólica pelo método palpatório, o anel vermelho no punho indica o pulso radial enquanto o estudante insufla o manguito com a pera (Figura~\ref{fig:vr-pulso}).
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figuras/bancada-manguitos.jpg}
+\caption{Bancada com manguitos de diferentes tamanhos e fita métrica.}
+\label{fig:bancada}
+\fonte{Elaborado pelos autores (navegador).}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figuras/vr-dialogo.jpg}
+\caption{Apresentação da profissional ao paciente, no headset.}
+\label{fig:vr-dialogo}
+\fonte{Elaborado pelos autores (Meta Quest 2).}
+\end{minipage}
+\end{figure}
+
+Durante a ausculta, o diafragma do estetoscópio fica sobre a fossa cubital, logo abaixo do manguito, e o painel ``Pressão no manguito'' mostra a pressão enquanto o estudante controla a válvula de deflação e escuta os sons de Korotkoff (Figura~\ref{fig:vr-ausculta}). As etapas de escuta são concluídas conforme a pressão passa pelos valores de referência, e, ao final, o estudante informa a pressão medida escolhendo uma entre seis opções (Figura~\ref{fig:resultado}).
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figuras/vr-pulso-radial.jpg}
+\caption{Estimativa palpatória: anel no pulso radial e pera para insuflar o manguito.}
+\label{fig:vr-pulso}
+\fonte{Elaborado pelos autores (Meta Quest 2).}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figuras/vr-ausculta.jpg}
+\caption{Ausculta com o estetoscópio na fossa cubital e o painel de pressão no manguito.}
+\label{fig:vr-ausculta}
+\fonte{Elaborado pelos autores (Meta Quest 2).}
+\end{minipage}
+\end{figure}
+
+Concluído o procedimento, o relatório de debriefing apresenta a pontuação geral e suas componentes (procedimento, medida e comunicação), o valor informado comparado à referência do caso e as etapas com tentativas incorretas. No exemplo da Figura~\ref{fig:debriefing}, foi informada propositalmente uma resposta fora da tolerância (124/70~mmHg para uma referência de 118/66~mmHg), o que é sinalizado e reduz a nota de medida.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figuras/resultado-final.jpg}
+\caption{Escolha da pressão medida, ao final da deflação.}
+\label{fig:resultado}
+\fonte{Elaborado pelos autores (navegador).}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figuras/relatorio-debriefing.jpg}
+\caption{Relatório de debriefing com resultado informado fora da tolerância.}
+\label{fig:debriefing}
+\fonte{Elaborado pelos autores (navegador).}
+\end{minipage}
+\end{figure}
+
 \section{Links}
 \label{sec:links}
 % Informe o endereço do repositório de código-fonte.
